@@ -101,7 +101,7 @@ The contributions are fourfold. The first is a formulation of virtual sensing un
 \begin{figure}[!tbp]
   \centering
   \includegraphics[width=\textwidth]{fig1_problem.png}
-  \caption{The problem. (a) Sensor layout of the Hardanger Bridge with the eight sensors lost in Storm Nina. (b) A designed schedule for the twelve survivors at wake-up cost $c=2$ and recording fraction $q=0.25$, shown over two periods of 64 samples: six survivors record, one of them continuously so that it never has to wake, and the others sleep. The energy per period is the number of recorded samples plus $c$ times the number of wake-ups}
+  \caption{Problem setting: the response at failed sensors must be reconstructed from surviving sensors that record only part of the time to save energy. (a) Sensor layout of the Hardanger Bridge with the eight sensors lost in Storm Nina. (b) A designed schedule for the twelve survivors at wake-up cost $c=2$ and recording fraction $q=0.25$, shown over two periods of 64 samples: six survivors record, one of them continuously so that it never has to wake, and the others sleep. The energy per period is the number of recorded samples plus $c$ times the number of wake-ups}
   \label{fig:problem}
 \end{figure}
 
@@ -294,7 +294,7 @@ On the P1 sweep records, where the excitation is most favourable to sparsity, th
 \begin{figure}[!tbp]
   \centering
   \includegraphics[width=\textwidth]{fig3_reconstruction_prior.png}
-  \caption{Choice of reconstruction prior. (a) Hardanger, random sampling with $q=0.25$: median NMSE at the failed sensors for the space--time Gaussian estimator and four baselines. (b) HBTA damaged records in the same damage states under broadband noise (circles) and sine sweep (squares): the space--time Gaussian estimator, compressive-sensing-filled survivors with a noise-aware FIR filter, per-node compressive sensing with FIR, and the floor obtained when the survivors record continuously. The dotted line at NMSE $=1$ is the error of predicting zero}
+  \caption{Reconstruction error at the failed sensors for the space--time Gaussian estimator and the baseline methods, used to choose the reconstruction prior. (a) Hardanger, random sampling with $q=0.25$: median NMSE at the failed sensors for the space--time Gaussian estimator and four baselines. (b) HBTA damaged records in the same damage states under broadband noise (circles) and sine sweep (squares): the space--time Gaussian estimator, compressive-sensing-filled survivors with a noise-aware FIR filter, per-node compressive sensing with FIR, and the floor obtained when the survivors record continuously. The dotted line at NMSE $=1$ is the error of predicting zero}
   \label{fig:prior}
 \end{figure}
 
@@ -380,7 +380,7 @@ Once wake-ups consume energy, accounting for them in the design pays off increas
 \begin{figure}[!tbp]
   \centering
   \includegraphics[width=\textwidth]{fig6_wakeup_cost.png}
-  \caption{Effect of the wake-up cost. (a) Error of a rule divided by the error of the $c$-aware design: staggered schedule (solid) and naive concentration of the budget on $k$ random survivors with the best $k$ chosen on the test data (dashed). (b) Fraction of survivors that the design keeps awake: it decreases up to $c=8$ and rises again at $c=32$, where most awake survivors record continuously and pay no wake-up. (c) Median burst length of the design (solid) and the length predicted by the marginal-value rule $L^*=\arg\max_L g(L)/(L+c)$ (dashed): the rule ranks the lengths correctly but underestimates them}
+  \caption{Effect of the wake-up cost $c$ on the gain of the designed schedules and on their structure. (a) Error of a rule divided by the error of the $c$-aware design: staggered schedule (solid) and naive concentration of the budget on $k$ random survivors with the best $k$ chosen on the test data (dashed). (b) Fraction of survivors that the design keeps awake: it decreases up to $c=8$ and rises again at $c=32$, where most awake survivors record continuously and pay no wake-up. (c) Median burst length of the design (solid) and the length predicted by the marginal-value rule $L^*=\arg\max_L g(L)/(L+c)$ (dashed): the rule ranks the lengths correctly but underestimates them}
   \label{fig:wake}
 \end{figure}
 
