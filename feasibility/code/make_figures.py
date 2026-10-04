@@ -77,7 +77,7 @@ def fig1_fig2():
     a.scatter(xy[O, 0], xy[O, 1], s=36, marker="x", color=INK, zorder=3, label="failed sensor (Storm Nina)", linewidth=1.5)
     a.set_xlabel("position along the bridge (m)"); a.set_ylabel("transverse position (m)")
     a.set_title("(a) Hardanger Bridge, 8 of 20 sensors failed", loc="left")
-    a.legend(loc="center", frameon=False)
+    a.legend(loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=1, frameon=False)
     a.set_ylim(xy[:, 1].min() - 6, xy[:, 1].max() + 6)
     order = np.argsort(xy[A, 0]); rows = A[order]
     img = np.concatenate([sched_c8[rows], sched_c8[rows]], axis=1).astype(float)
