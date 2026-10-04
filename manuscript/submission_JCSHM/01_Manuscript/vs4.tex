@@ -14,9 +14,8 @@
 \usepackage{cite}
 \usepackage[hidelinks]{hyperref}
 \usepackage{authblk}
-\usepackage{flafter}
 \usepackage{float}
-\usepackage[section]{placeins}
+\usepackage[section,above,below]{placeins}
 \usepackage[font=small,labelfont=bf]{caption}
 \captionsetup[figure]{name=Fig.,labelsep=space}
 \usepackage{fancyhdr}
@@ -41,8 +40,8 @@
 \setlength{\emergencystretch}{3em}
 \renewcommand{\topfraction}{0.85}
 \renewcommand{\bottomfraction}{0.80}
-\renewcommand{\textfraction}{0.10}
-\renewcommand{\floatpagefraction}{0.80}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.70}
 
 \newcolumntype{L}{>{\raggedright\arraybackslash}X}
 \newcommand{\rcs}{r_{\mathrm{cs}}}
@@ -88,6 +87,14 @@ Wireless sensors on bridges fail, and the nodes that survive must sleep for most
 
 Wireless accelerometers have made dense vibration monitoring of bridges affordable, but they impose two constraints that are usually treated separately. First, sensors fail, and they often fail together: during Storm Nina, 8 of the 20 accelerometers on the Hardanger Bridge stopped recording at the same time \cite{Fenerci2021}. Second, the surviving sensors run on batteries and cannot record continuously for long; they sleep for most of the time and wake to record in bursts \cite{Lynch2006,Abdulkarem2020}. When both constraints apply, the signals at the failed locations have to be reconstructed from survivors that themselves record only part of the time.
 
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{fig1_problem.png}
+  \caption{Problem setting: the response at failed sensors must be reconstructed from surviving sensors that record only part of the time to save energy. (a) Sensor layout of the Hardanger Bridge with the eight sensors lost in Storm Nina. (b) A designed schedule for the twelve survivors at wake-up cost $c=2$ and recording fraction $q=0.25$, shown over three consecutive periods of 64 samples to illustrate that the schedule repeats (the dashed lines mark the period boundaries; a burst that crosses a boundary continues into the next period without a new wake-up): six survivors record, one of them continuously so that it never has to wake, and the others sleep. The energy per period is the number of recorded samples plus $c$ times the number of wake-ups}
+  \label{fig:problem}
+\end{figure}
+
+
 The quality of such a reconstruction depends not only on the estimator but also on the sampling schedule, that is, on which surviving nodes are awake and when. In practice, the schedule is chosen without reference to the reconstruction. The same on--off pattern is typically applied to every node, often with all nodes waking together so that their records can be aligned; adaptive schemes adjust the sampling rate of each node from its own signal \cite{Alippi2010,Bhuiyan2017}, and compressive-sampling schemes draw random or multi-coset sampling instants node by node \cite{OConnor2014,Gkoktsi2017}. Yet a recorded sample is useful for a failed sensor only to the extent that it is correlated with that sensor and not already explained by the other samples. When all survivors wake together, they record largely redundant information and leave the structure unobserved for the rest of each period; the choice of schedule therefore matters as much as the choice of estimator.
 
 Existing schemes also account for energy per recorded or transmitted sample, although each wake-up carries a cost of its own. A current wireless node needs about 0.9~s to initialise after a trigger \cite{Fu2018}, and clock synchronisation before sensing has taken about 30~s in field deployments of earlier platforms \cite{Jang2010,Li2016}. At 100~Hz, 0.9~s of start-up consumes roughly as much energy as 90 recorded samples. A schedule that ignores this cost wakes nodes too often, whereas a schedule that accounts for it may prefer to keep fewer nodes awake for longer.
@@ -100,12 +107,7 @@ The contributions of this paper are fourfold. First, virtual sensing is formulat
 
 The remainder of this paper is organised as follows. Section~\ref{sec:related} reviews related work. Section~\ref{sec:method} presents the method, and Section~\ref{sec:data} describes the data and the evaluation protocol. Section~\ref{sec:results} reports the results, and Section~\ref{sec:conclusions} concludes the paper.
 
-\begin{figure}[!tbp]
-  \centering
-  \includegraphics[width=\textwidth]{fig1_problem.png}
-  \caption{Problem setting: the response at failed sensors must be reconstructed from surviving sensors that record only part of the time to save energy. (a) Sensor layout of the Hardanger Bridge with the eight sensors lost in Storm Nina. (b) A designed schedule for the twelve survivors at wake-up cost $c=2$ and recording fraction $q=0.25$, shown over three consecutive periods of 64 samples to illustrate that the schedule repeats (the dashed lines mark the period boundaries; a burst that crosses a boundary continues into the next period without a new wake-up): six survivors record, one of them continuously so that it never has to wake, and the others sleep. The energy per period is the number of recorded samples plus $c$ times the number of wake-ups}
-  \label{fig:problem}
-\end{figure}
+
 
 %=====================================================================
 \section{Related work}\label{sec:related}
