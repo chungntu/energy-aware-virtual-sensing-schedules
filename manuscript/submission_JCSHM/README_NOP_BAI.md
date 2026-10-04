@@ -33,10 +33,8 @@ python make_submission.py
 
 ## ⚠️ Cần anh/chị xác nhận hoặc bổ sung trước khi nộp
 
-1. **Khai báo dùng AI (quan trọng).** Chính sách của Springer: dùng mô hình ngôn ngữ lớn (LLM) để *soạn nội dung* phải được ghi rõ trong phần Methods; chỉ dùng AI để *biên tập câu chữ* (copy editing) thì không cần khai. Bản thảo này được soạn với sự hỗ trợ đáng kể của AI (dàn ý, viết đoạn văn, mã phân tích), nên cần quyết định cách khai báo. Gợi ý một câu đặt cuối mục 3 hoặc mục 4:
-   > *"A large language model (Claude, Anthropic) was used to assist with code development, drafting and language editing; the authors designed the study, checked all analyses and results, revised the text and take full responsibility for the content."*
-   Trong `vs4.tex` có dòng ghi chú `% TODO (authors): Springer policy ...` để nhắc chỗ này.
-2. **ORCID** của hai tác giả: đang để "[to be added]" trong trang tiêu đề.
+1. ~~Khai báo dùng AI~~ **Xong 04/10/2026:** đoạn *Use of AI tools* ở cuối mục 3 (Method) và trên trang tiêu đề, khai đúng mức hỗ trợ (mã, nháp văn bản, biên tập câu chữ) và nêu rõ tác giả chịu trách nhiệm toàn bộ.
+2. ~~ORCID~~ **Xong:** Chung Truong Thanh 0000-0002-0103-9295; Thanh Bui Tien 0000-0002-4001-9246 (trang tiêu đề, và nhập vào hệ thống).
 3. **Funding:** đang ghi "không nhận tài trợ". Nếu có đề tài hoặc quỹ, sửa trong `vs4.tex`, `src/title_page.tex`, `src/cover_letter.tex`, và khai trong hệ thống nộp bài.
 4. **Đóng góp tác giả (CRediT):** đang phân là Chung (ý tưởng, phương pháp, phần mềm, phân tích, viết bản thảo) và Thành (hướng dẫn, kiểm chứng, góp ý chỉnh sửa). Kiểm lại.
 5. **Đồng ý của đồng tác giả:** tạp chí coi việc nộp là đã có sự đồng ý của tất cả tác giả; nên gửi bản PDF cho thầy Thành duyệt trước.

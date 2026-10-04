@@ -187,6 +187,8 @@ The period $P$ is also treated as a design variable. Schedules are designed for 
 
 The trace criterion is not submodular, but it is approximately supermodular, which bounds the loss of greedy selection for unconstrained choices of samples \cite{Chamon2017}. The burst constraint and the wake-up cost fall outside the known guarantees, so the design is a principled heuristic whose quality is assessed empirically in Section~\ref{sec:res-design}. With incremental updates of the gains (Appendix~\ref{app:fast}), one design takes about a second for Hardanger (12 survivors $\times$ 64 samples) and a few minutes for HBTA (40--49 survivors $\times$ 64 samples).
 
+\paragraph{Use of AI tools} A generative AI assistant (Claude, Anthropic) was used to help implement the analysis code, draft parts of the text and edit the language of the manuscript. The authors conceived and designed the study, checked every analysis, result and reference, revised the text, and take full responsibility for the content of the article.
+
 \begin{figure}[!tbp]
   \centering
   \includegraphics[width=\textwidth]{fig2_schedule_families.png}
@@ -449,9 +451,6 @@ The study has limitations. Nodes that wake from deep sleep at high sampling rate
 \paragraph{Data availability} The Hardanger Bridge monitoring data \cite{Fenerci2021} and the Hell Bridge Test Arena benchmark data \cite{Svendsen2025} analysed in this study are publicly available from the sources given in those references.
 
 \paragraph{Code availability} The code that implements the schedule design and generates every figure and table is available from the corresponding author on reasonable request and will be released publicly upon acceptance.
-
-% TODO (authors): Springer policy -- use of large language models beyond AI-assisted copy editing must be documented
-% in the Methods section. Decide and add the appropriate statement before submission (see README in submission_JCSHM).
 
 \appendix
 \section{Combining compressive sensing with the Gaussian reconstructor}\label{app:hybrid}
