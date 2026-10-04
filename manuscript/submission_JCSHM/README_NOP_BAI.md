@@ -27,7 +27,6 @@ python make_submission.py
 - Mục **Statements and Declarations** trước tài liệu tham khảo (Funding, Competing interests, Author contributions, Data availability, Code availability). Thiếu mục này bài bị trả về.
 - Acknowledgements chuyển sang trang tiêu đề.
 - Trích dẫn số [n]; danh mục kiểu Springer (Họ + chữ cái đầu, năm trong ngoặc, DOI dạng link đầy đủ); 57 tài liệu.
-- Bài đồng hành VS3 chưa công bố: **chỉ nhắc trong văn bản, không đưa vào danh mục** (quy định của Springer); có nói rõ trong cover letter để minh bạch.
 - Chú thích hình dạng "**Fig. 1** …", không dấu chấm cuối; bỏ tiêu đề nằm bên trong Fig. 2 và Fig. 5.
 - Tiêu đề mục đánh số thập phân, không quá ba cấp.
 
