@@ -45,7 +45,7 @@ python make_submission.py
 
 ## Các bước trên hệ thống
 
-1. Vào trang tạp chí <https://link.springer.com/journal/13349>, bấm **Submit manuscript**, đăng nhập (hoặc tạo) tài khoản Springer.
+1. Vào hệ thống nộp bài **Editorial Manager** của JCSHM: <https://www.editorialmanager.com/cshm> (cũng là đích của nút "Submit your manuscript" trên <https://link.springer.com/journal/13349>). Đăng nhập, hoặc đăng ký tài khoản Editorial Manager mới cho tạp chí này (tài khoản riêng, không dùng chung tài khoản Springer).
 2. Chọn loại bài *Original Article*, dán tiêu đề, tóm tắt (lấy từ `vs4.pdf`) và 6 từ khoá.
 3. Khai tác giả theo đúng thứ tự: **Chung Truong Thanh** (corresponding, chungtt@ntu.edu.vn; UTC và Nha Trang University) – **Thanh Bui Tien** (UTC).
 4. Tải lên: bản thảo (`vs4.pdf` và file nguồn `vs4.tex` + hình hoặc `JCSHM_source_files.zip`), các hình rời `Fig1–6.tif`, trang tiêu đề, cover letter, và (tuỳ chọn) `ESM_1_code.zip`.
