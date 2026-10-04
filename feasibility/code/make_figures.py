@@ -1,0 +1,286 @@
+"""Figures 1-7 of VS4 (PAPER_TOC.md), drawn from feasibility/results.  Output: manuscript/figures/figN_*.{png,pdf}.
+Results after the energy-accounting fix of 03/10/2026 (a whole-period node pays no wake-up).
+Palette: first five slots of the validated reference categorical order (blue, orange, aqua, yellow, magenta)."""
+from __future__ import annotations
+
+import glob
+import json
+import os
+import sys
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
+from matplotlib.colors import ListedColormap  # noqa: E402
+
+HERE = Path(__file__).resolve().parent
+RES = HERE.parent / "results"
+OUT = HERE.parents[1] / "manuscript" / "figures"
+sys.path.insert(0, str(HERE))
+from burst_design import MAIN, Model, WIN, burst_mask, greedy, joint_cov, opt_phases  # noqa: E402
+
+C1, C2, C3, C4, C5 = "#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4"
+INK, INK2, GRID, SURF = "#0b0b0b", "#52514e", "#dcdbd6", "#ffffff"
+plt.rcParams.update({"font.size": 8, "axes.titlesize": 8.5, "axes.labelsize": 8, "legend.fontsize": 7.5, "xtick.labelsize": 7.5,
+                     "ytick.labelsize": 7.5, "axes.edgecolor": INK2, "axes.labelcolor": INK, "xtick.color": INK2, "ytick.color": INK2,
+                     "text.color": INK, "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.5, "axes.axisbelow": True,
+                     "axes.spines.top": False, "axes.spines.right": False, "lines.linewidth": 2, "lines.markersize": 5,
+                     "savefig.dpi": 300, "savefig.bbox": "tight", "font.family": "DejaVu Sans"})
+DS = [("hardanger", "storm", "Hardanger (wind, 2 Hz)", C1), ("hbta", "NM", "HBTA, broadband noise (100 Hz)", C2), ("hbta", "SM", "HBTA, sine sweep (100 Hz)", C3)]
+
+
+JOURNAL_NAMES = {"fig1_problem": "Fig1", "fig2_schedule_families": "Fig2", "fig3_reconstruction_prior": "Fig3",
+                 "fig4_index_accuracy": "Fig4", "fig5_schedules_c0": "Fig5", "fig6_wakeup_cost": "Fig6"}
+
+
+def save(fig, name):
+    OUT.mkdir(parents=True, exist_ok=True)
+    fig.savefig(OUT / f"{name}.png")
+    try:  # vector copy; matplotlib's PDF backend may fail to load fontTools DLLs from a long venv path on Windows
+        fig.savefig(OUT / f"{name}.pdf")
+    except ImportError:
+        fig.savefig(OUT / f"{name}.svg")
+    if name in JOURNAL_NAMES:  # Springer artwork: no titles inside figures, files named FigN, combination art >= 600 dpi
+        (OUT / "journal").mkdir(exist_ok=True)
+        fig.savefig(OUT / "journal" / f"{JOURNAL_NAMES[name]}.tif", dpi=600, pil_kwargs={"compression": "tiff_lzw"})
+    plt.close(fig); print("saved", name)
+
+
+# ---------------------------------------------------------------- Hardanger model (Figs 1-2)
+def hardanger_model():
+    from fir_index import lagged_cov
+    c = dict(np.load(MAIN / "cache" / "hardanger_timeseries_2hz.npz", allow_pickle=True))
+    Y, present, src = c["Y"], c["present"], c["source"]
+    Y = np.nan_to_num(Y - np.nanmean(Y, axis=3, keepdims=True)); full = present.all(axis=1); n = Y.shape[1]
+    tr = np.flatnonzero(~np.isin(src, ["StormOle", "StormUrd", "StormNina"]) & full)
+    J = joint_cov(lagged_cov([Y[r, :, 1] for r in tr], WIN // 2), n)
+    O = np.array([0, 1, 3, 4, 14, 15, 18, 19]); A = np.array([i for i in range(n) if i not in O])
+    model = Model(J, O, 1e-6); model.O = O
+    return model, n, O, A, c["positions"][:, :2], [str(x) for x in c["nodes"]]
+
+
+def fig1_fig2():
+    model, n, O, A, xy, names = hardanger_model()
+    q, m = 0.25, 16
+    from period_design import greedy_period
+    from wake_cost_design import burst_phase_refine
+    rng = np.random.default_rng(11)
+    from period_design import runs_of
+    c_ex = 2  # realistic for a node waking from deep sleep at 2 Hz (Table 2)
+    sched_c8 = burst_phase_refine(model, n, A, greedy_period(model, n, A, c_ex, len(A) * (m + c_ex), WIN), rng)
+    # ---- Fig 1
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7.2, 3.0), gridspec_kw={"width_ratios": [1, 1.25], "wspace": 0.3})
+    a.grid(False)
+    a.scatter(xy[A, 0], xy[A, 1], s=36, color=C1, zorder=3, label="surviving sensor", edgecolor=SURF, linewidth=1)
+    a.scatter(xy[O, 0], xy[O, 1], s=36, marker="x", color=INK, zorder=3, label="failed sensor (Storm Nina)", linewidth=1.5)
+    a.set_xlabel("position along the bridge (m)"); a.set_ylabel("transverse position (m)")
+    a.set_title("(a) Hardanger Bridge, 8 of 20 sensors failed", loc="left")
+    a.legend(loc="center", frameon=False)
+    a.set_ylim(xy[:, 1].min() - 6, xy[:, 1].max() + 6)
+    order = np.argsort(xy[A, 0]); rows = A[order]
+    img = np.concatenate([sched_c8[rows], sched_c8[rows]], axis=1).astype(float)
+    b.imshow(img, aspect="auto", cmap=ListedColormap(["#f1f0ec", C1]), interpolation="nearest")
+    b.grid(False); b.axvline(WIN - 0.5, color=INK2, lw=1, ls="--")
+    b.set_yticks(range(len(rows))); b.set_yticklabels([names[i] for i in rows], fontsize=6.5)
+    b.set_xlabel("sample within two periods (P = 64 samples, 32 s)")
+    act = int(sched_c8[A].any(axis=1).sum()); smp = int(sched_c8[A].sum()); wk = int(sum(runs_of(sched_c8[a_]) for a_ in A if sched_c8[a_].any()))
+    b.set_title(f"(b) designed schedule, c = {c_ex}: {act} of {len(A)} survivors awake", loc="left")
+    b.text(1.0, -0.30, f"energy per period = samples + c × wake-ups = {smp} + {c_ex} × {wk} = {smp + c_ex * wk}",
+           transform=b.transAxes, ha="right", fontsize=7, color=INK2)
+    save(fig, "fig1_problem")
+    # ---- Fig 2
+    masks = {"synchronised": burst_mask(n, {a_: (0, m) for a_ in A}),
+             "staggered": burst_mask(n, {a_: (int(rng.integers(WIN)), m) for a_ in A})}
+    g, start, length = greedy(model, n, A, len(A) * m, True)
+    ph, _ = opt_phases(model, n, A, length, rng, sweeps=1, phases={a_: (start[a_] or 0) for a_ in A})
+    masks["designed bursts"] = burst_mask(n, {a_: (ph[a_], length[a_]) for a_ in A})
+    masks["free slots"], _, _ = greedy(model, n, A, len(A) * m, False)
+    fig, axs = plt.subplots(1, 4, figsize=(7.2, 2.7), sharey=True, gridspec_kw={"wspace": 0.12})
+    for ax, (lab, msk) in zip(axs, masks.items()):
+        sub = msk[rows]
+        ax.imshow(sub.astype(float), aspect="auto", cmap=ListedColormap(["#f1f0ec", C1]), interpolation="nearest")
+        ax.grid(False)
+        wk = int(sum((r & ~np.roll(r, 1)).sum() if not r.all() else 0 for r in msk[A]))
+        ax.set_title(f"{lab}\nr_cs {model.rcs(msk):.3f}, {wk} wake-ups", fontsize=7)
+        ax.set_xlabel("sample in period")
+    axs[0].set_yticks(range(len(rows))); axs[0].set_yticklabels([names[i] for i in rows], fontsize=6.5)
+    save(fig, "fig2_schedule_families")
+
+
+# ---------------------------------------------------------------- Fig 3: prior
+def fig3():
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7.2, 3.1), gridspec_kw={"wspace": 0.35})
+    meth = [("gauss_joint", "space–time Gaussian"), ("interp_fir_rt", "interp. + re-trained FIR"), ("seq_gauss_fir", "sequential Gaussian"),
+            ("somp_fir", "joint-sparse CS + FIR"), ("cs_dct_fir", "per-node CS + FIR")]
+    cols = [C1, C2, C3, C4, C5]
+    x = np.arange(2); w = 0.16
+    for k, ((key, lab), col) in enumerate(zip(meth, cols)):
+        vals = []
+        for ax_ in ("y_lateral", "z_vertical"):
+            r = json.load(open(RES / f"feasibility_{ax_}.json"))
+            vals.append(np.median([r[p]["random_q0.25"][key] for p in r]))
+        a.bar(x + (k - 2) * w, vals, w * 0.9, color=col, label=lab)
+    a.set_yscale("log"); a.set_xticks(x); a.set_xticklabels(["lateral", "vertical"]); a.set_ylabel("NMSE at failed sensors (median)")
+    a.axhline(1, color=INK2, lw=0.8, ls=":"); a.text(-0.45, 1.12, "zero prediction", fontsize=6.5, color=INK2, ha="left")
+    a.set_ylim(top=8); a.set_title("(a) Hardanger, random sampling, q = 0.25", loc="left")
+    a.legend(frameon=False, fontsize=6.5, loc="upper center", bbox_to_anchor=(0.5, -0.12), ncol=2)
+    s = json.load(open(RES / "nmsm_summary.json"))["0.25"]
+    pats = ["random_k18", "blob_k18", "side_wall", "deck_row"]; lab_p = ["random", "cluster", "wall", "deck row"]
+    meth2 = [("gj_3e-4", "space–time Gaussian", C1), ("cs_fir32_nz", "CS fill + noise-aware FIR", C2), ("cs_fir8", "per-node CS + FIR", C5)]
+    xs = np.arange(len(pats))
+    for exc, mk, off in (("NM", "o", -0.15), ("SM", "s", 0.15)):
+        for j, (key, lab, col) in enumerate(meth2):
+            vals = [s[exc][p]["median"][key] for p in pats]
+            b.scatter(xs + off + (j - 1) * 0.05, vals, marker=mk, color=col, s=28, edgecolor=SURF, linewidth=0.8, zorder=3,
+                      label=lab if exc == "NM" else None)
+        full = [s[exc][p]["median"]["full_fir8"] for p in pats]
+        b.scatter(xs + off, full, marker="_", color=INK, s=60, zorder=3, label="fully recorded survivors" if exc == "NM" else None)
+    b.set_yscale("log"); b.set_xticks(xs); b.set_xticklabels(lab_p); b.set_ylabel("NMSE at failed sensors (median)")
+    b.axhline(1, color=INK2, lw=0.8, ls=":")
+    b.set_title("(b) HBTA, 8 damage states: ○ noise (NM), □ sweep (SM)", loc="left")
+    b.legend(frameon=False, fontsize=6.5, loc="upper center", bbox_to_anchor=(0.5, -0.12), ncol=2)
+    save(fig, "fig3_reconstruction_prior")
+
+
+# ---------------------------------------------------------------- Fig 4: index accuracy
+def fig4():
+    fig, ax = plt.subplots(figsize=(3.5, 3.2))
+    xs, ys = [], []
+    for ax_ in ("y_lateral", "z_vertical"):
+        r = json.load(open(RES / f"feasibility_{ax_}.json"))
+        for p in r:
+            for k, v in r[p].items():
+                if isinstance(v, dict) and "r_cs" in v:
+                    xs.append(v["r_cs"]); ys.append(v["gauss_joint"])
+    ax.scatter(xs, ys, s=14, color=C1, alpha=0.85, edgecolor=SURF, linewidth=0.5, label="Hardanger (90 test cases)")
+    hx, hy = [], []
+    for f in glob.glob(str(RES / "burst_parts" / "hbta_*.json")):
+        d = json.load(open(f))
+        for sname, v in d.items():
+            for lab in ("NM", "SM"):
+                hx.append(v["r_cs"]); hy.append(v[f"nmse_{lab}"])
+    ax.scatter(hx, hy, s=14, color=C2, alpha=0.85, edgecolor=SURF, linewidth=0.5, marker="s", label="HBTA schedules (damaged records)")
+    lim = [min(min(xs), min(hx)) * 0.7, max(max(ys), max(hy)) * 1.4]
+    ax.plot(lim, lim, color=INK2, lw=0.8, ls="--"); ax.text(lim[1] * 0.25, lim[1] * 0.17, "realised = r_cs", rotation=45, fontsize=6.5, color=INK2)
+    ax.set_xscale("log"); ax.set_yscale("log"); ax.set_xlim(lim); ax.set_ylim(lim)
+    ax.set_xlabel("a priori index r_cs"); ax.set_ylabel("realised NMSE on blind records")
+    ax.legend(frameon=False, loc="upper left", fontsize=6.5)
+    from scipy.stats import spearmanr
+    st = (f"Hardanger: Spearman {spearmanr(xs, ys)[0]:.2f}, realised/r_cs {np.median(np.array(ys) / xs):.2f}\n"
+          f"HBTA: Spearman {spearmanr(hx, hy)[0]:.2f}, realised/r_cs {np.median(np.array(hy) / hx):.1f}")
+    print("fig4 stats:", st.replace(chr(10), " | "))
+    ax.text(0.98, 0.04, st,
+            transform=ax.transAxes, ha="right", va="bottom", fontsize=6.5, color=INK2)
+    save(fig, "fig4_index_accuracy")
+
+
+# ---------------------------------------------------------------- Fig 5: schedules at c = 0
+def fig5():
+    order = [("burst_sync", "synchronised", C5), ("burst_stag", "staggered", C4), ("burst_opt", "equal bursts,\noptimised phases", C3),
+             ("burst_greedy", "designed\nbursts", C1), ("slots_greedy", "free slots\n(reference)", C2)]
+    fig, axs = plt.subplots(1, 3, figsize=(7.2, 2.8), sharey=True)
+    for ax, (ds, lab, title, _) in zip(axs, DS):
+        cells = []
+        if ds == "hardanger":
+            for f in glob.glob(str(RES / "burst_parts" / "hardanger_*.json")):
+                cells += list(json.load(open(f)).values())
+        else:
+            cells = [json.load(open(f)) for f in glob.glob(str(RES / "burst_parts" / "hbta_*.json"))]
+        key = f"nmse_{lab}"
+        for i, (s, nm, col) in enumerate(order):
+            rel = np.median([c[s][key] / c["burst_stag"][key] for c in cells]); wk = np.median([c[s]["wakeups"] for c in cells])
+            ax.bar(i, rel, 0.7, color=col)
+            ax.text(i, rel * 1.12, f"{rel:.2f}×\n{wk:.0f} wk", ha="center", va="bottom", fontsize=6.3, color=INK)
+        ax.set_yscale("log"); ax.set_xticks(range(len(order))); ax.set_xticklabels([o[1] for o in order], fontsize=6, rotation=40, ha="right", rotation_mode="anchor")
+        ax.axhline(1, color=INK2, lw=0.8, ls=":"); ax.set_title(title, fontsize=7.5); ax.set_ylim(0.3, 60)
+    axs[0].set_ylabel("NMSE relative to staggered (median)")
+    save(fig, "fig5_schedules_c0")
+
+
+# ---------------------------------------------------------------- Fig 6: wake-up cost and mechanism
+def fig6():
+    rows = json.load(open(RES / "wake_cost_rows.json"))
+    fig, axs = plt.subplots(1, 3, figsize=(7.2, 2.6))
+    cs = [0, 2, 8, 32]
+    for ds, lab, title, col in DS:
+        R = [r for r in rows if r["dataset"] == ds and r["test"] == lab]
+        med = [np.median([r["burst_stag"] / r["burst_greedy_c"] for r in R if r["c"] == c]) for c in cs]
+        axs[0].plot(range(4), med, marker="o", color=col, label=title.split(" (")[0] if ds == "hardanger" else title.replace(" (100 Hz)", ""))
+    # naive consolidation (oracle k) relative to designed
+    nv = {}
+    wk = {(r["dataset"], r["test"], r["key"], r["c"]): r for r in rows}
+    for f in glob.glob(str(RES / "consol_parts" / "*.json")):
+        st = Path(f).stem; d = json.load(open(f))
+        if st.startswith("hardanger"):
+            ax_ = st.replace("hardanger_", "")
+            for key, v in d.items():
+                p, q, c = key.split("|"); c = int(c[1:])
+                r = wk.get(("hardanger", "storm", f"{ax_}|{p}|{q}", c))
+                if r:
+                    nv.setdefault(("hardanger", "storm", c), []).append(min(x["nmse_storm"] for x in v.values()) / r["burst_greedy_c"])
+        else:
+            key = st.replace("hbta_", "")
+            for c, v in d.items():
+                c = int(c[1:])
+                for lab in ("NM", "SM"):
+                    r = wk.get(("hbta", lab, key, c))
+                    if r:
+                        nv.setdefault(("hbta", lab, c), []).append(min(x[f"nmse_{lab}"] for x in v.values()) / r[f"burst_greedy_c"])
+    for ds, lab, title, col in DS:
+        vals = [np.median(nv[(ds, lab, c)]) for c in cs[1:]]
+        axs[0].plot(range(1, 4), vals, marker="s", ls="--", lw=1.5, color=col, alpha=0.9)
+    axs[0].set_yscale("log"); axs[0].set_xticks(range(4)); axs[0].set_xticklabels([str(c) for c in cs])
+    axs[0].set_xlabel("wake-up cost c (sample-equivalents)"); axs[0].set_ylabel("error of rule / error of design")
+    axs[0].axhline(1, color=INK2, lw=0.8, ls=":")
+    axs[0].set_title("(a) solid: staggered; dashed: naive\nconcentration (oracle k)", loc="left", fontsize=7.5)
+    axs[0].set_yticks([1, 1.5, 2, 3, 4, 6, 8, 12, 16]); axs[0].set_yticklabels(["1", "1.5", "2", "3", "4", "6", "8", "12", "16"]); axs[0].minorticks_off()
+    axs[0].legend(frameon=False, fontsize=6, loc="upper left")
+    law = {}
+    for f in glob.glob(str(RES / "law_parts" / "*.json")):
+        st = Path(f).stem; ds = "hardanger" if st.startswith("hardanger") else "hbta"
+        for p, d in json.load(open(f)).items():
+            for key, x in d["designs"].items():
+                c = int(key.split("_c")[1]); law.setdefault((ds, c), []).append(x)
+    for ds, col, nm in (("hardanger", C1, "Hardanger"), ("hbta", C2, "HBTA")):
+        frac = [np.median([x["active"] / len(x["lengths"]) for x in law[(ds, c)]]) for c in cs]
+        L = [np.median([x["median_len"] for x in law[(ds, c)]]) for c in cs]
+        Lp = [np.median([x["Lstar_pred_active_median"] for x in law[(ds, c)]]) for c in cs]
+        axs[1].plot(range(4), frac, marker="o", color=col, label=nm)
+        axs[2].plot(range(4), L, marker="o", color=col, label=f"{nm}: designed")
+        axs[2].plot(range(4), Lp, marker="o", ls="--", lw=1.5, color=col, mfc=SURF, label=f"{nm}: marginal-value rule")
+    for ax in axs[1:]:
+        ax.set_xticks(range(4)); ax.set_xticklabels([str(c) for c in cs]); ax.set_xlabel("wake-up cost c")
+    axs[1].set_ylabel("fraction of survivors awake"); axs[1].set_ylim(0, 1.05)
+    axs[1].set_title("(b) survivors awake", loc="left", fontsize=7.5); axs[1].legend(frameon=False, fontsize=6.5)
+    axs[2].set_ylabel("median burst length (samples)"); axs[2].set_ylim(0, 70); axs[2].axhline(64, color=INK2, lw=0.8, ls=":")
+    axs[2].text(0.05, 65.5, "period = 64", fontsize=6, color=INK2)
+    axs[2].set_title("(c) burst length", loc="left", fontsize=7.5); axs[2].legend(frameon=False, fontsize=6, loc="upper center", bbox_to_anchor=(0.5, -0.25), ncol=2)
+    fig.tight_layout()
+    save(fig, "fig6_wakeup_cost")
+
+
+# ---------------------------------------------------------------- Fig 7: period
+def fig7():
+    rows = json.load(open(RES / "period_rows.json"))
+    fig, axs = plt.subplots(1, 3, figsize=(7.2, 2.5), sharey=True)
+    for ax, (ds, lab, title, _) in zip(axs, DS):
+        Ps = sorted({r["P"] for r in rows if r["ds"] == ds})
+        for c, col in ((0, C1), (8, C2), (32, C3)):
+            vals = [np.median([r["cell"]["stag64"][f"nmse_{lab}"] / r["cell"]["greedyP_c"][f"nmse_{lab}"]
+                               for r in rows if r["ds"] == ds and r["test"] == lab and r["c"] == c and r["P"] == P]) for P in Ps]
+            ax.plot(range(len(Ps)), vals, marker="o", color=col, label=f"c = {c}")
+        ax.set_xticks(range(len(Ps))); ax.set_xticklabels([str(P) for P in Ps]); ax.set_xlabel("schedule period P (samples)")
+        ax.set_yscale("log"); ax.axhline(1, color=INK2, lw=0.8, ls=":"); ax.set_title(title, fontsize=7.5)
+    axs[0].set_ylabel("staggered (P = 64) error / designed error"); axs[1].legend(frameon=False, fontsize=6.5, loc="upper right")
+    save(fig, "fig7_period")
+
+
+if __name__ == "__main__":
+    which = sys.argv[1:] or ["1", "3", "4", "5", "6", "7"]
+    if "1" in which or "2" in which:
+        fig1_fig2()
+    for k, f in (("3", fig3), ("4", fig4), ("5", fig5), ("6", fig6), ("7", fig7)):
+        if k in which:
+            f()

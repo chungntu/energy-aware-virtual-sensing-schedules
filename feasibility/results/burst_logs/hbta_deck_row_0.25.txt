@@ -1,0 +1,1 @@
+[hbta deck_row q=0.25  923s] burst_sync: r=0.4587 NM=0.5742 SM=0.6705 wk=48  burst_stag: r=0.0040 NM=0.0122 SM=0.0159 wk=48  burst_opt: r=0.0030 NM=0.0096 SM=0.0118 wk=48  burst_greedy_raw: r=0.0026 NM=0.0075 SM=0.0098 wk=48  burst_greedy: r=0.0024 NM=0.0074 SM=0.0095 wk=48  slots_greedy: r=0.0018 NM=0.0061 SM=0.0071 wk=247

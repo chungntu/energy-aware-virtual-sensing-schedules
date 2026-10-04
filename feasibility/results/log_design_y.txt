@@ -1,0 +1,8 @@
+C:\Users\User\AppData\Local\Temp\claude\E--03-RESEARCH-PAPERS-02-WRITING-VS4-hardanger-part-time-compressive-virtual-sensing-sparsity\f49c2e04-2755-4519-b447-b3ad0677ba62\scratchpad\design_test.py:106: RuntimeWarning: Mean of empty slice
+  Y = np.nan_to_num(Y - np.nanmean(Y, axis=3, keepdims=True)); xy = c["positions"][:, :2]; full = present.all(axis=1); n = Y.shape[1]
+[y_lateral    18s] nina_real     q=0.25 burst_sync: r_cs=0.2062 nmse=0.1918  burst_stag: r_cs=0.0535 nmse=0.0457  burst_opt: r_cs=0.0400 nmse=0.0344  slots_greedy: r_cs=0.0306 nmse=0.0245  | greedy node rates min/max = 0.02/0.62
+[y_lateral    23s] nina_real     q=0.1  burst_sync: r_cs=0.3391 nmse=0.3349  burst_stag: r_cs=0.1506 nmse=0.1360  burst_opt: r_cs=0.1151 nmse=0.1039  slots_greedy: r_cs=0.0966 nmse=0.0830  | greedy node rates min/max = 0.02/0.27
+[y_lateral    43s] one_side_east q=0.25 burst_sync: r_cs=0.1586 nmse=0.1483  burst_stag: r_cs=0.0291 nmse=0.0255  burst_opt: r_cs=0.0245 nmse=0.0207  slots_greedy: r_cs=0.0097 nmse=0.0079  | greedy node rates min/max = 0.00/0.56
+[y_lateral    48s] one_side_east q=0.1  burst_sync: r_cs=0.2548 nmse=0.2506  burst_stag: r_cs=0.1154 nmse=0.1062  burst_opt: r_cs=0.0908 nmse=0.0797  slots_greedy: r_cs=0.0588 nmse=0.0526  | greedy node rates min/max = 0.00/0.23
+[y_lateral    68s] random_0      q=0.25 burst_sync: r_cs=0.1670 nmse=0.1534  burst_stag: r_cs=0.0313 nmse=0.0263  burst_opt: r_cs=0.0246 nmse=0.0200  slots_greedy: r_cs=0.0140 nmse=0.0111  | greedy node rates min/max = 0.00/0.61
+[y_lateral    73s] random_0      q=0.1  burst_sync: r_cs=0.2612 nmse=0.2470  burst_stag: r_cs=0.1179 nmse=0.1025  burst_opt: r_cs=0.0950 nmse=0.0841  slots_greedy: r_cs=0.0712 nmse=0.0589  | greedy node rates min/max = 0.00/0.33

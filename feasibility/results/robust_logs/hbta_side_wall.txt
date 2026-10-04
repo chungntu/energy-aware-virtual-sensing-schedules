@@ -1,0 +1,8 @@
+[hbta side_wall c=0 heaviest (node 45, 56 samples)   691s] stag=0.0568 old=0.0472 new=0.0442
+[hbta side_wall c=0 random0 (node 46, 16 samples)  1046s] stag=0.0525 old=0.0447 new=0.0435
+[hbta side_wall c=0 random1 (node 54, 2 samples)  1396s] stag=0.0574 old=0.0499 new=0.0493
+[hbta side_wall c=0 random2 (node 32, 53 samples)  1762s] stag=0.0558 old=0.0464 new=0.0421
+[hbta side_wall c=8 heaviest (node 10, 64 samples)  2461s] stag=0.0603 old=0.0466 new=0.0459
+[hbta side_wall c=8 random0 (node 46, 0 samples)  2828s] stag=0.0525 old=0.0391 new=0.0386
+[hbta side_wall c=8 random1 (node 54, 0 samples)  3174s] stag=0.0574 old=0.0426 new=0.0425
+[hbta side_wall c=8 random2 (node 33, 64 samples)  3520s] stag=0.0576 old=0.0399 new=0.0393

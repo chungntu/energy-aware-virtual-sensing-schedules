@@ -1,0 +1,6 @@
+5 fold files
+== hbta z [fixed]: chosen 0.0003; per fold {'lgo_P1_SM_Y': 0.0003, 'lgo_P1_SM_Z': 0.001, 'lgo_P2_NM_Z': 0.001, 'lgo_P2_SM_Y': 0.001, 'lgo_P2_SM_Z': 1e-06}; regret per fold lgo_P1_SM_Y:1.00, lgo_P1_SM_Z:1.02, lgo_P2_NM_Z:1.00, lgo_P2_SM_Y:1.03, lgo_P2_SM_Z:1.04; per q {'0.5': 0.0003, '0.25': 0.001}
+   geometric-mean NMSE relative to best [fixed]: 1e-06:1.044  0.0001:1.013  0.0003:1.000  0.001:1.010  0.003:1.069  0.01:1.229  0.03:1.517  0.1:2.114  0.3:3.104
+== hbta z [snr]: chosen 0.0001; per fold {'lgo_P1_SM_Y': 0.0001, 'lgo_P1_SM_Z': 0.01, 'lgo_P2_NM_Z': 0.0001, 'lgo_P2_SM_Y': 0.0003, 'lgo_P2_SM_Z': 1e-06}; regret per fold lgo_P1_SM_Y:1.00, lgo_P1_SM_Z:1.07, lgo_P2_NM_Z:1.00, lgo_P2_SM_Y:1.01, lgo_P2_SM_Z:1.04; per q {'0.5': 0.0001, '0.25': 0.0001}
+   geometric-mean NMSE relative to best [snr]: 1e-06:1.015  0.0001:1.000  0.0003:1.011  0.001:1.053  0.003:1.142  0.01:1.337  0.03:1.670  0.1:2.289  0.3:3.150
+   best SNR-aware / best fixed geometric-mean NMSE = 1.025

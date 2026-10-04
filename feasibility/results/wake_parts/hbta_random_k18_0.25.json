@@ -1,0 +1,230 @@
+{
+ "c0": {
+  "burst_stag": {
+   "r_cs": 0.007946974242741267,
+   "wakeups": 40.0,
+   "samples": 640.0,
+   "active_nodes": 40.0,
+   "energy": 640.0,
+   "nmse_NM": 0.0272732221275495,
+   "nmse_SM": 0.024919606754451047
+  },
+  "burst_sync": {
+   "r_cs": 0.4330344456832038,
+   "wakeups": 40,
+   "samples": 640,
+   "active_nodes": 40,
+   "energy": 640.0,
+   "nmse_NM": 0.5737019548769313,
+   "nmse_SM": 0.6667032959959549
+  },
+  "burst_opt": {
+   "r_cs": 0.006461884703537368,
+   "wakeups": 40,
+   "samples": 640,
+   "active_nodes": 40,
+   "energy": 640.0,
+   "nmse_NM": 0.024423103944707068,
+   "nmse_SM": 0.020290039533218958
+  },
+  "burst_greedy_c0": {
+   "r_cs": 0.0056101757367382765,
+   "wakeups": 40,
+   "samples": 640,
+   "active_nodes": 40,
+   "energy": 640.0,
+   "nmse_NM": 0.020432081843922995,
+   "nmse_SM": 0.016327437134004277
+  },
+  "burst_greedy_c": {
+   "r_cs": 0.0056101757367382765,
+   "wakeups": 40,
+   "samples": 640,
+   "active_nodes": 40,
+   "energy": 640.0,
+   "nmse_NM": 0.020432081843922995,
+   "nmse_SM": 0.016327437134004277
+  },
+  "runs_greedy_c": {
+   "r_cs": 0.004488972624901,
+   "wakeups": 289,
+   "samples": 640,
+   "active_nodes": 33,
+   "energy": 640.0,
+   "nmse_NM": 0.01701821893630804,
+   "nmse_SM": 0.010736209989778232
+  },
+  "E_ref": 640
+ },
+ "c2": {
+  "burst_stag": {
+   "r_cs": 0.007946974242741267,
+   "wakeups": 40.0,
+   "samples": 640.0,
+   "active_nodes": 40.0,
+   "energy": 720.0,
+   "nmse_NM": 0.0272732221275495,
+   "nmse_SM": 0.024919606754451047
+  },
+  "burst_sync": {
+   "r_cs": 0.4330344456832038,
+   "wakeups": 40,
+   "samples": 640,
+   "active_nodes": 40,
+   "energy": 720.0,
+   "nmse_NM": 0.5737019548769313,
+   "nmse_SM": 0.6667032959959549
+  },
+  "burst_opt": {
+   "r_cs": 0.006461884703537368,
+   "wakeups": 40,
+   "samples": 640,
+   "active_nodes": 40,
+   "energy": 720.0,
+   "nmse_NM": 0.024423103944707068,
+   "nmse_SM": 0.020290039533218958
+  },
+  "burst_greedy_c0": {
+   "r_cs": 0.0056101757367382765,
+   "wakeups": 40,
+   "samples": 640,
+   "active_nodes": 40,
+   "energy": 720.0,
+   "nmse_NM": 0.020432081843922995,
+   "nmse_SM": 0.016327437134004277
+  },
+  "burst_greedy_c": {
+   "r_cs": 0.005242541016558633,
+   "wakeups": 28,
+   "samples": 664,
+   "active_nodes": 28,
+   "energy": 720.0,
+   "nmse_NM": 0.019558291568740845,
+   "nmse_SM": 0.014917201699372022
+  },
+  "runs_greedy_c": {
+   "r_cs": 0.005009399257981606,
+   "wakeups": 37,
+   "samples": 646,
+   "active_nodes": 20,
+   "energy": 720.0,
+   "nmse_NM": 0.018613383001806358,
+   "nmse_SM": 0.013526350262311526
+  },
+  "E_ref": 720
+ },
+ "c8": {
+  "burst_stag": {
+   "r_cs": 0.007946974242741267,
+   "wakeups": 40.0,
+   "samples": 640.0,
+   "active_nodes": 40.0,
+   "energy": 960.0,
+   "nmse_NM": 0.0272732221275495,
+   "nmse_SM": 0.024919606754451047
+  },
+  "burst_sync": {
+   "r_cs": 0.4330344456832038,
+   "wakeups": 40,
+   "samples": 640,
+   "active_nodes": 40,
+   "energy": 960.0,
+   "nmse_NM": 0.5737019548769313,
+   "nmse_SM": 0.6667032959959549
+  },
+  "burst_opt": {
+   "r_cs": 0.006461884703537368,
+   "wakeups": 40,
+   "samples": 640,
+   "active_nodes": 40,
+   "energy": 960.0,
+   "nmse_NM": 0.024423103944707068,
+   "nmse_SM": 0.020290039533218958
+  },
+  "burst_greedy_c0": {
+   "r_cs": 0.0056101757367382765,
+   "wakeups": 40,
+   "samples": 640,
+   "active_nodes": 40,
+   "energy": 960.0,
+   "nmse_NM": 0.020432081843922995,
+   "nmse_SM": 0.016327437134004277
+  },
+  "burst_greedy_c": {
+   "r_cs": 0.0038545481111084134,
+   "wakeups": 9,
+   "samples": 888,
+   "active_nodes": 16,
+   "energy": 960.0,
+   "nmse_NM": 0.01656722983468279,
+   "nmse_SM": 0.01043628054943583
+  },
+  "runs_greedy_c": {
+   "r_cs": 0.0038775608029308906,
+   "wakeups": 9,
+   "samples": 888,
+   "active_nodes": 16,
+   "energy": 960.0,
+   "nmse_NM": 0.016697347324542384,
+   "nmse_SM": 0.010705340148849307
+  },
+  "E_ref": 960
+ },
+ "c32": {
+  "burst_stag": {
+   "r_cs": 0.007946974242741267,
+   "wakeups": 40.0,
+   "samples": 640.0,
+   "active_nodes": 40.0,
+   "energy": 1920.0,
+   "nmse_NM": 0.0272732221275495,
+   "nmse_SM": 0.024919606754451047
+  },
+  "burst_sync": {
+   "r_cs": 0.4330344456832038,
+   "wakeups": 40,
+   "samples": 640,
+   "active_nodes": 40,
+   "energy": 1920.0,
+   "nmse_NM": 0.5737019548769313,
+   "nmse_SM": 0.6667032959959549
+  },
+  "burst_opt": {
+   "r_cs": 0.006461884703537368,
+   "wakeups": 40,
+   "samples": 640,
+   "active_nodes": 40,
+   "energy": 1920.0,
+   "nmse_NM": 0.024423103944707068,
+   "nmse_SM": 0.020290039533218958
+  },
+  "burst_greedy_c0": {
+   "r_cs": 0.0056101757367382765,
+   "wakeups": 40,
+   "samples": 640,
+   "active_nodes": 40,
+   "energy": 1920.0,
+   "nmse_NM": 0.020432081843922995,
+   "nmse_SM": 0.016327437134004277
+  },
+  "burst_greedy_c": {
+   "r_cs": 0.002707737748062322,
+   "wakeups": 1,
+   "samples": 1888,
+   "active_nodes": 30,
+   "energy": 1920.0,
+   "nmse_NM": 0.014529258360866475,
+   "nmse_SM": 0.006654228265589428
+  },
+  "runs_greedy_c": {
+   "r_cs": 0.002707737748062322,
+   "wakeups": 1,
+   "samples": 1888,
+   "active_nodes": 30,
+   "energy": 1920.0,
+   "nmse_NM": 0.014529258360866475,
+   "nmse_SM": 0.006654228265589428
+  },
+  "E_ref": 1920
+ }
+}

@@ -1,0 +1,22 @@
+test: ['MVS_P1_DS1_SM_Y_01', 'MVS_P1_DS1_SM_Z_01', 'MVS_P1_DS2_SM_Y_01', 'MVS_P1_DS2_SM_Z_01', 'MVS_P1_DS3_SM_Y_01']
+covariances ready (0 s)
+[q=0.25 nug=0.01   382s] seg 1/15 MVS_P1_DS1_SM_Y_01 @0 E/E0=0.007: random_k18: full=0.669 cs=0.810 gj=0.903 | blob_k18: full=0.907 cs=1.381 gj=1.080 | side_wall: full=0.535 cs=0.704 gj=0.669 | deck_row: full=0.533 cs=0.968 gj=1.289
+[q=0.25 nug=0.01   660s] seg 2/15 MVS_P1_DS1_SM_Y_01 @27014 E/E0=1.420: random_k18: full=0.024 cs=0.080 gj=0.051 | blob_k18: full=0.854 cs=1.387 gj=0.298 | side_wall: full=0.121 cs=0.258 gj=0.092 | deck_row: full=0.024 cs=0.081 gj=0.050
+[q=0.25 nug=0.01   804s] seg 3/15 MVS_P1_DS1_SM_Y_01 @54029 E/E0=0.070: random_k18: full=0.060 cs=0.086 gj=0.080 | blob_k18: full=0.087 cs=0.201 gj=0.111 | side_wall: full=0.024 cs=0.045 gj=0.032 | deck_row: full=0.041 cs=0.094 gj=0.093
+[q=0.25 nug=0.01   929s] seg 4/15 MVS_P1_DS1_SM_Z_01 @0 E/E0=0.005: random_k18: full=0.872 cs=1.074 gj=1.123 | blob_k18: full=1.085 cs=1.833 gj=1.350 | side_wall: full=0.951 cs=1.206 gj=1.124 | deck_row: full=0.641 cs=1.169 gj=1.355
+[q=0.25 nug=0.01  1034s] seg 5/15 MVS_P1_DS1_SM_Z_01 @27096 E/E0=3.670: random_k18: full=0.026 cs=0.068 gj=0.069 | blob_k18: full=1.103 cs=1.728 gj=0.808 | side_wall: full=0.195 cs=0.337 gj=0.151 | deck_row: full=0.012 cs=0.047 gj=0.043
+[q=0.25 nug=0.01  1142s] seg 6/15 MVS_P1_DS1_SM_Z_01 @54192 E/E0=0.016: random_k18: full=0.600 cs=0.860 gj=0.844 | blob_k18: full=0.830 cs=1.895 gj=1.023 | side_wall: full=0.539 cs=0.922 gj=0.794 | deck_row: full=0.291 cs=0.702 gj=0.724
+[q=0.25 nug=0.01  1207s] seg 7/15 MVS_P1_DS2_SM_Y_01 @0 E/E0=0.006: random_k18: full=0.611 cs=0.762 gj=0.841 | blob_k18: full=0.859 cs=1.578 gj=1.039 | side_wall: full=0.348 cs=0.554 gj=0.544 | deck_row: full=0.497 cs=0.975 gj=1.148
+[q=0.25 nug=0.01  1271s] seg 8/15 MVS_P1_DS2_SM_Y_01 @27133 E/E0=1.066: random_k18: full=0.090 cs=0.135 gj=0.129 | blob_k18: full=1.323 cs=1.634 gj=0.525 | side_wall: full=0.205 cs=0.309 gj=0.148 | deck_row: full=0.110 cs=0.160 gj=0.158
+[q=0.25 nug=0.01  1338s] seg 9/15 MVS_P1_DS2_SM_Y_01 @54266 E/E0=0.078: random_k18: full=0.077 cs=0.118 gj=0.106 | blob_k18: full=0.118 cs=0.285 gj=0.148 | side_wall: full=0.024 cs=0.051 gj=0.036 | deck_row: full=0.052 cs=0.125 gj=0.127
+[q=0.25 nug=0.01  1405s] seg 10/15 MVS_P1_DS2_SM_Z_01 @0 E/E0=0.008: random_k18: full=0.896 cs=1.162 gj=1.225 | blob_k18: full=1.182 cs=2.282 gj=1.490 | side_wall: full=0.964 cs=1.579 gj=1.485 | deck_row: full=0.732 cs=1.468 gj=1.635
+[q=0.25 nug=0.01  1470s] seg 11/15 MVS_P1_DS2_SM_Z_01 @27083 E/E0=4.227: random_k18: full=0.185 cs=0.227 gj=0.270 | blob_k18: full=0.776 cs=1.045 gj=0.926 | side_wall: full=0.328 cs=0.464 gj=0.421 | deck_row: full=0.139 cs=0.185 gj=0.271
+[q=0.25 nug=0.01  1534s] seg 12/15 MVS_P1_DS2_SM_Z_01 @54166 E/E0=0.015: random_k18: full=0.653 cs=0.888 gj=0.884 | blob_k18: full=0.908 cs=1.881 gj=1.118 | side_wall: full=0.495 cs=0.926 gj=0.779 | deck_row: full=0.291 cs=0.697 gj=0.745
+[q=0.25 nug=0.01  1601s] seg 13/15 MVS_P1_DS3_SM_Y_01 @0 E/E0=0.002: random_k18: full=0.346 cs=0.447 gj=0.443 | blob_k18: full=0.555 cs=0.920 gj=0.603 | side_wall: full=0.168 cs=0.256 gj=0.217 | deck_row: full=0.362 cs=0.582 gj=0.555
+[q=0.25 nug=0.01  1671s] seg 14/15 MVS_P1_DS3_SM_Y_01 @27113 E/E0=1.090: random_k18: full=0.010 cs=0.049 gj=0.030 | blob_k18: full=0.077 cs=0.332 gj=0.110 | side_wall: full=0.017 cs=0.086 gj=0.044 | deck_row: full=0.004 cs=0.034 gj=0.019
+[q=0.25 nug=0.01  1736s] seg 15/15 MVS_P1_DS3_SM_Y_01 @54227 E/E0=0.066: random_k18: full=0.027 cs=0.045 gj=0.036 | blob_k18: full=0.039 cs=0.110 gj=0.050 | side_wall: full=0.012 cs=0.026 gj=0.017 | deck_row: full=0.019 cs=0.047 gj=0.041
+== medians
+   random_k18  full_fir=0.1855 cs_dct_fir=0.2269 gauss_joint=0.2704 r_cs=0.0163 surv_missing_nmse={'cs_dct': 0.13965406889441134, 'gauss_joint': 0.1038520850507274}
+   blob_k18    full_fir=0.8538 cs_dct_fir=1.3871 gauss_joint=0.8076 r_cs=0.0246 surv_missing_nmse={'cs_dct': 0.1360904188643592, 'gauss_joint': 0.12753269444530213}
+   side_wall   full_fir=0.2049 cs_dct_fir=0.3366 gauss_joint=0.2169 r_cs=0.0228 surv_missing_nmse={'cs_dct': 0.181237265790977, 'gauss_joint': 0.13963248792046315}
+   deck_row    full_fir=0.1389 cs_dct_fir=0.1855 gauss_joint=0.2708 r_cs=0.0111 surv_missing_nmse={'cs_dct': 0.14041077558573675, 'gauss_joint': 0.0992247203333717}

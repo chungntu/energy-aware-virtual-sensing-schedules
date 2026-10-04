@@ -1,0 +1,32 @@
+hbta random_k18 0.25 256
+hbta random_k18 0.1 256
+hbta blob_k18 0.25 256
+hbta blob_k18 0.1 256
+hbta side_wall 0.25 256
+hbta side_wall 0.1 256
+hbta deck_row 0.25 256
+hbta deck_row 0.1 256
+hbta random_k18 0.25 128
+hbta random_k18 0.1 128
+hbta blob_k18 0.25 128
+hbta blob_k18 0.1 128
+hbta side_wall 0.25 128
+hbta side_wall 0.1 128
+hbta deck_row 0.25 128
+hbta deck_row 0.1 128
+hbta random_k18 0.25 64
+hbta random_k18 0.1 64
+hbta blob_k18 0.25 64
+hbta blob_k18 0.1 64
+hbta side_wall 0.25 64
+hbta side_wall 0.1 64
+hbta deck_row 0.25 64
+hbta deck_row 0.1 64
+hardanger y_lateral 512
+hardanger z_vertical 512
+hardanger y_lateral 256
+hardanger z_vertical 256
+hardanger y_lateral 128
+hardanger z_vertical 128
+hardanger y_lateral 64
+hardanger z_vertical 64

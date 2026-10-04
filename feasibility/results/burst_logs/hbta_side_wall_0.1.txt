@@ -1,0 +1,1 @@
+[hbta side_wall q=0.1  394s] burst_sync: r=0.5180 NM=0.7332 SM=0.9380 wk=49  burst_stag: r=0.0462 NM=0.1064 SM=0.1554 wk=49  burst_opt: r=0.0331 NM=0.0898 SM=0.1182 wk=49  burst_greedy_raw: r=0.0317 NM=0.0889 SM=0.1271 wk=48  burst_greedy: r=0.0298 NM=0.0871 SM=0.1225 wk=48  slots_greedy: r=0.0214 NM=0.0713 SM=0.0832 wk=198

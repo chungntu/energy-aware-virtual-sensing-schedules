@@ -1,0 +1,4 @@
+[q=0.25 MVS_P1_UDS_SM_Z_02 E/E0=5.07  210s] random_k18: full_fir8=0.0234 full_fir8_r03=0.0692 cs_fir8=0.0619 cs_fir8_fill=0.0605 cs_fir8_nz=0.0945 cs_fir32=0.0535 cs_fir32_nz=0.1345
+[q=0.25 MVS_P1_UDS_SM_Z_02 E/E0=5.07  230s] blob_k18: full_fir8=0.3840 full_fir8_r03=0.3205 cs_fir8=0.8072 cs_fir8_fill=0.7969 cs_fir8_nz=0.2571 cs_fir32=0.4284 cs_fir32_nz=0.2466
+[q=0.25 MVS_P1_UDS_SM_Z_02 E/E0=5.07  250s] side_wall: full_fir8=0.1303 full_fir8_r03=0.2234 cs_fir8=0.3032 cs_fir8_fill=0.3001 cs_fir8_nz=0.2955 cs_fir32=0.2370 cs_fir32_nz=0.3654
+[q=0.25 MVS_P1_UDS_SM_Z_02 E/E0=5.07  260s] deck_row: full_fir8=0.0109 full_fir8_r03=0.0279 cs_fir8=0.0451 cs_fir8_fill=0.0437 cs_fir8_nz=0.0806 cs_fir32=0.0350 cs_fir32_nz=0.1167

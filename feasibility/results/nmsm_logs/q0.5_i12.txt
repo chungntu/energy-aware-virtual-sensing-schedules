@@ -1,0 +1,5 @@
+[q=0.5 MVS_P2_DS7_NM_Z_01 E/E0=0.28] CS done (123s); surviving-node CS error/var = 0.575
+[q=0.5 MVS_P2_DS7_NM_Z_01   220s] random_k18: full_fir8=0.0053 cs_fir8=0.3685 cs_fir8_fill=0.2667 cs_fir32_nz=0.1015 gj_3e-4=0.0068 gj_1e-2=0.0082
+[q=0.5 MVS_P2_DS7_NM_Z_01   274s] blob_k18: full_fir8=0.0172 cs_fir8=0.8290 cs_fir8_fill=0.6817 cs_fir32_nz=0.1083 gj_3e-4=0.0200 gj_1e-2=0.0190
+[q=0.5 MVS_P2_DS7_NM_Z_01   345s] side_wall: full_fir8=0.0138 cs_fir8=0.7184 cs_fir8_fill=0.5807 cs_fir32_nz=0.1540 gj_3e-4=0.0158 gj_1e-2=0.0182
+[q=0.5 MVS_P2_DS7_NM_Z_01   423s] deck_row: full_fir8=0.0024 cs_fir8=0.3584 cs_fir8_fill=0.2521 cs_fir32_nz=0.0909 gj_3e-4=0.0039 gj_1e-2=0.0053

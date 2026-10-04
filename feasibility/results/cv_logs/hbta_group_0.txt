@@ -1,0 +1,1 @@
+[hbta z   980s] lgo_P1_SM_Y: fixed random_k/q0.5->0.0003 random_k/q0.25->0.001 blob_k18/q0.5->0.003 blob_k18/q0.25->0.003 side_wal/q0.5->1e-06 side_wal/q0.25->0.0001 deck_row/q0.5->0.0001 deck_row/q0.25->0.0003 | snr 0.0001 0.0001 0.001 0.03 1e-06 1e-06 0.0001 0.0003

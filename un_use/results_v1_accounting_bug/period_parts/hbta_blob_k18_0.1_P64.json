@@ -1,0 +1,95 @@
+{
+ "c0": {
+  "E_period": 240,
+  "stag64": {
+   "r_cs": 0.05573349114560566,
+   "samples_per64": 240.0,
+   "wakeups_per64": 40.0,
+   "active_nodes": 40.0,
+   "energy_per64": 240.0,
+   "nmse_NM": 0.06321896533655835,
+   "nmse_SM": 0.0917979839107754
+  },
+  "stagP": {
+   "r_cs": 0.06156273346859309,
+   "samples_per64": 240.0,
+   "wakeups_per64": 40.0,
+   "active_nodes": 40.0,
+   "energy_per64": 240.0,
+   "nmse_NM": 0.06975171505430289,
+   "nmse_SM": 0.10385408287478806,
+   "burst_len": 6
+  },
+  "greedyP_c": {
+   "r_cs": 0.030885582937594136,
+   "samples_per64": 240.0,
+   "wakeups_per64": 35.0,
+   "active_nodes": 35,
+   "energy_per64": 240.0,
+   "nmse_NM": 0.04446576572486778,
+   "nmse_SM": 0.057771765578789325
+  }
+ },
+ "c8": {
+  "E_period": 560,
+  "stag64": {
+   "r_cs": 0.05488139622455823,
+   "samples_per64": 240.0,
+   "wakeups_per64": 40.0,
+   "active_nodes": 40.0,
+   "energy_per64": 560.0,
+   "nmse_NM": 0.06306668213477906,
+   "nmse_SM": 0.09244839018916587
+  },
+  "stagP": {
+   "r_cs": 0.06401129587764454,
+   "samples_per64": 240.0,
+   "wakeups_per64": 40.0,
+   "active_nodes": 40.0,
+   "energy_per64": 560.0,
+   "nmse_NM": 0.07223954309366745,
+   "nmse_SM": 0.10677949225580244,
+   "burst_len": 6
+  },
+  "greedyP_c": {
+   "r_cs": 0.013240873926266494,
+   "samples_per64": 488.0,
+   "wakeups_per64": 9.0,
+   "active_nodes": 9,
+   "energy_per64": 560.0,
+   "nmse_NM": 0.02848970898844844,
+   "nmse_SM": 0.03545827612539183
+  }
+ },
+ "c32": {
+  "E_period": 1520,
+  "stag64": {
+   "r_cs": 0.06603458349850799,
+   "samples_per64": 240.0,
+   "wakeups_per64": 40.0,
+   "active_nodes": 40.0,
+   "energy_per64": 1520.0,
+   "nmse_NM": 0.07300015962277284,
+   "nmse_SM": 0.10699083184989619
+  },
+  "stagP": {
+   "r_cs": 0.05751701111783125,
+   "samples_per64": 240.0,
+   "wakeups_per64": 40.0,
+   "active_nodes": 40.0,
+   "energy_per64": 1520.0,
+   "nmse_NM": 0.06434838602278703,
+   "nmse_SM": 0.09517029891663328,
+   "burst_len": 6
+  },
+  "greedyP_c": {
+   "r_cs": 0.006618426067914851,
+   "samples_per64": 1008.0,
+   "wakeups_per64": 16.0,
+   "active_nodes": 16,
+   "energy_per64": 1520.0,
+   "nmse_NM": 0.028448809021918917,
+   "nmse_SM": 0.029548728404654945
+  }
+ }
+}

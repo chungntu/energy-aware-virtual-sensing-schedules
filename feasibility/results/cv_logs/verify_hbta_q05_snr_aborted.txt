@@ -1,0 +1,2 @@
+[q=0.5   183s] seg 1/15 MVS_P1_DS1_SM_Y_01 @0: random_k18: cs=0.677 stored_gj1e-2=0.715 snr_0.0001=0.712 | blob_k18: cs=0.915 stored_gj1e-2=0.828 snr_0.0001=0.824 | side_wall: cs=0.539 stored_gj1e-2=0.497 snr_0.0001=0.492 | deck_row: cs=0.543 stored_gj1e-2=0.687 snr_0.0001=0.678
+[q=0.5   463s] seg 2/15 MVS_P1_DS1_SM_Y_01 @27014: random_k18: cs=0.035 stored_gj1e-2=0.034 snr_0.0001=0.045 | blob_k18: cs=0.896 stored_gj1e-2=0.242 snr_0.0001=0.882 | side_wall: cs=0.145 stored_gj1e-2=0.059 snr_0.0001=0.120 | deck_row: cs=0.034 stored_gj1e-2=0.037 snr_0.0001=0.040

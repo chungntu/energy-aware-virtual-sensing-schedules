@@ -1,0 +1,256 @@
+{
+ "blob_k18": {
+  "c0": {
+   "heaviest": {
+    "stag": {
+     "r_cs": 0.014464703244654986,
+     "wakeups": 39.0,
+     "samples": 624.0,
+     "active_nodes": 39.0,
+     "energy": 624.0,
+     "nmse_NM": 0.03793708432082801,
+     "nmse_SM": 0.044506903227526845
+    },
+    "design_old": {
+     "r_cs": 0.010629270987342232,
+     "wakeups": 39,
+     "samples": 577,
+     "active_nodes": 39,
+     "energy": 577.0,
+     "nmse_NM": 0.03424739993708231,
+     "nmse_SM": 0.04188606922068326
+    },
+    "design_new": {
+     "r_cs": 0.00936576554279911,
+     "wakeups": 39,
+     "samples": 624,
+     "active_nodes": 39,
+     "energy": 624.0,
+     "nmse_NM": 0.029294388727449466,
+     "nmse_SM": 0.03639634643579622
+    },
+    "extra_node": 32,
+    "extra_node_samples_in_old_design": 63
+   },
+   "random0": {
+    "stag": {
+     "r_cs": 0.014415491356681409,
+     "wakeups": 39.0,
+     "samples": 624.0,
+     "active_nodes": 39.0,
+     "energy": 624.0,
+     "nmse_NM": 0.037256946829281906,
+     "nmse_SM": 0.05233692323674415
+    },
+    "design_old": {
+     "r_cs": 0.009700958543096827,
+     "wakeups": 39,
+     "samples": 601,
+     "active_nodes": 39,
+     "energy": 601.0,
+     "nmse_NM": 0.03068496336294593,
+     "nmse_SM": 0.04424806067935082
+    },
+    "design_new": {
+     "r_cs": 0.008992817122673191,
+     "wakeups": 39,
+     "samples": 624,
+     "active_nodes": 39,
+     "energy": 624.0,
+     "nmse_NM": 0.030379071868075862,
+     "nmse_SM": 0.04237594702048672
+    },
+    "extra_node": 48,
+    "extra_node_samples_in_old_design": 39
+   },
+   "random1": {
+    "stag": {
+     "r_cs": 0.013703558942962046,
+     "wakeups": 39.0,
+     "samples": 624.0,
+     "active_nodes": 39.0,
+     "energy": 624.0,
+     "nmse_NM": 0.03846867121684465,
+     "nmse_SM": 0.050322247884992725
+    },
+    "design_old": {
+     "r_cs": 0.009103757287077685,
+     "wakeups": 39,
+     "samples": 630,
+     "active_nodes": 39,
+     "energy": 630.0,
+     "nmse_NM": 0.03157674216762489,
+     "nmse_SM": 0.04213326639270507
+    },
+    "design_new": {
+     "r_cs": 0.009115784893943935,
+     "wakeups": 39,
+     "samples": 624,
+     "active_nodes": 39,
+     "energy": 624.0,
+     "nmse_NM": 0.03125662047310174,
+     "nmse_SM": 0.041360978969648486
+    },
+    "extra_node": 54,
+    "extra_node_samples_in_old_design": 10
+   },
+   "random2": {
+    "stag": {
+     "r_cs": 0.014393152246379715,
+     "wakeups": 39.0,
+     "samples": 624.0,
+     "active_nodes": 39.0,
+     "energy": 624.0,
+     "nmse_NM": 0.03852103726042805,
+     "nmse_SM": 0.05155044268445033
+    },
+    "design_old": {
+     "r_cs": 0.009018038141157425,
+     "wakeups": 39,
+     "samples": 625,
+     "active_nodes": 39,
+     "energy": 625.0,
+     "nmse_NM": 0.03066966033278898,
+     "nmse_SM": 0.04219160150683297
+    },
+    "design_new": {
+     "r_cs": 0.00914062833192908,
+     "wakeups": 39,
+     "samples": 624,
+     "active_nodes": 39,
+     "energy": 624.0,
+     "nmse_NM": 0.0310766885614008,
+     "nmse_SM": 0.04421791764107696
+    },
+    "extra_node": 38,
+    "extra_node_samples_in_old_design": 15
+   }
+  },
+  "c8": {
+   "heaviest": {
+    "stag": {
+     "r_cs": 0.014289346546172421,
+     "wakeups": 39.0,
+     "samples": 624.0,
+     "active_nodes": 39.0,
+     "energy": 936.0,
+     "nmse_NM": 0.03897721757262926,
+     "nmse_SM": 0.0516419732238317
+    },
+    "design_old": {
+     "r_cs": 0.007491843862895586,
+     "wakeups": 7,
+     "samples": 840,
+     "active_nodes": 14,
+     "energy": 896.0,
+     "nmse_NM": 0.03091033705537455,
+     "nmse_SM": 0.048549220699259724
+    },
+    "design_new": {
+     "r_cs": 0.007148450972503717,
+     "wakeups": 11,
+     "samples": 848,
+     "active_nodes": 16,
+     "energy": 936.0,
+     "nmse_NM": 0.030048354360267572,
+     "nmse_SM": 0.03412433406554566
+    },
+    "extra_node": 4,
+    "extra_node_samples_in_old_design": 64
+   },
+   "random0": {
+    "stag": {
+     "r_cs": 0.014415491356681409,
+     "wakeups": 39.0,
+     "samples": 624.0,
+     "active_nodes": 39.0,
+     "energy": 936.0,
+     "nmse_NM": 0.037256946829281906,
+     "nmse_SM": 0.05233692323674415
+    },
+    "design_old": {
+     "r_cs": 0.007394984285057027,
+     "wakeups": 7,
+     "samples": 840,
+     "active_nodes": 14,
+     "energy": 896.0,
+     "nmse_NM": 0.0303856357269233,
+     "nmse_SM": 0.04552567123430585
+    },
+    "design_new": {
+     "r_cs": 0.0070206724501730156,
+     "wakeups": 10,
+     "samples": 856,
+     "active_nodes": 16,
+     "energy": 936.0,
+     "nmse_NM": 0.028360324771019234,
+     "nmse_SM": 0.03561570356719711
+    },
+    "extra_node": 48,
+    "extra_node_samples_in_old_design": 64
+   },
+   "random1": {
+    "stag": {
+     "r_cs": 0.013703558942962046,
+     "wakeups": 39.0,
+     "samples": 624.0,
+     "active_nodes": 39.0,
+     "energy": 936.0,
+     "nmse_NM": 0.03846867121684465,
+     "nmse_SM": 0.050322247884992725
+    },
+    "design_old": {
+     "r_cs": 0.006887763725010321,
+     "wakeups": 7,
+     "samples": 904,
+     "active_nodes": 15,
+     "energy": 960.0,
+     "nmse_NM": 0.029937874928188453,
+     "nmse_SM": 0.03971274515802374
+    },
+    "design_new": {
+     "r_cs": 0.007574339012682785,
+     "wakeups": 13,
+     "samples": 832,
+     "active_nodes": 15,
+     "energy": 936.0,
+     "nmse_NM": 0.031145081254179606,
+     "nmse_SM": 0.04831822456747776
+    },
+    "extra_node": 54,
+    "extra_node_samples_in_old_design": 0
+   },
+   "random2": {
+    "stag": {
+     "r_cs": 0.014393152246379715,
+     "wakeups": 39.0,
+     "samples": 624.0,
+     "active_nodes": 39.0,
+     "energy": 936.0,
+     "nmse_NM": 0.03852103726042805,
+     "nmse_SM": 0.05155044268445033
+    },
+    "design_old": {
+     "r_cs": 0.006656685391353112,
+     "wakeups": 7,
+     "samples": 904,
+     "active_nodes": 15,
+     "energy": 960.0,
+     "nmse_NM": 0.02848616689545001,
+     "nmse_SM": 0.03923580224848686
+    },
+    "design_new": {
+     "r_cs": 0.006978128430283892,
+     "wakeups": 10,
+     "samples": 856,
+     "active_nodes": 16,
+     "energy": 936.0,
+     "nmse_NM": 0.028044598386458675,
+     "nmse_SM": 0.03913584384704855
+    },
+    "extra_node": 38,
+    "extra_node_samples_in_old_design": 0
+   }
+  }
+ }
+}

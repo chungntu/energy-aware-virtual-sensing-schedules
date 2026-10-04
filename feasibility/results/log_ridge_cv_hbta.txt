@@ -1,0 +1,21 @@
+[cv] P1_SM_Y random_k18: best rho 0
+[cv] P1_SM_Y blob_k18: best rho 0.003
+[cv] P1_SM_Y side_wall: best rho 0
+[cv] P1_SM_Y deck_row: best rho 0
+[cv] P1_SM_Z random_k18: best rho 0
+[cv] P1_SM_Z blob_k18: best rho 0.01
+[cv] P1_SM_Z side_wall: best rho 0
+[cv] P1_SM_Z deck_row: best rho 0
+[cv] P2_NM_Z random_k18: best rho 0
+[cv] P2_NM_Z blob_k18: best rho 0
+[cv] P2_NM_Z side_wall: best rho 0
+[cv] P2_NM_Z deck_row: best rho 0
+[cv] P2_SM_Y random_k18: best rho 0
+[cv] P2_SM_Y blob_k18: best rho 0
+[cv] P2_SM_Y side_wall: best rho 0
+[cv] P2_SM_Y deck_row: best rho 0
+[cv] P2_SM_Z random_k18: best rho 0
+[cv] P2_SM_Z blob_k18: best rho 0
+[cv] P2_SM_Z side_wall: best rho 0
+[cv] P2_SM_Z deck_row: best rho 0
+== chosen FIR ridge (healthy group CV) = 0; per pattern {'random_k18': 0.0, 'blob_k18': 0.0, 'side_wall': 0.0, 'deck_row': 0.0}; rel: 0:1.000 0.001:1.061 0.003:1.154 0.01:1.360 0.03:1.684 0.1:2.274 0.3:3.193

@@ -1,0 +1,6 @@
+loaded 10 UDS records (9s)
+lagged sums ready (27s)
+[hbta z   147s] loo_MVS_P1_UDS_SM_Y_01: random_k/q0.5->0.0001 random_k/q0.25->0.0003 blob_k18/q0.5->0.003 blob_k18/q0.25->0.003 side_wal/q0.5->0.0001 side_wal/q0.25->0.0003 deck_row/q0.5->0.0001 deck_row/q0.25->0.0003
+[hbta z   347s] loo_MVS_P1_UDS_SM_Y_02: random_k/q0.5->1e-06 random_k/q0.25->0.0001 blob_k18/q0.5->0.0003 blob_k18/q0.25->0.001 side_wal/q0.5->1e-06 side_wal/q0.25->1e-06 deck_row/q0.5->1e-06 deck_row/q0.25->0.0001
+[hbta z   811s] loo_MVS_P1_UDS_SM_Z_01: random_k/q0.5->0.0003 random_k/q0.25->0.001 blob_k18/q0.5->0.01 blob_k18/q0.25->0.003 side_wal/q0.5->0.001 side_wal/q0.25->0.001 deck_row/q0.5->0.0001 deck_row/q0.25->0.001
+[hbta z  1466s] loo_MVS_P1_UDS_SM_Z_02: random_k/q0.5->0.0001 random_k/q0.25->0.0003 blob_k18/q0.5->0.001 blob_k18/q0.25->0.001 side_wal/q0.5->0.0003 side_wal/q0.25->0.0003 deck_row/q0.5->0.0001 deck_row/q0.25->0.0003

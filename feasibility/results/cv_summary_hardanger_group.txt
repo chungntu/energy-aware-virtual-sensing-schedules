@@ -1,0 +1,11 @@
+4 fold files
+== hardanger y_lateral [fixed]: chosen 0.001; per fold {'LowWind': 0.03, 'StormRoar': 1e-06, 'StormTor': 1e-06, 'normal_2014_09': 0.001}; regret per fold LowWind:1.14, StormRoar:1.03, StormTor:1.02, normal_2014_09:1.00; per q {'0.5': 0.001, '0.25': 0.003, '0.1': 0.003}
+   geometric-mean NMSE relative to best [fixed]: 1e-06:1.099  0.0001:1.036  0.0003:1.011  0.001:1.000  0.003:1.006  0.01:1.054  0.03:1.186  0.1:1.524  0.3:2.151
+== hardanger y_lateral [snr]: chosen 0.0001; per fold {'LowWind': 0.0001, 'StormRoar': 1e-06, 'StormTor': 1e-06, 'normal_2014_09': 0.001}; regret per fold LowWind:1.00, StormRoar:1.00, StormTor:1.00, normal_2014_09:1.01; per q {'0.5': 0.0001, '0.25': 0.0001, '0.1': 0.0001}
+   geometric-mean NMSE relative to best [snr]: 1e-06:1.047  0.0001:1.000  0.0003:1.018  0.001:1.061  0.003:1.119  0.01:1.209  0.03:1.333  0.1:1.566  0.3:1.942
+   best SNR-aware / best fixed geometric-mean NMSE = 0.994
+== hardanger z_vertical [fixed]: chosen 0.01; per fold {'LowWind': 0.1, 'StormRoar': 1e-06, 'StormTor': 1e-06, 'normal_2014_09': 1e-06}; regret per fold LowWind:1.17, StormRoar:1.07, StormTor:1.06, normal_2014_09:1.00; per q {'0.5': 0.01, '0.25': 0.01, '0.1': 0.0003}
+   geometric-mean NMSE relative to best [fixed]: 1e-06:1.129  0.0001:1.021  0.0003:1.019  0.001:1.015  0.003:1.007  0.01:1.000  0.03:1.015  0.1:1.102  0.3:1.318
+== hardanger z_vertical [snr]: chosen 0.0003; per fold {'LowWind': 0.0003, 'StormRoar': 1e-06, 'StormTor': 1e-06, 'normal_2014_09': 1e-06}; regret per fold LowWind:1.00, StormRoar:1.02, StormTor:1.00, normal_2014_09:1.01; per q {'0.5': 0.0003, '0.25': 0.0003, '0.1': 0.0001}
+   geometric-mean NMSE relative to best [snr]: 1e-06:1.056  0.0001:1.009  0.0003:1.000  0.001:1.012  0.003:1.059  0.01:1.160  0.03:1.291  0.1:1.471  0.3:1.691
+   best SNR-aware / best fixed geometric-mean NMSE = 0.953

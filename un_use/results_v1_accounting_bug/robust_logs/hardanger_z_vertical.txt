@@ -1,0 +1,26 @@
+E:\03 RESEARCH PAPERS\02 WRITING\VS4_hardanger_part_time_compressive_virtual_sensing_sparsity\feasibility\code\robustness_design.py:75: RuntimeWarning: Mean of empty slice
+  Y = np.nan_to_num(Y - np.nanmean(Y, axis=3, keepdims=True)); xy = c_["positions"][:, :2]; full = present.all(axis=1); n = Y.shape[1]
+[hardanger z_vertical nina_real c=0 heaviest (node 13, 55 samples)    24s] stag=0.1123 old=0.1140 new=0.0790
+[hardanger z_vertical nina_real c=0 random0 (node 17, 0 samples)    31s] stag=0.0993 old=0.0678 new=0.0760
+[hardanger z_vertical nina_real c=0 random1 (node 12, 30 samples)    38s] stag=0.1143 old=0.0776 new=0.0780
+[hardanger z_vertical nina_real c=0 random2 (node 9, 4 samples)    44s] stag=0.1249 old=0.0659 new=0.0773
+[hardanger z_vertical nina_real c=8 heaviest (node 12, 64 samples)    55s] stag=0.1086 old=0.0774 new=0.0562
+[hardanger z_vertical nina_real c=8 random0 (node 17, 0 samples)    59s] stag=0.0993 old=0.0522 new=0.0594
+[hardanger z_vertical nina_real c=8 random1 (node 13, 64 samples)    64s] stag=0.1241 old=0.0826 new=0.0593
+[hardanger z_vertical nina_real c=8 random2 (node 9, 0 samples)    68s] stag=0.1249 old=0.0496 new=0.0551
+[hardanger z_vertical one_side_east c=0 heaviest (node 12, 53 samples)    75s] stag=0.1207 old=0.0944 new=0.0691
+[hardanger z_vertical one_side_east c=0 random0 (node 19, 0 samples)    79s] stag=0.0958 old=0.0517 new=0.0585
+[hardanger z_vertical one_side_east c=0 random1 (node 17, 0 samples)    83s] stag=0.1174 old=0.0517 new=0.0585
+[hardanger z_vertical one_side_east c=0 random2 (node 10, 47 samples)    86s] stag=0.1182 old=0.0812 new=0.0578
+[hardanger z_vertical one_side_east c=8 heaviest (node 2, 64 samples)    95s] stag=0.1154 old=0.0555 new=0.0449
+[hardanger z_vertical one_side_east c=8 random0 (node 19, 0 samples)    99s] stag=0.0958 old=0.0363 new=0.0419
+[hardanger z_vertical one_side_east c=8 random1 (node 17, 0 samples)   103s] stag=0.1174 old=0.0363 new=0.0419
+[hardanger z_vertical one_side_east c=8 random2 (node 12, 64 samples)   108s] stag=0.1187 old=0.0655 new=0.0420
+[hardanger z_vertical random_0 c=0 heaviest (node 12, 63 samples)   116s] stag=0.1031 old=0.1302 new=0.0623
+[hardanger z_vertical random_0 c=0 random0 (node 19, 0 samples)   120s] stag=0.0888 old=0.0594 new=0.0663
+[hardanger z_vertical random_0 c=0 random1 (node 15, 5 samples)   124s] stag=0.1078 old=0.0592 new=0.0664
+[hardanger z_vertical random_0 c=0 random2 (node 8, 22 samples)   128s] stag=0.1030 old=0.0770 new=0.0650
+[hardanger z_vertical random_0 c=8 heaviest (node 0, 64 samples)   137s] stag=0.1088 old=0.0816 new=0.0615
+[hardanger z_vertical random_0 c=8 random0 (node 19, 0 samples)   142s] stag=0.0888 old=0.0424 new=0.0483
+[hardanger z_vertical random_0 c=8 random1 (node 15, 0 samples)   146s] stag=0.1078 old=0.0393 new=0.0466
+[hardanger z_vertical random_0 c=8 random2 (node 9, 0 samples)   151s] stag=0.1109 old=0.0447 new=0.0489

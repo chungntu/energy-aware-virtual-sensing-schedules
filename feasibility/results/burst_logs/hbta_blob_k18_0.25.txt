@@ -1,0 +1,1 @@
+[hbta blob_k18 q=0.25  856s] burst_sync: r=0.4392 NM=0.5555 SM=0.6747 wk=40  burst_stag: r=0.0133 NM=0.0370 SM=0.0471 wk=40  burst_opt: r=0.0111 NM=0.0355 SM=0.0477 wk=40  burst_greedy_raw: r=0.0094 NM=0.0324 SM=0.0446 wk=40  burst_greedy: r=0.0091 NM=0.0312 SM=0.0419 wk=40  slots_greedy: r=0.0080 NM=0.0288 SM=0.0383 wk=300

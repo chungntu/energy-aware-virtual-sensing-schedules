@@ -1,0 +1,26 @@
+# Large derived data caches (rebuilt by the scripts from the public data sets)
+*.npz
+*.h5
+*.mat
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# LaTeX build files (the compiled PDFs are tracked)
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# Windows folder decoration
+desktop.ini
+folder_red.ico
+Thumbs.db

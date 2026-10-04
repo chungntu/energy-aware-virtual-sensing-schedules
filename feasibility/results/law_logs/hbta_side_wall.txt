@@ -1,0 +1,8 @@
+[hbta side_wall   113s] q=0.25 c=0: active 49/49, burst median 11 (mean 16.0), full-period 0; predicted L* median (all / active) 5 / 5; tau median 24.0
+[hbta side_wall   221s] q=0.25 c=2: active 33/49, burst median 20 (mean 24.7), full-period 0; predicted L* median (all / active) 8 / 8; tau median 24.0
+[hbta side_wall   353s] q=0.25 c=8: active 21/49, burst median 61 (mean 51.8), full-period 10; predicted L* median (all / active) 10 / 10; tau median 24.0
+[hbta side_wall   630s] q=0.25 c=32: active 37/49, burst median 64 (mean 62.7), full-period 36; predicted L* median (all / active) 32 / 32; tau median 24.0
+[hbta side_wall   664s] q=0.1 c=0: active 48/49, burst median 4 (mean 6.1), full-period 0; predicted L* median (all / active) 5 / 4; tau median 24.0
+[hbta side_wall   710s] q=0.1 c=2: active 20/49, burst median 18 (mean 17.6), full-period 0; predicted L* median (all / active) 8 / 8; tau median 24.0
+[hbta side_wall   774s] q=0.1 c=8: active 12/49, burst median 62 (mean 52.5), full-period 5; predicted L* median (all / active) 10 / 10; tau median 24.0
+[hbta side_wall   973s] q=0.1 c=32: active 29/49, burst median 64 (mean 63.1), full-period 28; predicted L* median (all / active) 32 / 32; tau median 24.0

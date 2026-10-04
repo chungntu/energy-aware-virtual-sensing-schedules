@@ -1,0 +1,14 @@
+E:\03 RESEARCH PAPERS\02 WRITING\VS4_hardanger_part_time_compressive_virtual_sensing_sparsity\feasibility\code\verify_nugget.py:42: RuntimeWarning: Mean of empty slice
+  Y = np.nan_to_num(Y - np.nanmean(Y, axis=3, keepdims=True)); xy = c["positions"][:, :2]; full = present.all(axis=1); n = Y.shape[1]
+[y_lateral] nina_real done
+[y_lateral] one_side_east done
+[y_lateral] random_0 done
+[y_lateral] random_1 done
+[y_lateral] random_2 done
+== hardanger y_lateral: {"fixed_nugget": 0.001, "snr_nu0": 0.0001, "n_cells": 45, "fixed_cv_over_old_median": 1.0199788952527469, "fixed_cv_over_old_range": [0.9989780848906532, 1.091803403837778], "fixed_cv_wins_vs_best_fair": 45, "best_fair_over_fixed_cv_median": 5.262207128149418, "snr_cv_over_old_median": 1.001210763145484, "snr_cv_over_old_range": [0.993109073285319, 1.0086009447607802], "snr_cv_wins_vs_best_fair": 45, "best_fair_over_snr_cv_median": 5.349480945747631, "best_fair_over_old_median": 5.350178115954173}
+[z_vertical] nina_real done
+[z_vertical] one_side_east done
+[z_vertical] random_0 done
+[z_vertical] random_1 done
+[z_vertical] random_2 done
+== hardanger z_vertical: {"fixed_nugget": 0.01, "snr_nu0": 0.0003, "n_cells": 45, "fixed_cv_over_old_median": 1.063090173254012, "fixed_cv_over_old_range": [1.0198864721051237, 1.2473720303896378], "fixed_cv_wins_vs_best_fair": 45, "best_fair_over_fixed_cv_median": 2.8270059602733135, "snr_cv_over_old_median": 1.0162244101598985, "snr_cv_over_old_range": [0.9981425991016333, 1.1643161543671272], "snr_cv_wins_vs_best_fair": 45, "best_fair_over_snr_cv_median": 2.9045935019728137, "best_fair_over_old_median": 2.941262236987869}

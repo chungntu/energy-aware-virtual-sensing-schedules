@@ -1,0 +1,10 @@
+ready 430s
+-- chunk @0: segment variance / healthy prior variance = 0.005
+   random_k18 full_fir=0.872 cs_dct_fir=1.079 gj: 1e-06->1.399 0.0001->1.367 0.001->1.267 0.01->1.134 0.03->1.069  (844s)
+   deck_row   full_fir=0.641 cs_dct_fir=1.181 gj: 1e-06->1.983 0.0001->1.900 0.001->1.667 0.01->1.349 0.03->1.189  (1418s)
+-- chunk @27096: segment variance / healthy prior variance = 3.670
+   random_k18 full_fir=0.026 cs_dct_fir=0.069 gj: 1e-06->0.123 0.0001->0.113 0.001->0.085 0.01->0.068 0.03->0.070  (1910s)
+   deck_row   full_fir=0.012 cs_dct_fir=0.048 gj: 1e-06->0.073 0.0001->0.066 0.001->0.050 0.01->0.044 0.03->0.045  (2341s)
+-- chunk @54192: segment variance / healthy prior variance = 0.016
+   random_k18 full_fir=0.600 cs_dct_fir=0.868 gj: 1e-06->1.093 0.0001->1.064 0.001->0.970 0.01->0.846 0.03->0.796  (2646s)
+   deck_row   full_fir=0.291 cs_dct_fir=0.713 gj: 1e-06->1.124 0.0001->1.071 0.001->0.920 0.01->0.713 0.03->0.632  (2866s)

@@ -1,0 +1,5 @@
+[q=0.25 seg 2] CS fill + self-validation done (175s); median eps/var = 0.212, true missing-sample err/var = 0.168
+[q=0.25 seg 2   608s] random_k18: cs_fir8_range8=0.0858 cs_fir8=0.0855 cs_fir8_fill=0.0854 cs_fir8_nz=0.0746 cs_fir32=0.0737 cs_fir32_nz=0.0680 gj=0.0918 hybrid=0.0665
+[q=0.25 seg 2   982s] blob_k18: cs_fir8_range8=0.2007 cs_fir8=0.2002 cs_fir8_fill=0.2019 cs_fir8_nz=0.1204 cs_fir32=0.1171 cs_fir32_nz=0.0880 gj=0.1511 hybrid=0.0965
+[q=0.25 seg 2  1551s] side_wall: cs_fir8_range8=0.0449 cs_fir8=0.0448 cs_fir8_fill=0.0444 cs_fir8_nz=0.0363 cs_fir32=0.0318 cs_fir32_nz=0.0283 gj=0.0356 hybrid=0.0251
+[q=0.25 seg 2  2028s] deck_row: cs_fir8_range8=0.0940 cs_fir8=0.0937 cs_fir8_fill=0.0942 cs_fir8_nz=0.0670 cs_fir32=0.0686 cs_fir32_nz=0.0547 gj=0.1240 hybrid=0.0584

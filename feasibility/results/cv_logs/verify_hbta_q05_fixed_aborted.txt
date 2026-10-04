@@ -1,0 +1,1 @@
+[q=0.5   465s] seg 1/15 MVS_P1_DS1_SM_Y_01 @0: random_k18: cs=0.677 stored_gj1e-2=0.715 fixed_0.0003=0.728 fixed_0.01=0.715 | blob_k18: cs=0.915 stored_gj1e-2=0.828 fixed_0.0003=0.948 fixed_0.01=0.828 | side_wall: cs=0.539 stored_gj1e-2=0.497 fixed_0.0003=0.500 fixed_0.01=0.497 | deck_row: cs=0.543 stored_gj1e-2=0.687 fixed_0.0003=0.706 fixed_0.01=0.687
