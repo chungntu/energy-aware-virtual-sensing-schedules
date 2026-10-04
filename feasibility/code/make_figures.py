@@ -70,25 +70,34 @@ def fig1_fig2():
     from period_design import runs_of
     c_ex = 2  # realistic for a node waking from deep sleep at 2 Hz (Table 2)
     sched_c8 = burst_phase_refine(model, n, A, greedy_period(model, n, A, c_ex, len(A) * (m + c_ex), WIN), rng)
-    # ---- Fig 1
-    fig, (a, b) = plt.subplots(1, 2, figsize=(7.2, 3.0), gridspec_kw={"width_ratios": [1, 1.25], "wspace": 0.3})
+    # ---- Fig 1 (stacked: sensor layout on top, three periods of the designed schedule below)
+    n_per = 3
+    fig, (a, b) = plt.subplots(2, 1, figsize=(7.2, 5.9), gridspec_kw={"height_ratios": [1, 1.9], "hspace": 0.75})
     a.grid(False)
-    a.scatter(xy[A, 0], xy[A, 1], s=36, color=C1, zorder=3, label="surviving sensor", edgecolor=SURF, linewidth=1)
-    a.scatter(xy[O, 0], xy[O, 1], s=36, marker="x", color=INK, zorder=3, label="failed sensor (Storm Nina)", linewidth=1.5)
-    a.set_xlabel("position along the bridge (m)"); a.set_ylabel("transverse position (m)")
-    a.set_title("(a) Hardanger Bridge, 8 of 20 sensors failed", loc="left")
-    a.legend(loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=1, frameon=False)
-    a.set_ylim(xy[:, 1].min() - 6, xy[:, 1].max() + 6)
+    a.scatter(xy[A, 0], xy[A, 1], s=40, color=C1, zorder=3, label="surviving sensor", edgecolor=SURF, linewidth=1)
+    a.scatter(xy[O, 0], xy[O, 1], s=40, marker="x", color=INK, zorder=3, label="failed sensor (Storm Nina)", linewidth=1.6)
+    for k in range(len(xy)):
+        a.annotate(names[k].replace(" East", "E").replace(" Vest", "W"), xy[k], textcoords="offset points",
+                   xytext=(0, 7 if xy[k, 1] > 0 else -11), ha="center", fontsize=5.5, color=INK2)
+    a.set_xlabel("position along the bridge (m)"); a.set_ylabel("transverse\nposition (m)")
+    a.set_title("(a) Hardanger Bridge: 8 of 20 sensors failed in Storm Nina", loc="left")
+    a.set_ylim(xy[:, 1].min() - 7, xy[:, 1].max() + 7)
+    a.legend(loc="upper center", bbox_to_anchor=(0.5, -0.36), ncol=2, frameon=False)
     order = np.argsort(xy[A, 0]); rows = A[order]
-    img = np.concatenate([sched_c8[rows], sched_c8[rows]], axis=1).astype(float)
+    img = np.concatenate([sched_c8[rows]] * n_per, axis=1).astype(float)
     b.imshow(img, aspect="auto", cmap=ListedColormap(["#f1f0ec", C1]), interpolation="nearest")
-    b.grid(False); b.axvline(WIN - 0.5, color=INK2, lw=1, ls="--")
-    b.set_yticks(range(len(rows))); b.set_yticklabels([names[i] for i in rows], fontsize=6.5)
-    b.set_xlabel("sample within two periods (P = 64 samples, 32 s)")
+    b.grid(False)
+    for k in range(1, n_per):
+        b.axvline(k * WIN - 0.5, color=INK2, lw=1, ls="--")
+    for k in range(n_per):
+        b.text(k * WIN + WIN / 2 - 0.5, -0.9, f"period {k + 1}", ha="center", va="bottom", fontsize=7, color=INK2)
+    b.set_yticks(range(len(rows))); b.set_yticklabels([names[i].replace(" Vest", " West") for i in rows], fontsize=6.5)
+    b.set_xticks(range(0, n_per * WIN + 1, 32))
+    b.set_xlabel("sample (P = 64 samples = 32 s per period)")
     act = int(sched_c8[A].any(axis=1).sum()); smp = int(sched_c8[A].sum()); wk = int(sum(runs_of(sched_c8[a_]) for a_ in A if sched_c8[a_].any()))
-    b.set_title(f"(b) designed schedule, c = {c_ex}: {act} of {len(A)} survivors awake", loc="left")
-    b.text(1.0, -0.30, f"energy per period = samples + c × wake-ups = {smp} + {c_ex} × {wk} = {smp + c_ex * wk}",
-           transform=b.transAxes, ha="right", fontsize=7, color=INK2)
+    b.set_title(f"(b) designed schedule, c = {c_ex}: {act} of {len(A)} survivors awake", loc="left", pad=14)
+    b.text(1.0, -0.20, f"energy per period = samples + c × wake-ups = {smp} + {c_ex} × {wk} = {smp + c_ex * wk}",
+           transform=b.transAxes, ha="right", va="top", fontsize=7, color=INK2)
     save(fig, "fig1_problem")
     # ---- Fig 2
     masks = {"synchronised": burst_mask(n, {a_: (0, m) for a_ in A}),
