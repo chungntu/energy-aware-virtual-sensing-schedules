@@ -67,6 +67,8 @@ def sp_entry(typ, f):
     if typ == "inproceedings":
         pp = f", pp {f['pages']}" if "pages" in f else ""
         return f"{au} ({year}) {title}. In: {f['booktitle']}{pp}.{doi}"
+    if typ == "book":
+        return f"{au} ({year}) {title}. {f['publisher']}, {f['address']}."
     if typ == "techreport":
         return f"{au} ({year}) {title}. {f.get('type', 'Report')} {f.get('number', '')}, {f['institution']}."
     return f"{au} ({year}) {title}. {f.get('note', '')}."

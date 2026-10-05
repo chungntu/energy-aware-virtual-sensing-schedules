@@ -914,3 +914,32 @@ Tỉ số NMSE trung vị so le / thiết kế (khoảng), chu kỳ 64:
 
 **Hình và bảng đã cập nhật:** Fig. 1b, 2, 6, 7 (`make_figures.py`); Bảng 3–4 (`make_tables.py`, `manuscript/tables/tables.md`). Văn bản đã cập nhật: `PAPER_SKELETON_EN.md`, `PAPER_OUTLINE.md`, `PAPER_TOC.md`, `manuscript/01_introduction.md`, `manuscript/03_method.md`, `manuscript/figures/captions.md`.
 
+
+
+## 20. Đường cong sai số – năng lượng và ví dụ khôi phục (05/10/2026), XONG
+
+Mã: `feasibility/code/energy_curve.py` (c = 2; m = 3, 6, 10, 16, 24, 32 mẫu/chu kỳ P = 64; so le = trung vị 5 lần rút; thiết kế = `greedy_period` + `burst_phase_refine`). Kết quả: `feasibility/results/energy_curve_rows.json`, `energy_curve_summary.md`. Hình: `manuscript/figures/fig8_energy_curve.png` (`make_figures.py energy`).
+
+| Data | m (q) | E / E_cont | NMSE sync | NMSE staggered | NMSE design | energy saving of design at the staggered error (median, range) |
+|---|---|---|---|---|---|---|
+| Hardanger | 3 (0.05) | 0.078 | 0.5104 | 0.3584 | 0.2101 | – |
+| Hardanger | 6 (0.09) | 0.125 | 0.4010 | 0.1953 | 0.1178 | 32% (21–36%), 4/6 cells |
+| Hardanger | 10 (0.16) | 0.188 | 0.3425 | 0.1118 | 0.0724 | 34% (17–37%), 6/6 cells |
+| Hardanger | 16 (0.25) | 0.281 | 0.2686 | 0.0637 | 0.0380 | 28% (19–38%), 6/6 cells |
+| Hardanger | 24 (0.38) | 0.406 | 0.1997 | 0.0381 | 0.0211 | 30% (24–38%), 6/6 cells |
+| Hardanger | 32 (0.50) | 0.531 | 0.1403 | 0.0251 | 0.0128 | 31% (28–38%), 6/6 cells |
+| HBTA NM | 3 (0.05) | 0.078 | 0.7961 | 0.1456 | 0.0580 | – |
+| HBTA NM | 6 (0.09) | 0.125 | 0.7331 | 0.0626 | 0.0373 | 35% (35–35%), 1/4 cells |
+| HBTA NM | 10 (0.16) | 0.188 | 0.6662 | 0.0419 | 0.0310 | 44% (36–49%), 4/4 cells |
+| HBTA NM | 16 (0.25) | 0.281 | 0.5681 | 0.0322 | 0.0258 | 42% (37–45%), 4/4 cells |
+| HBTA NM | 24 (0.38) | 0.406 | 0.4615 | 0.0275 | 0.0219 | 37% (34–42%), 4/4 cells |
+| HBTA NM | 32 (0.50) | 0.531 | 0.3511 | 0.0246 | 0.0206 | 36% (33–43%), 4/4 cells |
+| HBTA SM | 3 (0.05) | 0.078 | 0.9056 | 0.2140 | 0.0838 | – |
+| HBTA SM | 6 (0.09) | 0.125 | 0.8387 | 0.0833 | 0.0446 | 33% (30–36%), 2/4 cells |
+| HBTA SM | 10 (0.16) | 0.188 | 0.7684 | 0.0513 | 0.0344 | 41% (30–49%), 4/4 cells |
+| HBTA SM | 16 (0.25) | 0.281 | 0.6726 | 0.0360 | 0.0284 | 45% (32–56%), 4/4 cells |
+| HBTA SM | 24 (0.38) | 0.406 | 0.5491 | 0.0298 | 0.0202 | 39% (35–56%), 4/4 cells |
+| HBTA SM | 32 (0.50) | 0.531 | 0.4297 | 0.0242 | 0.0168 | 37% (31–43%), 4/4 cells |
+**Kết luận:** để đạt cùng sai số với lịch so le, lịch thiết kế cần ít năng lượng hơn khoảng **30% trên Hardanger** và **35–45% trên HBTA** (trung vị theo mẫu hỏng; nội suy log–log). Ở m = 3 không tính được vì lịch so le không xuống tới sai số đó trong khoảng năng lượng đã chạy. Lịch đồng bộ kém hơn rất xa ở mọi mức năng lượng.
+
+**Ví dụ khôi phục (Fig. 6, `make_figures.py rec`):** H9 East, bản ghi bão Ole có phương sai lớn nhất, q = 0.25, c = 2; NMSE so le (trung vị 5 lần rút, seed 100–104) 0.080, thiết kế 0.035.

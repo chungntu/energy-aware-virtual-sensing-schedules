@@ -2,3 +2,5 @@
 [hbta side_wall m=6    55s] E/E_cont=0.125  sync 0.7332  stag 0.1064  design 0.0665 (energy 392/392)
 [hbta side_wall m=10   156s] E/E_cont=0.188  sync 0.6672  stag 0.0784  design 0.0590 (energy 588/588)
 [hbta side_wall m=16   286s] E/E_cont=0.281  sync 0.5625  stag 0.0616  design 0.0514 (energy 882/882)
+[hbta side_wall m=24   553s] E/E_cont=0.406  sync 0.4605  stag 0.0523  design 0.0460 (energy 1274/1274)
+[hbta side_wall m=32   988s] E/E_cont=0.531  sync 0.3762  stag 0.0480  design 0.0437 (energy 1666/1666)

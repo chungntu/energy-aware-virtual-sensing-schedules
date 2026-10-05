@@ -155,14 +155,14 @@ is the budget given to every schedule. The design question then reads: for a giv
 
 \subsection{Minimum mean-square-error estimation and a priori error index}\label{sec:mmse}
 
-Because all sensors record the same structure, their joint behaviour can be learned from healthy records. The reconstruction operates on windows of $W=64$ samples: the signals of all $n$ sensors within a window are stacked into a vector $\mathbf{x}$ of dimension $nW$. Its covariance $\Sigma$ follows from the lagged covariances $C(\tau)=\mathrm{E}[\mathbf{y}(t)\,\mathbf{y}(t+\tau)^{\mathsf{T}}]$ of the $n$ sensor signals for $|\tau|<W$, which are estimated once by pooling healthy records; $\Sigma$ is block-Toeplitz in time and is assembled directly from $C(\tau)$, without any structural model.
+Because all sensors record the same structure, their joint behaviour can be learned from healthy records. The reconstruction operates on windows of $W=64$ samples: the signals of all $n$ sensors within a window are stacked into a vector $\mathbf{x}$ of dimension $nW$. Its covariance $\Sigma$ follows from the lagged covariances $C(\tau)=\mathrm{E}[\mathbf{y}(t)\,\mathbf{y}(t+\tau)^{\mathsf{T}}]$ of the $n$ sensor signals for $|\tau|<W$, which are estimated once by pooling healthy records; $\Sigma$ is block-Toeplitz in time and is assembled directly from $C(\tau)$.
 
 In each window, let $\Sset$ denote the entries of $\mathbf{x}$ recorded under the schedule and $\Lset$ the entries of the failed sensors. The failed entries are reconstructed by the Gaussian conditional mean
 \begin{equation}
   \hat{\mathbf{x}}_{\Lset} = \Sigma_{\Lset\Sset}\left(\Sigma_{\Sset\Sset}+\nu I\right)^{-1}\mathbf{x}_{\Sset},
   \label{eq:mmse}
 \end{equation}
-which is the minimum mean-square-error estimate for Gaussian signals and the best linear estimate otherwise; in geostatistical terms, it is space--time kriging. It exploits the recorded samples of all survivors at all lags within the window simultaneously. The estimator follows Kullaa~\cite{Kullaa2010}, who reconstructed a sensor from the others by the same conditional mean learned on healthy data; here it also supplies the expected error on which the schedule design rests.
+so that each reconstructed value is a weighted sum of the recorded samples, with weights set by their covariances with the failed sensor. The weighted sum draws on every sample that any survivor records within the window, whether at the same instant or at another. This estimate has the smallest mean-square error when the signals are Gaussian and the smallest among linear estimates when they are not; in geostatistics it is known as space--time kriging~\cite{Cressie2011}. The estimator follows Kullaa~\cite{Kullaa2010}, who reconstructed a sensor from the others by the same conditional mean learned on healthy data; here it also supplies the expected error on which the schedule design rests.
 
 The diagonal term $\nu$, the nugget, represents measurement noise and model mismatch. It is chosen by cross-validation on healthy data in which whole operating conditions are held out: one source of records at a time on Hardanger (low wind, each storm and the routine campaign) and one excitation configuration with its repetitions on HBTA. Holding out single records proved optimistic, because repetitions of the same configuration then remain in the training data. On HBTA, the selected nugget is a fixed fraction, $3\times10^{-4}$, of the mean variance. On Hardanger, whose response amplitude varies by orders of magnitude between low wind and storms, the best rule scales the nugget with the signal level of each window, $\nu_t=\nu_0\,s/e_w$, which corresponds to a fixed absolute noise level; this rule is used for the comparison of reconstruction priors (Section~\ref{sec:res-prior}). For the schedule experiments on Hardanger, a small fixed nugget of $10^{-6}$ of the mean variance is used, so that all schedules share one gain matrix per window phase; Section~\ref{sec:res-index} shows that the resulting index is accurate on that structure.
 
@@ -652,6 +652,9 @@ Ercan T, Papadimitriou C (2021) Optimal sensor placement for reliable virtual se
 
 \bibitem{Brunelli2015}
 Brunelli D, Caione C (2015) Sparse recovery optimization in wireless sensor networks with a sub-Nyquist sampling rate. Sensors 15(7):16654--16673. \url{https://doi.org/10.3390/s150716654}
+
+\bibitem{Cressie2011}
+Cressie N, Wikle CK (2011) Statistics for Spatio-Temporal Data. Wiley, Hoboken, NJ.
 
 \bibitem{Svendsen2025}
 Svendsen BT, Fr{\o}seth GT, {\O}iseth O, R{\o}nnquist A (2025) A data set from an extensive experimental benchmark study of the HBTA bridge subject to imposed damage. Journal of Structural Engineering 151(12):04725004. \url{https://doi.org/10.1061/JSENDH.STENG-14818}

@@ -3,3 +3,4 @@
 [hbta random_k18 m=10   170s] E/E_cont=0.188  sync 0.6686  stag 0.0386  design 0.0260 (energy 480/480)
 [hbta random_k18 m=16   296s] E/E_cont=0.281  sync 0.5737  stag 0.0273  design 0.0196 (energy 720/720)
 [hbta random_k18 m=24   522s] E/E_cont=0.406  sync 0.4626  stag 0.0212  design 0.0159 (energy 1040/1040)
+[hbta random_k18 m=32   904s] E/E_cont=0.531  sync 0.3508  stag 0.0179  design 0.0149 (energy 1360/1360)
