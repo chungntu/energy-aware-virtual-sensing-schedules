@@ -155,7 +155,7 @@ is the budget given to every schedule. The design question then reads: for a giv
 
 \subsection{Minimum mean-square-error estimation and a priori error index}\label{sec:mmse}
 
-Because all sensors record the same structure, their joint behaviour is summarised by the lagged covariances $C(\tau)=\mathrm{E}[\mathbf{y}(t)\,\mathbf{y}(t+\tau)^{\mathsf{T}}]$ of the $n$ sensor signals, estimated once by pooling healthy records, for $|\tau|<W$. The signals of all $n$ sensors over a window of $W=64$ samples are stacked into a vector $\mathbf{x}$ of dimension $nW$, whose covariance $\Sigma$ is block-Toeplitz in time and is assembled directly from $C(\tau)$, without any structural model.
+Because all sensors record the same structure, their joint behaviour can be learned from healthy records. The reconstruction operates on windows of $W=64$ samples: the signals of all $n$ sensors within a window are stacked into a vector $\mathbf{x}$ of dimension $nW$. Its covariance $\Sigma$ follows from the lagged covariances $C(\tau)=\mathrm{E}[\mathbf{y}(t)\,\mathbf{y}(t+\tau)^{\mathsf{T}}]$ of the $n$ sensor signals for $|\tau|<W$, which are estimated once by pooling healthy records; $\Sigma$ is block-Toeplitz in time and is assembled directly from $C(\tau)$, without any structural model.
 
 In each window, let $\Sset$ denote the entries of $\mathbf{x}$ recorded under the schedule and $\Lset$ the entries of the failed sensors. The failed entries are reconstructed by the Gaussian conditional mean
 \begin{equation}
