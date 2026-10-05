@@ -111,24 +111,22 @@ def fig1_fig2():
         a.annotate(names[k].replace(" East", "E").replace(" Vest", "W"), xy[k], textcoords="offset points",
                    xytext=(0, 7 if xy[k, 1] > 0 else -11), ha="center", fontsize=5.5, color=INK2)
     a.set_xlabel("position along the bridge (m)"); a.set_ylabel("transverse\nposition (m)")
-    a.set_title("(a) Hardanger Bridge: 8 of 20 sensors failed in Storm Nina", loc="left")
+    a.set_title("(a)", loc="left")
     a.set_ylim(xy[:, 1].min() - 7, xy[:, 1].max() + 7)
     a.legend(loc="upper center", bbox_to_anchor=(0.5, -0.36), ncol=2, frameon=False)
     order = np.argsort(xy[A, 0]); rows = A[order]
     img = np.concatenate([sched_c8[rows]] * n_per, axis=1).astype(float)
     schedule_raster(b, img > 0.5)
-    schedule_legend(b, y=-0.165, loc="upper left", x=0.0)
+    schedule_legend(b, y=-0.19, loc="upper center", x=0.5)
     for k in range(1, n_per):
         b.axvline(k * WIN - 0.5, color=INK2, lw=1, ls="--")
     for k in range(n_per):
         b.text(k * WIN + WIN / 2 - 0.5, -0.9, f"period {k + 1}", ha="center", va="bottom", fontsize=7, color=INK2)
     b.set_yticks(range(len(rows))); b.set_yticklabels([names[i].replace(" Vest", " West") for i in rows], fontsize=6.5)
     b.set_xticks(range(0, n_per * WIN + 1, 32))
-    b.set_xlabel("sample (P = 64 samples = 32 s per period)")
+    b.set_xlabel("sample")
     act = int(sched_c8[A].any(axis=1).sum()); smp = int(sched_c8[A].sum()); wk = int(sum(runs_of(sched_c8[a_]) for a_ in A if sched_c8[a_].any()))
-    b.set_title(f"(b) designed schedule, c = {c_ex}: {act} of {len(A)} survivors awake", loc="left", pad=14)
-    b.text(1.0, -0.20, f"energy per period = samples + c × wake-ups = {smp} + {c_ex} × {wk} = {smp + c_ex * wk}",
-           transform=b.transAxes, ha="right", va="top", fontsize=7, color=INK2)
+    b.set_title("(b)", loc="left", pad=14)
     save(fig, "fig1_problem")
     # ---- Fig 2
     masks = {"synchronised": burst_mask(n, {a_: (0, m) for a_ in A}),
