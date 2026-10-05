@@ -35,6 +35,25 @@ JOURNAL_NAMES = {"fig1_problem": "Fig1", "fig2_schedule_families": "Fig2", "fig3
                  "fig4_index_accuracy": "Fig4", "fig5_schedules_c0": "Fig5", "fig6_wakeup_cost": "Fig6"}
 
 
+def schedule_raster(ax, mask, cell=8):
+    """Schedule raster: white = asleep, blue = recording, light-grey cell grid (rows = nodes, columns every `cell` samples)."""
+    nr, nc = mask.shape
+    ax.imshow(mask.astype(float), aspect="auto", cmap=ListedColormap(["#ffffff", C1]), vmin=0, vmax=1, interpolation="nearest")
+    ax.grid(False)
+    for r in range(nr + 1):
+        ax.axhline(r - 0.5, color="#c9c8c3", lw=0.6, zorder=2)
+    for x in range(0, nc + 1, cell):
+        ax.axvline(x - 0.5, color="#c9c8c3", lw=0.5, zorder=2)
+    for sp in ax.spines.values():
+        sp.set_visible(True); sp.set_color(INK2); sp.set_linewidth(0.8)
+
+
+def schedule_legend(ax, y=1.0, loc="lower right", x=1.0):
+    from matplotlib.patches import Patch
+    h = [Patch(facecolor=C1, edgecolor="#c9c8c3", label="recording"), Patch(facecolor="#ffffff", edgecolor="#9a9994", label="asleep")]
+    ax.legend(handles=h, loc=loc, bbox_to_anchor=(x, y), ncol=2, frameon=False, fontsize=7, handlelength=1.2, borderaxespad=0.2)
+
+
 def save(fig, name):
     OUT.mkdir(parents=True, exist_ok=True)
     fig.savefig(OUT / f"{name}.png")
@@ -85,8 +104,8 @@ def fig1_fig2():
     a.legend(loc="upper center", bbox_to_anchor=(0.5, -0.36), ncol=2, frameon=False)
     order = np.argsort(xy[A, 0]); rows = A[order]
     img = np.concatenate([sched_c8[rows]] * n_per, axis=1).astype(float)
-    b.imshow(img, aspect="auto", cmap=ListedColormap(["#f1f0ec", C1]), interpolation="nearest")
-    b.grid(False)
+    schedule_raster(b, img > 0.5)
+    schedule_legend(b, y=-0.165, loc="upper left", x=0.0)
     for k in range(1, n_per):
         b.axvline(k * WIN - 0.5, color=INK2, lw=1, ls="--")
     for k in range(n_per):
@@ -109,12 +128,14 @@ def fig1_fig2():
     fig, axs = plt.subplots(1, 4, figsize=(7.2, 2.7), sharey=True, gridspec_kw={"wspace": 0.12})
     for ax, (lab, msk) in zip(axs, masks.items()):
         sub = msk[rows]
-        ax.imshow(sub.astype(float), aspect="auto", cmap=ListedColormap(["#f1f0ec", C1]), interpolation="nearest")
-        ax.grid(False)
+        schedule_raster(ax, sub)
         wk = int(sum((r & ~np.roll(r, 1)).sum() if not r.all() else 0 for r in msk[A]))
         ax.set_title(f"{lab}\nr_cs {model.rcs(msk):.3f}, {wk} wake-ups", fontsize=7)
         ax.set_xlabel("sample in period")
-    axs[0].set_yticks(range(len(rows))); axs[0].set_yticklabels([names[i] for i in rows], fontsize=6.5)
+    axs[0].set_yticks(range(len(rows))); axs[0].set_yticklabels([names[i].replace(" Vest", " West") for i in rows], fontsize=6.5)
+    from matplotlib.patches import Patch
+    fig.legend(handles=[Patch(facecolor=C1, edgecolor="#c9c8c3", label="recording"), Patch(facecolor="#ffffff", edgecolor="#9a9994", label="asleep")],
+               loc="lower center", bbox_to_anchor=(0.5, -0.17), ncol=2, frameon=False, fontsize=7, handlelength=1.2)
     save(fig, "fig2_schedule_families")
 
 
