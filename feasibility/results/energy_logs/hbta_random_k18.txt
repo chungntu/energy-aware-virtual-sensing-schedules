@@ -1,0 +1,5 @@
+[hbta random_k18 m=3    21s] E/E_cont=0.078  sync 0.7973  stag 0.1442  design 0.0645 (energy 200/200)
+[hbta random_k18 m=6    65s] E/E_cont=0.125  sync 0.7331  stag 0.0619  design 0.0364 (energy 320/320)
+[hbta random_k18 m=10   170s] E/E_cont=0.188  sync 0.6686  stag 0.0386  design 0.0260 (energy 480/480)
+[hbta random_k18 m=16   296s] E/E_cont=0.281  sync 0.5737  stag 0.0273  design 0.0196 (energy 720/720)
+[hbta random_k18 m=24   522s] E/E_cont=0.406  sync 0.4626  stag 0.0212  design 0.0159 (energy 1040/1040)

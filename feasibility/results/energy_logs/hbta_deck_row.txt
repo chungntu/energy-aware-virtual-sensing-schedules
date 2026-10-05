@@ -1,0 +1,5 @@
+[hbta deck_row m=3    20s] E/E_cont=0.078  sync 0.7948  stag 0.0926  design 0.0319 (energy 240/240)
+[hbta deck_row m=6    59s] E/E_cont=0.125  sync 0.7371  stag 0.0345  design 0.0162 (energy 384/384)
+[hbta deck_row m=10   163s] E/E_cont=0.188  sync 0.6652  stag 0.0189  design 0.0107 (energy 576/576)
+[hbta deck_row m=16   289s] E/E_cont=0.281  sync 0.5742  stag 0.0122  design 0.0073 (energy 864/864)
+[hbta deck_row m=24   524s] E/E_cont=0.406  sync 0.4720  stag 0.0078  design 0.0051 (energy 1248/1248)

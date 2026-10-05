@@ -32,7 +32,8 @@ DS = [("hardanger", "storm", "Hardanger (wind, 2 Hz)", C1), ("hbta", "NM", "HBTA
 
 
 JOURNAL_NAMES = {"fig1_problem": "Fig1", "fig2_schedule_families": "Fig2", "fig3_reconstruction_prior": "Fig3",
-                 "fig4_index_accuracy": "Fig4", "fig5_schedules_c0": "Fig5", "fig6_wakeup_cost": "Fig6"}
+                 "fig4_index_accuracy": "Fig4", "fig5_schedules_c0": "Fig5", "fig6_reconstruction_example": "Fig6",
+                 "fig7_wakeup_cost": "Fig7", "fig8_energy_curve": "Fig8"}
 
 
 SLEEP = "#c9c8c3"
@@ -298,7 +299,7 @@ def fig6():
     axs[2].text(0.05, 65.5, "period = 64", fontsize=6, color=INK2)
     axs[2].set_title("(c) burst length", loc="left", fontsize=7.5); axs[2].legend(frameon=False, fontsize=6, loc="upper center", bbox_to_anchor=(0.5, -0.25), ncol=2)
     fig.tight_layout()
-    save(fig, "fig6_wakeup_cost")
+    save(fig, "fig7_wakeup_cost")
 
 
 # ---------------------------------------------------------------- Fig 7: period
@@ -317,10 +318,82 @@ def fig7():
     save(fig, "fig7_period")
 
 
+# ---------------------------------------------------------------- reconstruction example (time histories)
+def fig_reconstruction_example():
+    """Measured and reconstructed vertical acceleration at failed sensor H9 East (Storm Ole), staggered vs designed schedule,
+    equal energy (q = 0.25, c = 2); same schedules as Figs 1-2."""
+    from fir_index import lagged_cov
+    from period_design import greedy_period
+    from wake_cost_design import burst_phase_refine
+    cc = dict(np.load(MAIN / "cache" / "hardanger_timeseries_2hz.npz", allow_pickle=True))
+    Y, present, src = cc["Y"], cc["present"], cc["source"]
+    Y = np.nan_to_num(Y - np.nanmean(Y, axis=3, keepdims=True)); full = present.all(axis=1); n = Y.shape[1]
+    tr = np.flatnonzero(~np.isin(src, ["StormOle", "StormUrd", "StormNina"]) & full)
+    te = np.flatnonzero((src == "StormOle") & full)
+    J = joint_cov(lagged_cov([Y[r, :, 1] for r in tr], WIN // 2), n)
+    O = np.array([0, 1, 3, 4, 14, 15, 18, 19]); A = np.array([i for i in range(n) if i not in O])
+    model = Model(J, O, 1e-6); model.O = O
+    m, c_ex, target = 16, 2, 14                      # q = 0.25, c = 2, failed sensor H9 East
+    rng = np.random.default_rng(11)
+    designed = burst_phase_refine(model, n, A, greedy_period(model, n, A, c_ex, len(A) * (m + c_ex), WIN), rng)
+    k = int(np.where(O == target)[0][0])
+    rec = te[int(np.argmax([np.var(Y[r, target, 1]) for r in te]))]
+    y = Y[rec, :, 1].astype(float); nw = y.shape[1] // WIN
+    Yw = y[:, :nw * WIN].reshape(n, nw, WIN).transpose(1, 0, 2).reshape(nw, -1)
+    true = Yw[:, target * WIN:(target + 1) * WIN].ravel()
+
+    def recon(mask):
+        r, obs, K = model.gain(mask)
+        pr = (Yw[:, obs] @ K)[:, k * WIN:(k + 1) * WIN].ravel()
+        return pr, float(np.sum((true - pr) ** 2) / np.sum(true ** 2))
+    # staggered: the median of five random-phase draws (as in Section 5.3)
+    draws = [burst_mask(n, {a: (int(ph), m) for a, ph in zip(A, np.random.default_rng(100 + d).integers(0, WIN, len(A)))}) for d in range(5)]
+    scored = sorted((recon(msk)[1], d) for d, msk in enumerate(draws))
+    staggered = draws[scored[2][1]]
+    preds, nmse = {}, {}
+    for lab, mask in (("staggered", staggered), ("designed", designed)):
+        preds[lab], nmse[lab] = recon(mask)
+    seg = 2 * WIN                                     # 64 s window with the largest response
+    s0 = max(range(0, len(true) - seg, WIN), key=lambda s_: np.sum(true[s_:s_ + seg] ** 2))
+    t = np.arange(seg) / 2.0
+    fig, axs = plt.subplots(2, 1, figsize=(7.2, 4.0), sharex=True, gridspec_kw={"hspace": 0.3, "height_ratios": [1.4, 1]})
+    a, b = axs
+    a.plot(t, true[s0:s0 + seg], color=INK, lw=1.6, label="measured")
+    a.plot(t, preds["staggered"][s0:s0 + seg], color=C2, lw=1.2, ls="--", label=f"staggered schedule (NMSE {nmse['staggered']:.3f})")
+    a.plot(t, preds["designed"][s0:s0 + seg], color=C1, lw=1.2, label=f"designed schedule (NMSE {nmse['designed']:.3f})")
+    a.set_ylabel("acceleration (m/s$^2$)"); a.set_title("(a)", loc="left")
+    a.legend(loc="lower center", bbox_to_anchor=(0.5, 1.02), ncol=3, frameon=False, fontsize=7)
+    b.plot(t, preds["staggered"][s0:s0 + seg] - true[s0:s0 + seg], color=C2, lw=1.2, ls="--")
+    b.plot(t, preds["designed"][s0:s0 + seg] - true[s0:s0 + seg], color=C1, lw=1.2)
+    b.axhline(0, color=INK2, lw=0.6)
+    b.set_ylabel("error (m/s$^2$)"); b.set_xlabel("time (s)"); b.set_title("(b)", loc="left")
+    print("reconstruction example:", str(src[rec]), cc["start"][rec] if "start" in cc else "", nmse, "staggered draws:", [round(x, 4) for x, _ in scored])
+    save(fig, "fig6_reconstruction_example")
+
+
+# ---------------------------------------------------------------- error versus energy budget (c = 2)
+def fig_energy_curve():
+    rows = json.load(open(RES / "energy_curve_rows.json"))
+    fig, axs = plt.subplots(1, 3, figsize=(7.2, 2.7), sharey=False, gridspec_kw={"wspace": 0.32})
+    for ax, (ds, lab, title, _) in zip(axs, DS):
+        R = [r for r in rows if r["ds"] == ds and r["test"] == lab]
+        ms = sorted({r["m"] for r in R})
+        E = [np.median([r["E_frac"] for r in R if r["m"] == m]) for m in ms]
+        for key, name, col, ls, mk in (("sync", "synchronised", C5, ":", "^"), ("stag", "staggered", C2, "--", "s"), ("design", "designed", C1, "-", "o")):
+            y = [np.median([r[key] for r in R if r["m"] == m]) for m in ms]
+            ax.plot(E, y, color=col, ls=ls, marker=mk, ms=4, lw=1.6, label=name)
+        ax.set_xscale("log"); ax.set_yscale("log")
+        ax.set_xticks([0.1, 0.2, 0.5]); ax.set_xticklabels(["0.1", "0.2", "0.5"]); ax.minorticks_off()
+        ax.set_title(title, fontsize=7.5); ax.set_xlabel("energy / continuous recording")
+    axs[0].set_ylabel("NMSE at failed sensors (median)")
+    axs[0].legend(frameon=False, fontsize=6.5, loc="lower left")
+    save(fig, "fig8_energy_curve")
+
+
 if __name__ == "__main__":
     which = sys.argv[1:] or ["1", "3", "4", "5", "6", "7"]
     if "1" in which or "2" in which:
         fig1_fig2()
-    for k, f in (("3", fig3), ("4", fig4), ("5", fig5), ("6", fig6), ("7", fig7)):
+    for k, f in (("3", fig3), ("4", fig4), ("5", fig5), ("6", fig6), ("7", fig7), ("rec", fig_reconstruction_example), ("energy", fig_energy_curve)):
         if k in which:
             f()

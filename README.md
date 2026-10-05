@@ -3,7 +3,7 @@
 Manuscript, code and results for the paper by **Chung Truong Thanh** (corresponding author, chungtt@ntu.edu.vn) and **Thanh Bui Tien**
 (University of Transport and Communications, Hanoi; Nha Trang University).
 
-**Status:** full manuscript and submission package ready (October 2026); target journal *Journal of Civil Structural Health Monitoring* (Springer).
+**Status:** full manuscript and submission package ready (October 2026); target journal *Structural Control and Health Monitoring* (Wiley).
 
 ## What the paper does
 
@@ -20,7 +20,7 @@ and the Hell Bridge Test Arena (shaker excitation, 100 Hz, damaged states).
 | `manuscript/latex/` | **Single working manuscript** `vs4.tex` → `vs4.pdf`; reference data `refs.bib`; `to_jcshm.py --bib-only` regenerates the reference list |
 | `manuscript/figures/` | Figures 1–6 (PNG, SVG) and `journal/Fig1–6.tif` (600 dpi); captions in `captions.md` |
 | `manuscript/tables/tables.md` | Tables 1–4 and B1 with sources |
-| `manuscript/submission_JCSHM/` | Submission package (manuscript, figures, title page, cover letter, optional code ESM); rebuilt by `make_submission.py`; checklist `README_NOP_BAI.md` |
+| `manuscript/submission_SCHM/` | Submission package (manuscript, figures, title page, cover letter, optional code ESM); rebuilt by `make_submission.py`; checklist `README_NOP_BAI.md` |
 | `feasibility/code/` | All experiments: reconstruction priors, nugget cross-validation, schedule design (`burst_design.py`, `wake_cost_design.py`, `period_design.py`), robustness, burst-length analysis, `make_figures.py`, `make_tables.py` |
 | `feasibility/results/` | Result JSON/Markdown summaries and run logs (large `.npz` caches are not tracked) |
 | `FEASIBILITY_TEST.md` | Complete experiment log and decisions (Vietnamese), sections 0–19 |
@@ -44,5 +44,5 @@ python rerun_accounting_fix.py     # schedule-design experiments (sections 11, 1
 python make_figures.py             # figures
 python make_tables.py              # table values
 cd ../../manuscript/latex && pdflatex vs4.tex
-cd ../submission_JCSHM && python make_submission.py
+cd ../submission_SCHM && python make_submission.py
 ```

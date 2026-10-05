@@ -1,0 +1,4 @@
+[hbta blob_k18 m=3    20s] E/E_cont=0.078  sync 0.7928  stag 0.1470  design 0.0515 (energy 200/200)
+[hbta blob_k18 m=6    58s] E/E_cont=0.125  sync 0.7290  stag 0.0632  design 0.0382 (energy 320/320)
+[hbta blob_k18 m=10   158s] E/E_cont=0.188  sync 0.6552  stag 0.0453  design 0.0361 (energy 480/480)
+[hbta blob_k18 m=16   290s] E/E_cont=0.281  sync 0.5555  stag 0.0370  design 0.0321 (energy 720/720)
