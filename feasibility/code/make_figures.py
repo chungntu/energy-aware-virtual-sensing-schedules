@@ -35,22 +35,34 @@ JOURNAL_NAMES = {"fig1_problem": "Fig1", "fig2_schedule_families": "Fig2", "fig3
                  "fig4_index_accuracy": "Fig4", "fig5_schedules_c0": "Fig5", "fig6_wakeup_cost": "Fig6"}
 
 
-def schedule_raster(ax, mask, cell=8):
-    """Schedule raster: white = asleep, blue = recording, light-grey cell grid (rows = nodes, columns every `cell` samples)."""
+SLEEP = "#c9c8c3"
+
+
+def schedule_raster(ax, mask, height=0.55):
+    """Schedule as one thin bar per node on a white background: blue = recording, grey = asleep; rows do not touch."""
     nr, nc = mask.shape
-    ax.imshow(mask.astype(float), aspect="auto", cmap=ListedColormap(["#ffffff", C1]), vmin=0, vmax=1, interpolation="nearest")
-    ax.grid(False)
-    for r in range(nr + 1):
-        ax.axhline(r - 0.5, color="#c9c8c3", lw=0.6, zorder=2)
-    for x in range(0, nc + 1, cell):
-        ax.axvline(x - 0.5, color="#c9c8c3", lw=0.5, zorder=2)
-    for sp in ax.spines.values():
-        sp.set_visible(True); sp.set_color(INK2); sp.set_linewidth(0.8)
+    ax.set_facecolor("white"); ax.grid(False)
+    for r in range(nr):
+        row = mask[r]
+        ax.broken_barh([(-0.5, nc)], (r - height / 2, height), facecolors=SLEEP, edgecolor="none", zorder=1)
+        t = 0
+        while t < nc:
+            if row[t]:
+                u = t
+                while u < nc and row[u]:
+                    u += 1
+                ax.broken_barh([(t - 0.5, u - t)], (r - height / 2, height), facecolors=C1, edgecolor="none", zorder=2)
+                t = u
+            else:
+                t += 1
+    ax.set_xlim(-0.5, nc - 0.5); ax.set_ylim(nr - 0.5, -0.5)
+    for sp in ("top", "right"):
+        ax.spines[sp].set_visible(False)
 
 
 def schedule_legend(ax, y=1.0, loc="lower right", x=1.0):
     from matplotlib.patches import Patch
-    h = [Patch(facecolor=C1, edgecolor="#c9c8c3", label="recording"), Patch(facecolor="#ffffff", edgecolor="#9a9994", label="asleep")]
+    h = [Patch(facecolor=C1, edgecolor="none", label="recording"), Patch(facecolor=SLEEP, edgecolor="none", label="asleep")]
     ax.legend(handles=h, loc=loc, bbox_to_anchor=(x, y), ncol=2, frameon=False, fontsize=7, handlelength=1.2, borderaxespad=0.2)
 
 
@@ -134,7 +146,7 @@ def fig1_fig2():
         ax.set_xlabel("sample in period")
     axs[0].set_yticks(range(len(rows))); axs[0].set_yticklabels([names[i].replace(" Vest", " West") for i in rows], fontsize=6.5)
     from matplotlib.patches import Patch
-    fig.legend(handles=[Patch(facecolor=C1, edgecolor="#c9c8c3", label="recording"), Patch(facecolor="#ffffff", edgecolor="#9a9994", label="asleep")],
+    fig.legend(handles=[Patch(facecolor=C1, edgecolor="none", label="recording"), Patch(facecolor=SLEEP, edgecolor="none", label="asleep")],
                loc="lower center", bbox_to_anchor=(0.5, -0.17), ncol=2, frameon=False, fontsize=7, handlelength=1.2)
     save(fig, "fig2_schedule_families")
 
