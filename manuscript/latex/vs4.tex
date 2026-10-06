@@ -292,7 +292,12 @@ For schedule design (Section~\ref{sec:res-design}), the designed schedules are c
 (iv) a naive concentration rule that gives the whole budget to $k$ randomly chosen survivors in equal bursts, with the best $k$ selected on the test records, which deliberately favours this rule; and
 (v) the free-slot design as an unconstrained reference.
 
-The error metric is the normalised mean-square error (NMSE) of the reconstructed signals at the failed sensors, that is, the squared error summed over all failed sensors and windows of a record divided by the energy of their true signals. It is computed on each blind test record and summarised by the median over records; values above 1 are worse than predicting zero. Each schedule is also characterised by its index $\rcs$ and its number of wake-ups per 64 samples.
+The error metric is the normalised mean-square error of the reconstructed signals at the failed sensors,
+\begin{equation}
+  \mathrm{NMSE} = \frac{\sum \bigl\|\hat{\mathbf{x}}_{\Lset}-\mathbf{x}_{\Lset}\bigr\|^2}{\sum \bigl\|\mathbf{x}_{\Lset}\bigr\|^2},
+  \label{eq:nmse}
+\end{equation}
+where the sums run over all windows of a record. It is the realised counterpart of the expected error $\rcs$ of equation~\eqref{eq:rcs}, with the same normalisation, so that the two can be compared directly; values above 1 are worse than predicting zero. The NMSE is computed on each blind test record and summarised by the median over records. A rule is compared with the designed schedule through the ratio of their NMSE values, so that a ratio above 1 means that the design is better. Each schedule is also characterised by its index $\rcs$ and its number of wake-ups per 64 samples.
 
 %=====================================================================
 \section{Results}\label{sec:results}
