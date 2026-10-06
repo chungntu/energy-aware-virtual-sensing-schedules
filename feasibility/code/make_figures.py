@@ -164,7 +164,7 @@ def fig3():
             vals.append(np.median([r[p]["random_q0.25"][key] for p in r]))
         a.bar(x + (k - 2) * w, vals, w * 0.9, color=col, label=lab)
     a.set_yscale("log"); a.set_xticks(x); a.set_xticklabels(["lateral", "vertical"]); a.set_ylabel("NMSE at failed sensors (median)")
-    a.axhline(1, color=INK2, lw=0.8, ls=":"); a.text(-0.45, 1.12, "zero prediction", fontsize=6.5, color=INK2, ha="left")
+    a.axhline(1, color=INK2, lw=0.8, ls=":"); a.text(-0.45, 1.12, "no reconstruction", fontsize=6.5, color=INK2, ha="left")
     a.set_ylim(top=8); a.set_title("(a) Hardanger, random sampling, q = 0.25", loc="left")
     a.legend(frameon=False, fontsize=6.5, loc="upper center", bbox_to_anchor=(0.5, -0.12), ncol=2)
     s = json.load(open(RES / "nmsm_summary.json"))["0.25"]
