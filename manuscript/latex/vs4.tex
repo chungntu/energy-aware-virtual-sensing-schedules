@@ -185,7 +185,7 @@ The design problem is to find the mask $m$ with the smallest expected error $\rc
   \Delta_j = \frac{\bigl\|\tilde\Sigma_{\Lset j}\bigr\|^2}{\tilde\Sigma_{jj}+\nu},
   \label{eq:gain}
 \end{equation}
-after which $\tilde\Sigma$ is updated to account for sample $j$ (Appendix~\ref{app:fast}). The unconstrained rule, which repeatedly adds the sample with the largest $\Delta_j$, serves as a reference and is referred to as \emph{free slots} below.
+after which $\tilde\Sigma$ is updated with the standard rank-one formula for adding one measurement. The unconstrained rule, which repeatedly adds the sample with the largest $\Delta_j$, serves as a reference and is referred to as \emph{free slots} below.
 
 Free slots wake nodes many times per period, which is impractical; the main design therefore keeps one burst per node. At each step, it either opens a burst on a sleeping node or extends an existing burst by one sample at either end. An opening is evaluated both for a single sample and for blocks of a few consecutive samples, whose combined gain is computed exactly. Without this look-ahead, a large $c$ would make every opening of a single sample look too expensive, and the design would stop early.
 
@@ -255,6 +255,7 @@ The noise variance $\nu$ is chosen by cross-validation on healthy records only, 
     Wake-up cost $c$ & 0, 2, 8, 32 & 0, 2, 8, 32\\
     Period $P$ (samples) & 64, 128, 256, 512 (32~s to 4.3~min) & 64, 128, 256 (0.64~s to 2.56~s)\\
     Window $W$ & 64 samples & 64 samples\\
+    Opening blocks $b$ (Section~\ref{sec:design}) & 1, 2, 4, 8 samples & 1, 2, 4, 8 samples\\
     Noise variance $\nu$ & Scaled with signal level (Sec.~\ref{sec:res-prior}); $10^{-6}$ (schedule design) & Fixed, $3\times10^{-4}$\\
     \bottomrule
   \end{tabularx}
@@ -431,7 +432,7 @@ The gains reported so far compare errors at equal energy; read the other way, th
 
 A schedule is designed for a known set of failed sensors, but further sensors may fail later. Two responses are then possible: keeping the schedule and simply losing the samples of the newly failed node, or redesigning it. Both were compared with a staggered duty cycle of equal energy, for a randomly chosen additional failure and for the worst case, the failure of the survivor on which the design relied most.
 
-In principle, the loss of one more node harms the schedule only if the schedule relied heavily on that node; if the node was asleep or recorded little, almost nothing is lost. The experiments confirm this argument (Table~\ref{tab:robust}). For each data set, wake-up cost and kind of additional failure, Table~\ref{tab:robust} gives three ratios of median NMSE, each above 1 when the second schedule of the pair is the more accurate: staggered/kept compares the kept schedule with a staggered schedule for the new set of failures, kept/redesigned shows what a redesign adds, and staggered/redesigned compares the redesign with the staggered schedule. The column `Kept better' counts the cases in which the kept schedule is more accurate than the staggered one. The kept schedule remains better than the staggered one in 109 of 112 cases, and when the additional failure is random, redesigning adds almost nothing. When the node on which the schedule relied most fails, redesign recovers a factor of 1.28--1.47 on Hardanger and 5--28\% on HBTA, where the budget is spread over more nodes. Because a redesign takes seconds to minutes (Appendix~\ref{app:fast}), the operating rule is simple: redesign only when a node that the schedule prioritises fails; this information can be read directly from the schedule.
+In principle, the loss of one more node harms the schedule only if the schedule relied heavily on that node; if the node was asleep or recorded little, almost nothing is lost. The experiments confirm this argument (Table~\ref{tab:robust}). For each data set, wake-up cost and kind of additional failure, Table~\ref{tab:robust} gives three ratios of median NMSE, each above 1 when the second schedule of the pair is the more accurate: staggered/kept compares the kept schedule with a staggered schedule for the new set of failures, kept/redesigned shows what a redesign adds, and staggered/redesigned compares the redesign with the staggered schedule. The column `Kept better' counts the cases in which the kept schedule is more accurate than the staggered one. The kept schedule remains better than the staggered one in 109 of 112 cases, and when the additional failure is random, redesigning adds almost nothing. When the node on which the schedule relied most fails, redesign recovers a factor of 1.28--1.47 on Hardanger and 5--28\% on HBTA, where the budget is spread over more nodes. Because a redesign takes about a second on Hardanger and a few minutes on HBTA, the operating rule is simple: redesign only when a node that the schedule prioritises fails; this information can be read directly from the schedule.
 
 \begin{table}[H]
   \centering
@@ -514,10 +515,6 @@ Table~\ref{tab:B1} lists the start-up times of the components of a wireless sens
     \bottomrule
   \end{tabularx}
 \end{table}
-
-\section{Fast Greedy Implementation}\label{app:fast}
-
-The greedy design runs on a network of 58 nodes $\times$ 64 samples (3712 variables) without approximation. The principle is to recompute only what changes: the gain in equation~\eqref{eq:gain} of each candidate depends on one column and one diagonal entry of the posterior covariance, so the numerators and the diagonal are kept as vectors and updated only for the window that has changed; after a sample $j$ is chosen, the posterior covariance is updated in place as $\tilde\Sigma\leftarrow\tilde\Sigma-\tilde\Sigma_{:j}\tilde\Sigma_{j:}/(\tilde\Sigma_{jj}+\nu)$; and each burst is tracked by its start and length rather than by scanning the whole period. The fast implementation reproduces the results of the direct one exactly and is about twenty times faster. Block openings are evaluated for $b\in\{2,4,8\}$ samples. One design takes about a second for Hardanger (12 survivors $\times$ 64 samples) and a few minutes for HBTA (40--49 survivors $\times$ 64 samples).
 
 \begin{thebibliography}{99}
 
