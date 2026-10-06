@@ -168,20 +168,24 @@ def fig3():
     a.set_ylim(top=8); a.set_title("(a) Hardanger, random sampling, q = 0.25", loc="left")
     a.legend(frameon=False, fontsize=6.5, loc="upper center", bbox_to_anchor=(0.5, -0.12), ncol=2)
     s = json.load(open(RES / "nmsm_summary.json"))["0.25"]
-    pats = ["random_k18", "blob_k18", "side_wall", "deck_row"]; lab_p = ["random", "cluster", "wall", "deck row"]
-    meth2 = [("gj_3e-4", "space–time Gaussian", C1), ("cs_fir32_nz", "CS fill + noise-aware FIR", C2), ("cs_fir8", "per-node CS + FIR", C5)]
-    xs = np.arange(len(pats))
-    for exc, mk, off in (("NM", "o", -0.15), ("SM", "s", 0.15)):
-        for j, (key, lab, col) in enumerate(meth2):
-            vals = [s[exc][p]["median"][key] for p in pats]
-            b.scatter(xs + off + (j - 1) * 0.05, vals, marker=mk, color=col, s=28, edgecolor=SURF, linewidth=0.8, zorder=3,
-                      label=lab if exc == "NM" else None)
-        full = [s[exc][p]["median"]["full_fir8"] for p in pats]
-        b.scatter(xs + off, full, marker="_", color=INK, s=60, zorder=3, label="fully recorded survivors" if exc == "NM" else None)
-    b.set_yscale("log"); b.set_xticks(xs); b.set_xticklabels(lab_p); b.set_ylabel("NMSE at failed sensors (median)")
-    b.axhline(1, color=INK2, lw=0.8, ls=":")
-    b.set_title("(b) HBTA, 8 damage states: ○ noise (NM), □ sweep (SM)", loc="left")
-    b.legend(frameon=False, fontsize=6.5, loc="upper center", bbox_to_anchor=(0.5, -0.12), ncol=2)
+    pats = ["random_k18", "blob_k18", "side_wall", "deck_row"]
+    meth2 = [("gj_3e-4", "space–time Gaussian", C1), ("cs_fir32_nz", "CS fill + noise-aware FIR", "#8a63c7"), ("cs_fir8", "per-node CS + FIR", C5)]
+    xb = np.arange(2); wb = 0.22
+    for k, (key, lab, col) in enumerate(meth2):
+        vals = [np.median([s[exc][p]["median"][key] for p in pats]) for exc in ("NM", "SM")]
+        b.bar(xb + (k - 1) * wb, vals, wb * 0.9, color=col, label=lab)
+        print("fig3b", lab, [round(v, 4) for v in vals])
+    floor = [np.median([s[exc][p]["median"]["full_fir8"] for p in pats]) for exc in ("NM", "SM")]
+    for x0, f in zip(xb, floor):
+        b.plot([x0 - 1.6 * wb, x0 + 1.6 * wb], [f, f], color=INK, lw=1.4)
+    h_, l_ = b.get_legend_handles_labels()
+    from matplotlib.lines import Line2D
+    h_.append(Line2D([], [], color=INK, lw=1.4)); l_.append("fully recorded survivors")
+    print("fig3b floor", [round(v, 4) for v in floor])
+    b.set_yscale("log"); b.set_xticks(xb); b.set_xticklabels(["broadband noise", "sine sweep"]); b.set_ylabel("NMSE at failed sensors (median)")
+    b.axhline(1, color=INK2, lw=0.8, ls=":"); b.set_ylim(top=8)
+    b.set_title("(b) HBTA, damaged records, q = 0.25", loc="left")
+    b.legend(h_, l_, frameon=False, fontsize=6.5, loc="upper center", bbox_to_anchor=(0.5, -0.12), ncol=2)
     save(fig, "fig3_reconstruction_prior")
 
 
