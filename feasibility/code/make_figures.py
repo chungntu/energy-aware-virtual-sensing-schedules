@@ -428,8 +428,8 @@ def fig_structures():
             ("cluster loss", [p for p in pa if p["family"] == "blob_k18"][0]["lost"]),
             ("loss of one side wall", wall), ("loss of one deck row", row)]
 
-    fig = plt.figure(figsize=(7.2, 5.9))
-    gs = fig.add_gridspec(3, 2, height_ratios=[1.45, 1, 1], hspace=0.38, wspace=0.10)
+    fig = plt.figure(figsize=(7.2, 7.1))
+    gs = fig.add_gridspec(4, 2, height_ratios=[1.45, 0.62, 1, 1], hspace=0.42, wspace=0.10)
 
     # ---- (a) Hardanger elevation
     ax = fig.add_subplot(gs[0, :])
@@ -464,6 +464,29 @@ def fig_structures():
     ax.set_xlim(-L - 120, L + 120); ax.set_ylim(-95, Hn + 30); ax.set_axis_off()
     ax.set_title("(a) Hardanger Bridge", loc="left")
 
+    # ---- (b, c) Hardanger failure patterns other than Storm Nina (Figure 1a), plan view, as in burst_design.py
+    hxy = hp[:, :2]
+    hpats = [("loss of one deck side", [0, 3, 5, 7, 9, 11, 13, 14]),
+             ("random loss", [p for p in build_patterns_generic(hxy, ks=(8,), n_random=10, rng=np.random.default_rng(3))
+                              if p["family"] == "random_k8"][0]["lost"])]
+    for k, (lab, lost) in enumerate(hpats):
+        b = fig.add_subplot(gs[1, k])
+        for yy in (6.45, -6.45):
+            b.plot([-L, L], [yy, yy], color=GRID, lw=1.0, zorder=1)
+        for xt in (-L, L):
+            b.plot([xt, xt], [-9, 9], color="#8a8986", lw=2.0, zorder=1)
+        ok = np.ones(len(hn), bool); ok[list(lost)] = False
+        b.scatter(hxy[ok, 0], hxy[ok, 1], s=11, color=C1, zorder=3, linewidths=0)
+        b.scatter(hxy[~ok, 0], hxy[~ok, 1], s=18, marker="x", color=C2, zorder=4, linewidths=1.2)
+        b.set_title(f"({'bc'[k]}) Hardanger: {lab} ({len(lost)} sensors)", loc="left", fontsize=7.5)
+        b.set_xlim(-L - 60, L + 60); b.set_ylim(-12, 12)
+        b.set_xticks([]); b.set_yticks([])
+        for sp in b.spines.values():
+            sp.set_visible(False)
+        if k == 0:
+            b.text(-L - 75, 6.45, "east", fontsize=6, color=INK2, ha="right", va="center")
+            b.text(-L - 75, -6.45, "west", fontsize=6, color=INK2, ha="right", va="center")
+
     # ---- (b-e) HBTA, walls unfolded
     is_wall = np.array([s.startswith("AG") for s in names])
     zmin = xyz[is_wall, 2].min()
@@ -472,7 +495,7 @@ def fig_structures():
     def wall_v(z, sgn):
         return sgn * (1.6 + 0.45 * (z - zmin))
     for k, (lab, lost) in enumerate(pats):
-        b = fig.add_subplot(gs[1 + k // 2, k % 2])
+        b = fig.add_subplot(gs[2 + k // 2, k % 2])
         for sgn, ztop in ((1, (3.4, 4.1, 4.6, 4.9, 5.0, 4.9, 4.6, 4.1, 3.4)), (-1, (3.4, 4.1, 4.6, 4.9, 5.0, 4.9, 4.6, 4.1, 3.4))):
             xs = np.linspace(-14, 14, 9)
             b.plot(xs, wall_v(np.array(ztop), sgn), color=GRID, lw=1.0, zorder=1)          # top chord
@@ -486,7 +509,7 @@ def fig_structures():
         ok = np.ones(len(names), bool); ok[list(lost)] = False
         b.scatter(u[ok], v[ok], s=11, color=C1, zorder=3, linewidths=0)
         b.scatter(u[~ok], v[~ok], s=18, marker="x", color=C2, zorder=4, linewidths=1.2)
-        b.set_title(f"({'bcde'[k]}) HBTA: {lab} ({len(lost)} channels)", loc="left", fontsize=7.5)
+        b.set_title(f"({'defg'[k]}) HBTA: {lab} ({len(lost)} channels)", loc="left", fontsize=7.5)
         b.set_xlim(-17.5, 17); b.set_ylim(-4.0, 4.0)
         b.set_xticks([]); b.set_yticks([])
         for sp in b.spines.values():
