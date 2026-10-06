@@ -31,9 +31,9 @@ plt.rcParams.update({"font.size": 8, "axes.titlesize": 8.5, "axes.labelsize": 8,
 DS = [("hardanger", "storm", "Hardanger (wind, 2 Hz)", C1), ("hbta", "NM", "HBTA, broadband noise (100 Hz)", C2), ("hbta", "SM", "HBTA, sine sweep (100 Hz)", C3)]
 
 
-JOURNAL_NAMES = {"fig1_problem": "Fig1", "fig2_schedule_families": "Fig2", "fig3_reconstruction_prior": "Fig3",
-                 "fig4_index_accuracy": "Fig4", "fig5_schedules_c0": "Fig5", "fig6_reconstruction_example": "Fig6",
-                 "fig7_wakeup_cost": "Fig7", "fig8_energy_curve": "Fig8"}
+JOURNAL_NAMES = {"fig1_problem": "Fig1", "fig2_schedule_families": "Fig2", "fig_structures": "Fig3",
+                 "fig3_reconstruction_prior": "Fig4", "fig4_index_accuracy": "Fig5", "fig5_schedules_c0": "Fig6",
+                 "fig6_reconstruction_example": "Fig7", "fig7_wakeup_cost": "Fig8", "fig8_energy_curve": "Fig9"}
 
 
 SLEEP = "#c9c8c3"
@@ -390,10 +390,121 @@ def fig_energy_curve():
     save(fig, "fig8_energy_curve")
 
 
+# ---------------------------------------------------------------- the two structures (Section 4.1)
+def fig_structures():
+    """(a) Hardanger Bridge elevation with the 20 accelerometer nodes (positions from the monitoring data set);
+    (b-e) HBTA vertical channels, side walls unfolded above and below the deck plan, with the four failure patterns.
+    The elevation drawing follows the instrumentation figure of the FT1 project (scripts/draw_bridge_instrumentation_figure.py)."""
+    import h5py
+    from matplotlib.lines import Line2D
+    from matplotlib.patches import Polygon, Rectangle
+    sys.path.insert(0, str(MAIN / "code"))
+    from recoverability_core import build_patterns_generic
+
+    # ---- Hardanger node positions
+    c = np.load(MAIN / "cache" / "hardanger_timeseries_2hz.npz", allow_pickle=True)
+    hn = [str(x) for x in c["nodes"]]; hp = np.asarray(c["positions"], float)
+
+    # ---- HBTA channel positions and failure patterns (exactly as in hbta_joint_test.py)
+    h5 = Path(r"E:\09 VERY BIG DATA\05_Bridge_Hell_Railway_Truss\DATA\data_100Hz.h5")
+    names, pos = [], []
+    with h5py.File(h5, "r") as h:
+        g = h[sorted(h.keys())[0]]["acceleration"]
+        for s in sorted(g.keys()):
+            if "z" not in g[s]:
+                continue
+            try:
+                p3 = np.asarray(g[s].attrs["position"], dtype=float).ravel()[:3]
+            except (ValueError, TypeError):
+                continue
+            if p3.size == 3:
+                names.append(s); pos.append(p3)
+    xyz = np.array(pos)
+    deck = [i for i, s in enumerate(names) if s.startswith("AL")]
+    pa = build_patterns_generic(xyz, ks=(18,), n_random=3, rng=np.random.default_rng(5))
+    wall = [i for i, s in enumerate(names) if s.startswith("AG") and xyz[i, 1] > 0]
+    row = [i for i in deck if abs(xyz[i, 1] - np.unique(xyz[deck, 1])[0]) < 1e-6]
+    pats = [("random loss", [p for p in pa if p["family"] == "random_k18"][0]["lost"]),
+            ("cluster loss", [p for p in pa if p["family"] == "blob_k18"][0]["lost"]),
+            ("loss of one side wall", wall), ("loss of one deck row", row)]
+
+    fig = plt.figure(figsize=(7.2, 5.9))
+    gs = fig.add_gridspec(3, 2, height_ratios=[1.45, 1, 1], hspace=0.38, wspace=0.10)
+
+    # ---- (a) Hardanger elevation
+    ax = fig.add_subplot(gs[0, :])
+    L, Hn, Hs = 655.0, 201.0, 181.0
+    for xt, h in ((-L, Hn), (L, Hs)):
+        ax.add_patch(Rectangle((xt - 5, -10), 10, h + 10, fc="#8a8986", ec="none", zorder=2))
+        sgn = -1 if xt < 0 else 1
+        ax.add_patch(Polygon([(xt + sgn * 5, -10), (xt + sgn * 170, -10), (xt + sgn * 5, 0.55 * h)], closed=True,
+                             fc="#ecebe7", ec="none", zorder=0))
+    xm = np.linspace(-L, L, 300)
+    yc = Hn - 0.74 * Hn * (1 - (xm / L) ** 2); yc = yc - (yc[-1] - Hs) * (xm + L) / (2 * L)
+    ax.plot(xm, yc, color=INK2, lw=1.0, zorder=1)
+    for xh in np.linspace(-L + 20, L - 20, 44):
+        ax.plot([xh, xh], [0, np.interp(xh, xm, yc)], color=GRID, lw=0.5, zorder=0)
+    ax.plot([-L - 60, L + 60], [0, 0], color=INK, lw=2.2, zorder=3, solid_capstyle="butt")
+    stations = {}
+    for n_, p_ in zip(hn, hp):
+        stations.setdefault(round(p_[0]), []).append(n_)
+    for x, nm in sorted(stations.items()):
+        tower = abs(x) >= L - 1
+        y = 120.5 if tower else 0.0
+        ax.scatter([x], [y], s=26, color=C1, zorder=5, linewidths=0)
+        lab = nm[0].split()[0] + (" E/W" if len(nm) > 1 else (" E" if "East" in nm[0] else " W"))
+        if tower:
+            ax.text(x + (-12 if x > 0 else 12), y, lab, fontsize=6.3, color=INK2, ha="right" if x > 0 else "left", va="center")
+        else:
+            ax.text(x, y - 16, lab, fontsize=6.3, color=INK2, ha="center", va="top")
+    ax.annotate("", xy=(L, -58), xytext=(-L, -58), arrowprops=dict(arrowstyle="<->", color=INK2, lw=0.8))
+    ax.text(0, -66, "main span 1310 m", fontsize=7, color=INK2, ha="center", va="top")
+    ax.text(-L, Hn + 8, "north tower", fontsize=6.5, color=INK2, ha="center", va="bottom")
+    ax.text(L, Hs + 8, "south tower", fontsize=6.5, color=INK2, ha="center", va="bottom")
+    ax.set_xlim(-L - 120, L + 120); ax.set_ylim(-95, Hn + 30); ax.set_axis_off()
+    ax.set_title("(a) Hardanger Bridge", loc="left")
+
+    # ---- (b-e) HBTA, walls unfolded
+    is_wall = np.array([s.startswith("AG") for s in names])
+    zmin = xyz[is_wall, 2].min()
+    u = xyz[:, 0]
+    v = np.where(is_wall, np.sign(xyz[:, 1]) * (1.6 + 0.45 * (xyz[:, 2] - zmin)), xyz[:, 1])
+    def wall_v(z, sgn):
+        return sgn * (1.6 + 0.45 * (z - zmin))
+    for k, (lab, lost) in enumerate(pats):
+        b = fig.add_subplot(gs[1 + k // 2, k % 2])
+        for sgn, ztop in ((1, (3.4, 4.1, 4.6, 4.9, 5.0, 4.9, 4.6, 4.1, 3.4)), (-1, (3.4, 4.1, 4.6, 4.9, 5.0, 4.9, 4.6, 4.1, 3.4))):
+            xs = np.linspace(-14, 14, 9)
+            b.plot(xs, wall_v(np.array(ztop), sgn), color=GRID, lw=1.0, zorder=1)          # top chord
+            b.plot([-14, 14], [wall_v(0.6, sgn)] * 2, color=GRID, lw=1.0, zorder=1)         # bottom chord
+            for x0 in xs:                                                                    # crossing diagonals
+                for x1 in (x0 - 3.5, x0 + 3.5):
+                    if -14 <= x1 <= 14:
+                        b.plot([x0, x1], [wall_v(0.6, sgn), wall_v(np.interp(x1, xs, ztop), sgn)], color=GRID, lw=0.5, zorder=1)
+        for yy in np.unique(np.round(xyz[deck, 1], 3)):
+            b.plot([u[deck].min(), u[deck].max()], [yy, yy], color=GRID, lw=0.7, zorder=1)
+        ok = np.ones(len(names), bool); ok[list(lost)] = False
+        b.scatter(u[ok], v[ok], s=11, color=C1, zorder=3, linewidths=0)
+        b.scatter(u[~ok], v[~ok], s=18, marker="x", color=C2, zorder=4, linewidths=1.2)
+        b.set_title(f"({'bcde'[k]}) HBTA: {lab} ({len(lost)} channels)", loc="left", fontsize=7.5)
+        b.set_xlim(-17.5, 17); b.set_ylim(-4.0, 4.0)
+        b.set_xticks([]); b.set_yticks([])
+        for sp in b.spines.values():
+            sp.set_visible(False)
+        if k % 2 == 0:
+            for yv, t in ((3.0, "side wall"), (0.0, "deck"), (-3.0, "side wall")):
+                b.text(-15.0, yv, t, fontsize=6, color=INK2, ha="right", va="center")
+    fig.legend(handles=[Line2D([], [], marker="o", ls="", color=C1, ms=4, label="sensor / surviving channel"),
+                        Line2D([], [], marker="x", ls="", color=C2, ms=5, mew=1.2, label="failed channel")],
+               loc="lower center", ncol=2, frameon=False, bbox_to_anchor=(0.5, 0.0))
+    print("HBTA channels:", len(names), "patterns:", [(l, len(x)) for l, x in pats])
+    save(fig, "fig_structures")
+
+
 if __name__ == "__main__":
     which = sys.argv[1:] or ["1", "3", "4", "5", "6", "7"]
     if "1" in which or "2" in which:
         fig1_fig2()
-    for k, f in (("3", fig3), ("4", fig4), ("5", fig5), ("6", fig6), ("7", fig7), ("rec", fig_reconstruction_example), ("energy", fig_energy_curve)):
+    for k, f in (("3", fig3), ("4", fig4), ("5", fig5), ("6", fig6), ("7", fig7), ("rec", fig_reconstruction_example), ("energy", fig_energy_curve), ("structures", fig_structures)):
         if k in which:
             f()
