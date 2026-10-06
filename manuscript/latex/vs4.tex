@@ -279,11 +279,11 @@ For the comparison of priors, the survivors are sampled at random, in synchronis
 
 \subsection{Baselines and Error Metric}\label{sec:baselines}
 
-A result is meaningful only if the competitors are given a fair chance, so each baseline stands for a competing hypothesis. For the choice of reconstruction prior, the Gaussian estimator is compared with:
-(i) per-node sparse recovery in an overcomplete DCT basis by orthogonal matching pursuit, followed by a spatial FIR filter, and joint-sparse recovery across nodes by simultaneous orthogonal matching pursuit, followed by the same filter (the hypothesis that the signals are sparse in frequency);
-(ii) linear interpolation followed by an FIR filter re-trained on interpolated healthy data;
-(iii) a sequential Gaussian estimator that first completes each survivor in time and then reconstructs the failed sensors in space (the hypothesis that time and space can be treated separately); and
-(iv) a Gaussian estimator that uses spatial information only.
+A result is meaningful only if the competitors are given a fair chance, so each baseline stands for a competing hypothesis. For the choice of reconstruction prior, the Gaussian estimator is compared with four baselines. Except for the last, they reconstruct in two steps. First, the gaps in the record of each survivor are filled, so that every survivor has a complete signal. Second, a linear filter learned on healthy records estimates each failed sensor from the completed survivors over a short span of time before and after (a spatial FIR filter). The baselines differ in how the gaps are filled, and each stands for a competing hypothesis:
+(i) compressive sensing, which fills each survivor by assuming that its signal consists of a few frequencies (sparse recovery by orthogonal matching pursuit in an overcomplete DCT basis), either node by node (per-node CS) or with the same frequencies for all survivors (joint-sparse CS); on HBTA, a variant whose filter is designed to expect errors in the filled samples (noise-aware FIR) is also used, because it is the most accurate sparse variant there---the hypothesis that the signals are sparse in frequency;
+(ii) linear interpolation of each survivor, with the filter re-trained on healthy records that were masked and interpolated in the same way, so that it is not penalised for interpolation errors---a simple engineering approach;
+(iii) a sequential Gaussian estimator, which fills each survivor from its own samples only before the filter is applied---the hypothesis that time and space can be treated separately; and
+(iv) a Gaussian estimator that uses only the samples recorded at the same instant---the hypothesis that the time delay between sensors can be ignored.
 
 For schedule design, the designed schedules are compared at equal energy, as defined in equation~\eqref{eq:budget}, with:
 (i) a synchronised duty cycle, in which all survivors record the same burst;
