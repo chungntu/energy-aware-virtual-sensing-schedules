@@ -247,7 +247,7 @@ The Hell Bridge Test Arena (HBTA) in Norway is a 35~m steel railway truss used a
   \end{tabularx}
 \end{table}
 
-The noise variance $\nu$ of Section~\ref{sec:mmse} is selected on healthy records only, holding out one operating condition at a time (a wind regime or campaign on Hardanger, an excitation configuration on HBTA). A single fixed value is selected on HBTA. On Hardanger, scaling with the signal level is best and is used for the comparison of reconstruction priors (Section~\ref{sec:res-prior}), whereas the schedule experiments use the fixed value that cross-validation selects for storms, the conditions of the test records; the values are listed in Table~\ref{tab:data}.
+The noise variance $\nu$ of Section~\ref{sec:mmse} is chosen by cross-validation on healthy records only, holding out one operating condition at a time: on Hardanger low wind, each storm and the routine campaign, and on HBTA each excitation configuration with its repetitions. On HBTA, a single fixed value is selected. On Hardanger, whose response amplitude varies by orders of magnitude between low wind and storms, scaling the noise variance with the signal level is best, and this rule is used for the comparison of reconstruction priors (Section~\ref{sec:res-prior}). The schedule experiments on Hardanger instead use the fixed value selected when the storm records are held out, which matches the storm conditions of the test records and makes the reconstruction weights depend only on the schedule; all values are listed in Table~\ref{tab:data}.
 
 \subsection{Test Scenarios}\label{sec:scenarios}
 
