@@ -195,25 +195,23 @@ def fig4():
             for k, v in r[p].items():
                 if isinstance(v, dict) and "r_cs" in v:
                     xs.append(v["r_cs"]); ys.append(v["gauss_joint"])
-    ax.scatter(xs, ys, s=14, color=C1, alpha=0.85, edgecolor=SURF, linewidth=0.5, label="Hardanger (90 test cases)")
+    ax.scatter(xs, ys, s=14, color=C1, alpha=0.85, edgecolor=SURF, linewidth=0.5, label="Hardanger")
     hx, hy = [], []
     for f in glob.glob(str(RES / "burst_parts" / "hbta_*.json")):
         d = json.load(open(f))
         for sname, v in d.items():
             for lab in ("NM", "SM"):
                 hx.append(v["r_cs"]); hy.append(v[f"nmse_{lab}"])
-    ax.scatter(hx, hy, s=14, color=C2, alpha=0.85, edgecolor=SURF, linewidth=0.5, marker="s", label="HBTA schedules (damaged records)")
+    ax.scatter(hx, hy, s=14, color=C2, alpha=0.85, edgecolor=SURF, linewidth=0.5, marker="s", label="HBTA (damaged)")
     lim = [min(min(xs), min(hx)) * 0.7, max(max(ys), max(hy)) * 1.4]
-    ax.plot(lim, lim, color=INK2, lw=0.8, ls="--"); ax.text(lim[1] * 0.25, lim[1] * 0.17, "realised = $\\bar{\\varepsilon}$", rotation=45, fontsize=6.5, color=INK2)
+    ax.plot(lim, lim, color=INK2, lw=0.8, ls="--"); ax.text(lim[1] * 0.22, lim[1] * 0.15, "perfect prediction", rotation=45, fontsize=6.5, color=INK2)
     ax.set_xscale("log"); ax.set_yscale("log"); ax.set_xlim(lim); ax.set_ylim(lim)
-    ax.set_xlabel("a priori index $\\bar{\\varepsilon}$"); ax.set_ylabel("realised NMSE on blind records")
+    ax.set_xlabel("predicted error $\\bar{\\varepsilon}$"); ax.set_ylabel("actual error (NMSE)")
     ax.legend(frameon=False, loc="upper left", fontsize=6.5)
     from scipy.stats import spearmanr
     st = (f"Hardanger: Spearman {spearmanr(xs, ys)[0]:.2f}, realised/$\\bar{{\\varepsilon}}$ {np.median(np.array(ys) / xs):.2f}\n"
           f"HBTA: Spearman {spearmanr(hx, hy)[0]:.2f}, realised/$\\bar{{\\varepsilon}}$ {np.median(np.array(hy) / hx):.1f}")
     print("fig4 stats:", st.replace(chr(10), " | "))
-    ax.text(0.98, 0.04, st,
-            transform=ax.transAxes, ha="right", va="bottom", fontsize=6.5, color=INK2)
     save(fig, "fig4_index_accuracy")
 
 
