@@ -204,7 +204,7 @@ def fig4():
                 hx.append(v["r_cs"]); hy.append(v[f"nmse_{lab}"])
     ax.scatter(hx, hy, s=14, color=C2, alpha=0.85, edgecolor=SURF, linewidth=0.5, marker="s", label="HBTA (damaged)")
     lim = [min(min(xs), min(hx)) * 0.7, max(max(ys), max(hy)) * 1.4]
-    ax.plot(lim, lim, color=INK2, lw=0.8, ls="--"); ax.text(lim[1] * 0.22, lim[1] * 0.15, "perfect prediction", rotation=45, fontsize=6.5, color=INK2)
+    ax.plot(lim, lim, color=INK2, lw=0.8, ls="--")
     ax.set_xscale("log"); ax.set_yscale("log"); ax.set_xlim(lim); ax.set_ylim(lim)
     ax.set_xlabel("predicted error $\\bar{\\varepsilon}$"); ax.set_ylabel("actual error (NMSE)")
     ax.legend(frameon=False, loc="upper left", fontsize=6.5)
