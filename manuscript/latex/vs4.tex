@@ -87,14 +87,6 @@ Wireless sensors on bridges fail, and the nodes that survive must sleep for most
 
 Wireless accelerometers have made dense vibration monitoring of bridges affordable \cite{Spencer2004}, but they impose two constraints that are usually treated separately. First, sensors fail \cite{Fu2019}, and they often fail together: during Storm Nina, 8 of the 20 accelerometers on the Hardanger Bridge stopped recording at the same time \cite{Fenerci2021}. Second, the surviving sensors run on batteries and cannot record continuously for long; they sleep for most of the time and wake to record in bursts \cite{Lynch2006,Abdulkarem2020}. When both constraints apply, the signals at the failed locations have to be reconstructed from survivors that themselves record only part of the time.
 
-\begin{figure}[!t]
-  \centering
-  \includegraphics[width=0.92\textwidth]{fig1_problem.png}
-  \caption{Failed and duty-cycled sensors on the Hardanger Bridge. (a) Sensor layout with the eight sensors lost in Storm Nina. (b) Designed recording schedule of the twelve surviving sensors over three periods of 64 samples (blue: recording; grey: asleep; dashed lines: period boundaries)}
-  \label{fig:problem}
-\end{figure}
-
-
 The quality of such a reconstruction depends not only on the estimator but also on the sampling schedule, that is, on which surviving nodes are awake and when. In practice, the schedule is chosen without reference to the reconstruction. The same on--off pattern is typically applied to every node, often with all nodes waking together so that their records can be aligned; adaptive schemes adjust the sampling rate of each node from its own signal \cite{Alippi2010,Bhuiyan2017}, and compressive-sampling schemes draw random or multi-coset sampling instants node by node \cite{OConnor2014,Gkoktsi2017}. Yet a recorded sample is useful for a failed sensor only to the extent that it is correlated with that sensor and not already explained by the other samples. When all survivors wake together, they record largely redundant information and leave the structure unobserved for the rest of each period; the choice of schedule therefore matters as much as the choice of estimator.
 
 Existing schemes also account for energy per recorded or transmitted sample, although each wake-up carries a cost of its own. A current wireless node needs about 0.9~s to initialise after a trigger \cite{Fu2018}, and clock synchronisation before sensing has taken about 30~s in field deployments of earlier platforms \cite{Jang2010,Li2016}. At 100~Hz, 0.9~s of start-up consumes roughly as much energy as 90 recorded samples. A schedule that ignores this cost wakes nodes too often, whereas a schedule that accounts for it may prefer to keep fewer nodes awake for longer.
@@ -103,11 +95,16 @@ The tools needed to design such schedules exist, but in three separate lines of 
 
 This paper addresses that gap for a monitoring network that has already operated with all its sensors and in which some sensors have since failed. Records from the period in which all sensors were working are first used, once, to estimate how strongly and with what time delay the response at each sensor is related to the response at every other sensor; these relations are summarised by the lagged covariances between all sensor pairs. They are then used to reconstruct the failed channels from the recorded samples and, before a schedule is put into operation, to predict the expected normalised error of any schedule, the index $\rcs$. The schedule is built step by step, each step adding the samples that reduce $\rcs$ most, under an energy budget equal to the number of recorded samples plus $c$ times the number of wake-ups; each survivor wakes at most once per period, and burst lengths, phases and the period are design variables (Figure~\ref{fig:problem}). The method is evaluated on two bridges with different dynamics: the Hardanger suspension bridge under wind, sampled at 2~Hz, and the Hell Bridge Test Arena truss under shaker excitation, sampled at 100~Hz, including damaged states that the healthy model has not seen.
 
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{fig1_problem.png}
+  \caption{Failed and duty-cycled sensors on the Hardanger Bridge. (a) Sensor layout with the eight sensors lost in Storm Nina. (b) Designed recording schedule of the twelve surviving sensors over three periods of 64 samples (blue: recording; grey: asleep; dashed lines: period boundaries)}
+  \label{fig:problem}
+\end{figure}
+
 The contributions of this paper are fourfold. First, virtual sensing is formulated for networks in which some sensors have failed and the survivors record on a duty cycle, with an energy model that accounts for both recorded samples and wake-ups. Second, the duty cycle is designed in advance from the expected reconstruction error, which decides which survivors record, when and for how long within a given energy budget. Third, the choice of reconstruction prior is tested on the same bridge and damage states under broadband and narrow-band excitation, which isolates the role of the excitation bandwidth. Fourth, practical operating rules for monitoring networks are derived from these analyses.
 
 The remainder of this paper is organised as follows. Section~\ref{sec:related} reviews related work. Section~\ref{sec:method} presents the method, and Section~\ref{sec:data} describes the data and the evaluation protocol. Section~\ref{sec:results} reports the results, and Section~\ref{sec:conclusions} concludes the paper.
-
-
 
 %=====================================================================
 \section{Related Work}\label{sec:related}
@@ -120,7 +117,6 @@ Besides adapting the sampling rate or the duty cycle, a node can record fewer sa
 Recovering the record of a node that has failed altogether requires information from the other sensors, which is the setting of virtual sensing. Model-based approaches estimate unmeasured responses with augmented or dual Kalman filters \cite{Lourens2012,EftekharAzam2015}, full-field Kalman-filter expansion \cite{Papadimitriou2011} or Gaussian-process latent force models \cite{Nayek2019,Rogers2020}; on the Hardanger Bridge, a physics-informed latent force model has been used to estimate wind loads and responses \cite{Petersen2022}. Data-driven approaches replace the structural model with statistics learned from measurements. Kullaa~\cite{Kullaa2010,Kullaa2013} estimated each sensor of a network from the others by minimum mean-square-error estimation, with the statistics learned on the undamaged network, and multi-output Gaussian-process regression has been used to reconstruct missing records on a tall tower \cite{Wan2019,Ma2022}. Seen from compressive sensing, these methods assume that the signals are correlated rather than sparse; for such signals, the best reconstruction and the number of measurements it requires are known \cite{Yu2011,Renna2014}. The reconstructor used in this paper builds on this family. None of these studies, however, asks how the surviving nodes should sample when they cannot record continuously, which is the question addressed here.
 
 Deciding how to sample is a question of experimental design, in which measurements are chosen to minimise the uncertainty that remains after measuring \cite{Chaloner1995,Huan2024}; the expected-error index used here is the classical A-optimal criterion, the average error variance. Such problems are usually solved greedily, by adding at each step the measurement that helps most. When each added measurement helps less than the previous one, a property known as diminishing returns or submodularity, greedy selection is provably close to the best \cite{Nemhauser1978,Krause2008}, and ranking measurements by gain per unit cost handles measurements of unequal cost \cite{Leskovec2007}. The average error variance has this property only approximately, which still limits how far a greedy design can fall short \cite{Jawaid2015,Chamon2017,Chamon2018}. Sensor scheduling extends selection over time, with stochastic \cite{Gupta2006}, tree-search \cite{Vitus2012} and periodic schedules \cite{Liu2014} for Kalman filtering, and with joint placement and scheduling for battery-limited networks \cite{Krause2011}. These scheduling methods count energy as the number of activations and assume an intact network, and they were neither developed nor evaluated on structural data. On structures, information-based criteria have been used to place sensors for virtual sensing \cite{Ercan2021}, and energy-aware criteria to place wireless sensors and configure the network \cite{Zhou2015,Hao2022}; these studies decide where the sensors are, not when each of them records. Outside structural monitoring, a set-up cost for each sampling event has also been included in an energy model for sub-Nyquist sampling in environmental monitoring \cite{Brunelli2015}.
-
 
 %=====================================================================
 \section{Method}\label{sec:method}
@@ -188,16 +184,16 @@ Free slots wake nodes many times per period, which is impractical; the main desi
 
 When wake-ups cost energy, each move is ranked by its error reduction per unit of energy, with the energy counted by equation~\eqref{eq:energy}. Extending an existing burst by one sample costs one sample. Opening a new burst of $b$ samples costs $b$ samples plus one wake-up, $b+c$. A special case arises when a burst already covers all but one sample of the period: the node still wakes once per period, but recording the remaining sample makes it record continuously, so that it never has to wake again. This move costs one sample and saves one wake-up, $1-c$, which is a net saving whenever $c>1$. To save time, the gain of a block opening is recomputed only when it could still be the best move \cite{Leskovec2007}. The design stops when no move fits within the remaining budget. A final pass then shifts the start of each burst, one node at a time, wherever this lowers $\rcs$ at unchanged energy. Figure~\ref{fig:families} gives an example on the Hardanger Bridge, for the twelve sensors that survived Storm Nina, and compares the resulting schedule with the conventional alternatives at equal energy. The synchronised and staggered schedules give every survivor the same burst. The designed schedule instead leaves both sensors at station H10 asleep and gives long bursts to a few survivors, such as H8 East and H5 West, that carry the most information about the failed sensors. The free-slot design reaches a slightly lower expected error but wakes the nodes about ten times as often.
 
-The period $P$ is also treated as a design variable. Schedules are designed for periods that are multiples of the window, at the same energy rate, given by equation~\eqref{eq:budget}, and compared by their $\rcs$; a longer period allows a node to record one longer burst and to wake less often. In this comparison, the final shifting pass is omitted at every period, so that all periods are designed alike. When a further node fails once the schedule is in operation, the existing schedule can either be kept with that node removed or be redesigned for the enlarged set of failed sensors; Section~\ref{sec:res-robust} shows when the second option is worthwhile.
-
-Building the schedule one step at a time is known to come close to the best schedule only when samples can be chosen freely \cite{Chamon2017}; because this guarantee does not cover the one-burst rule or the wake-up cost, the designed schedules are tested against other schedules in Section~\ref{sec:res-design}.
-
-\begin{figure}[!tbp]
+\begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{fig2_schedule_families.png}
   \caption{Schedule families at equal energy on the Hardanger Bridge, Storm Nina outage, $c=0$ (blue: recording; grey: asleep). Free slots: the unconstrained design. Above each panel: index $\rcs$ and number of wake-ups}
   \label{fig:families}
 \end{figure}
+
+The period $P$ is also treated as a design variable. Schedules are designed for periods that are multiples of the window, at the same energy rate, given by equation~\eqref{eq:budget}, and compared by their $\rcs$; a longer period allows a node to record one longer burst and to wake less often. In this comparison, the final shifting pass is omitted at every period, so that all periods are designed alike. When a further node fails once the schedule is in operation, the existing schedule can either be kept with that node removed or be redesigned for the enlarged set of failed sensors; Section~\ref{sec:res-robust} shows when the second option is worthwhile.
+
+Building the schedule one step at a time is known to come close to the best schedule only when samples can be chosen freely \cite{Chamon2017}; because this guarantee does not cover the one-burst rule or the wake-up cost, the designed schedules are tested against other schedules in Section~\ref{sec:res-design}.
 
 %=====================================================================
 \section{Data and Protocol}\label{sec:data}
@@ -209,7 +205,7 @@ The method is evaluated on two bridges whose dynamics, sampling rates and excita
 
 The Hardanger Bridge in Norway is a suspension bridge with a main span of 1310~m between two towers (Figure~\ref{fig:hardanger}a). Its monitoring system comprises 20 accelerometer nodes, each measuring lateral and vertical acceleration. Sixteen nodes are on the deck, at nine stations about 120~m apart (H1--H9): seven stations carry one node on each side of the deck, east and west, and stations H2 and H8 carry a single node. The remaining four nodes are on the towers, two on each (H10 and H11). The two directions are analysed separately at a sampling rate of 2~Hz. Figures~\ref{fig:hardanger}b and~\ref{fig:hardanger}c show, in plan, the two failure patterns other than the Storm Nina outage of Figure~\ref{fig:problem}(a): the loss of the eight nodes on the east side of the deck and a random loss of eight nodes (Section~\ref{sec:scenarios}). The lagged covariances are learned from 307 healthy records of 30~min (low wind, storms Tor and Roar, and a routine measurement campaign) from the public monitoring data set of the bridge \cite{Fenerci2021}. The 26 records of storms Ole and Urd, during which all twenty sensors were recording, are held out as blind test records.
 
-\begin{figure}[!tbp]
+\begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{fig_hardanger.png}
   \caption{Hardanger Bridge. (a) Elevation with the 20 accelerometer nodes. (b, c) Failure patterns in plan, in addition to the Storm Nina outage of Figure~\ref{fig:problem}(a); (c) shows the random draw used in the schedule experiments}
@@ -218,17 +214,14 @@ The Hardanger Bridge in Norway is a suspension bridge with a main span of 1310~m
 
 The Hell Bridge Test Arena (HBTA) in Norway is a 35~m steel railway truss used as a test bed for damage detection. The 58 vertical accelerometer channels used here, from the public benchmark data set of the bridge \cite{Svendsen2025}, are of two kinds (Figure~\ref{fig:hbta}). Eighteen are on the two side walls of the truss, nine on each, at alternate nodes of the upper and lower chords. Forty are under the deck, on a grid of ten cross-sections and four longitudinal rows. In Figure~\ref{fig:hbta}, the side walls are drawn unfolded above and below the deck so that all channels are visible at once, and each panel shows one of the four failure patterns of Section~\ref{sec:scenarios}: random and clustered losses of 18 channels, the loss of all nine channels on one side wall, and the loss of the ten channels in one deck row. The channels are recorded at 100~Hz and band-pass filtered to 0.5--40~Hz. The covariances are learned from 10 undamaged records with shaker excitation, both sine sweeps and broadband noise, at two shaker positions. Two sets of damaged records are used for testing. The first contains five sweep records at shaker position P1, each split into three segments, and is used only for the comparison of reconstruction priors. The second contains eight pairs of records at position P2, one pair per damage state DS1--DS8, each pair comprising a record with broadband-noise excitation (NM) and a record with sine-sweep excitation (SM). Because both members of a pair share the structure, the damage state and the shaker position, this set isolates the effect of the excitation bandwidth, which determines whether the signals are sparse in frequency. Table~\ref{tab:data} summarises both structures.
 
-\begin{figure}[!tbp]
+\begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{fig_hbta.png}
   \caption{Hell Bridge Test Arena: the 58 vertical channels, with the two side walls drawn unfolded above and below the deck, and the four failure patterns}
   \label{fig:hbta}
 \end{figure}
 
-
-The noise variance $\nu$ of Section~\ref{sec:mmse} is cross-validated by holding out one source of records at a time on Hardanger (low wind, each storm and the routine campaign) and one excitation configuration with its repetitions on HBTA. On HBTA, a single fixed value is selected. On Hardanger, whose response amplitude varies by orders of magnitude between low wind and storms, scaling with the signal level is best; this rule is used for the comparison of reconstruction priors (Section~\ref{sec:res-prior}). The schedule experiments on Hardanger use the fixed value that cross-validation selects for storm records, the conditions of the Hardanger test set, so that the reconstruction weights depend only on the schedule. The selected values are listed in Table~\ref{tab:data}.
-
-\begin{table}[!tbp]
+\begin{table}[H]
   \centering
   \caption{Structures, data and test scenarios.}
   \label{tab:data}
@@ -254,13 +247,15 @@ The noise variance $\nu$ of Section~\ref{sec:mmse} is cross-validated by holding
   \end{tabularx}
 \end{table}
 
+The noise variance $\nu$ of Section~\ref{sec:mmse} is selected on healthy records only, holding out one operating condition at a time (a wind regime or campaign on Hardanger, an excitation configuration on HBTA). A single fixed value is selected on HBTA. On Hardanger, scaling with the signal level is best and is used for the comparison of reconstruction priors (Section~\ref{sec:res-prior}), whereas the schedule experiments use the fixed value that cross-validation selects for storms, the conditions of the test records; the values are listed in Table~\ref{tab:data}.
+
 \subsection{Test Scenarios}\label{sec:scenarios}
 
 The scenarios cover the factors that govern the reconstruction error. How sensors are lost matters more than how many are lost, because the loss of a whole cluster removes precisely the nodes with the strongest correlations. On Hardanger, the failure patterns are the Storm Nina outage, which removed both sides of four stations (8 of 20 sensors; Figure~\ref{fig:problem}a), the loss of 8 sensors on one side of the deck, and random losses of 8 sensors (three draws for the comparison of priors, one for the schedule experiments; Figure~\ref{fig:hardanger}b,c), so that 12 sensors survive in each case. On HBTA, they are random and clustered losses of 18 channels, the loss of one side wall (9 channels) and the loss of one deck row (10 channels), leaving 40--49 survivors (Figure~\ref{fig:hbta}).
 
 Besides the failure pattern, the scenarios vary the sampling budget, the wake-up cost and the schedule period. For the comparison of priors, the survivors are sampled at random, in synchronised bursts or in staggered bursts, with recording fraction $q\in\{0.5,0.25,0.1\}$ on Hardanger (90 cases over both directions) and $q\in\{0.5,0.25\}$ on HBTA. The schedule experiments use $q\in\{0.25,0.1\}$. The wake-up cost is $c\in\{0,2,8,32\}$. According to equation~\eqref{eq:c} and Table~\ref{tab:c}, this range covers a node waking from deep sleep at 2~Hz ($c\approx2$--4) and a node waking from light sleep at 100~Hz ($c\approx1$--2). Deep sleep at 100~Hz implies $c\approx90$--200, which lies outside the tested range and is discussed in Section~\ref{sec:conclusions}. Schedule periods range from 64 to 512 samples on Hardanger and from 64 to 256 samples on HBTA. Robustness to a further failure (Section~\ref{sec:res-robust}) is tested at $q=0.25$ and $c\in\{0,8\}$ by removing either the survivor to which the design allocated the most samples or one of three randomly chosen survivors.
 
-\begin{table}[!tbp]
+\begin{table}[H]
   \centering
   \caption{Wake-up cost $c\approx t_{\mathrm{wake}} f_s$ for common sleep modes, assuming the power during wake-up equals the power during recording. Component times and sources are listed in Table~\ref{tab:B1}.}
   \label{tab:c}
@@ -305,39 +300,39 @@ The results are ordered as a chain of reasoning in which each link must hold for
 
 On Hardanger, the joint space--time Gaussian estimator outperforms every baseline in all 90 combinations of direction, failure pattern, sampling scheme and recording fraction, by a median factor of about 4, or 3--5 with the cross-validated noise variance (Figure~\ref{fig:prior}a).
 
-The comparison also reveals the source of the gain. A Gaussian estimator restricted to spatial information performs poorly, with NMSE values of 0.3--0.99, and an estimator that first fills each survivor in time and then reconstructs in space loses most of the benefit, being 3--9 times less accurate than the joint estimator. The failed channels are recovered from the lagged correlation between surviving and failed sensors, which only a joint space--time estimator exploits; the joint treatment is therefore a necessity rather than a refinement.
-
-Whether the signals are sparse in frequency, and hence whether sparse recovery can compete, depends on the excitation. On HBTA, the eight P2 damage states isolate this effect (Figure~\ref{fig:prior}b). Under broadband noise, sparse recovery in a frequency basis fails: it restores the survivors' own missing samples with an error of 57--147\% of their variance and the failed channels with an NMSE of 0.35--2.4. The Gaussian estimator is 19--109 times more accurate and remains within a factor of 1.05--3 of the reconstruction obtained from fully recorded survivors. Under a narrow-band sine sweep, sparse recovery becomes usable, yet the Gaussian estimator still matches or exceeds the best sparse variant.
-
-On the P1 sweep records, where the excitation is most favourable to sparsity, the two priors split the cases once the noise variance is chosen on healthy data: the Gaussian estimator is 1.1--1.6 times more accurate when sensors fail in a cluster or along a whole wall, whereas sparse recovery is 2--14\% more accurate when the failures are scattered. Across both bridges, therefore, sparsity is never clearly superior, and it fails by one to two orders of magnitude under broadband excitation, which is the usual condition in ambient monitoring. The correlation prior is the safe choice: it wins by a large margin when the signals are not sparse and does not lose when they are. The Gaussian estimator is retained for the remainder of the paper.
-
-\begin{figure}[!tbp]
+\begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{fig3_reconstruction_prior.png}
   \caption{Reconstruction error at the failed sensors for the space--time Gaussian estimator and the baseline methods, used to choose the reconstruction prior. (a) Hardanger, random sampling with $q=0.25$: median NMSE at the failed sensors for the space--time Gaussian estimator and four baselines. (b) HBTA damaged records in the same damage states under broadband noise (circles) and sine sweep (squares): the space--time Gaussian estimator, compressive-sensing-filled survivors with a noise-aware FIR filter, per-node compressive sensing with FIR, and the floor obtained when the survivors record continuously. The dotted line at NMSE $=1$ is the error of predicting zero}
   \label{fig:prior}
 \end{figure}
 
+The comparison also reveals the source of the gain. A Gaussian estimator restricted to spatial information performs poorly, with NMSE values of 0.3--0.99, and an estimator that first fills each survivor in time and then reconstructs in space loses most of the benefit, being 3--9 times less accurate than the joint estimator. The failed channels are recovered from the lagged correlation between surviving and failed sensors, which only a joint space--time estimator exploits; the joint treatment is therefore a necessity rather than a refinement.
+
+Whether the signals are sparse in frequency, and hence whether sparse recovery can compete, depends on the excitation. On HBTA, the eight P2 damage states isolate this effect (Figure~\ref{fig:prior}b). Under broadband noise, sparse recovery in a frequency basis fails: it restores the survivors' own missing samples with an error of 57--147\% of their variance and the failed channels with an NMSE of 0.35--2.4. The Gaussian estimator is 19--109 times more accurate and remains within a factor of 1.05--3 of the reconstruction obtained from fully recorded survivors. Under a narrow-band sine sweep, sparse recovery becomes usable, yet the Gaussian estimator still matches or exceeds the best sparse variant.
+
+On the P1 sweep records, where the excitation is most favourable to sparsity, the two priors split the cases once the noise variance is chosen on healthy data: the Gaussian estimator is 1.1--1.6 times more accurate when sensors fail in a cluster or along a whole wall, whereas sparse recovery is 2--14\% more accurate when the failures are scattered. Across both bridges, therefore, sparsity is never clearly superior, and it fails by one to two orders of magnitude under broadband excitation, which is the usual condition in ambient monitoring. The correlation prior is the safe choice: it wins by a large margin when the signals are not sparse and does not lose when they are. The Gaussian estimator is retained for the remainder of the paper.
+
 \subsection{Accuracy of the A Priori Error Index}\label{sec:res-index}
 
 With the reconstructor chosen, the next question is whether its a priori index can be trusted. In principle, $\rcs$ is exact when the true signals are stationary and Gaussian with the learned covariance, and it should deviate when the excitation is non-stationary or when the structure has changed, because the healthy data then no longer describe the test records. The experiments agree with this expectation (Figure~\ref{fig:index}). Schedule design requires the index to rank schedules correctly, and it does: across both bridges and all tested schedules, $\rcs$ orders 277 of 280 pairs of schedules in the same way as the realised error, and on Hardanger its rank correlation with the realised error over the 90 test combinations is 0.99.
 
-The level of the index is accurate on Hardanger, where the realised error is 0.85 times the predicted one, slightly better than expected. On the damaged HBTA records, the ranking remains good (Spearman correlation 0.88 for the burst schedules), but the index underestimates the realised error by a factor of about 2.6 for burst schedules and 4.7--7 for random sampling. The reason is visible in the data: a sine sweep concentrates its energy in a frequency band that moves over time, and the damaged structure differs from the healthy one, whereas the model encodes the average spectrum of the healthy records; the part of the error that the model cannot foresee is specific to each test record.
-
-This distinction has a general consequence. A design criterion has only to rank alternatives, so an index that is biased in level but correct in rank suffices for choosing a schedule, even on a structure where it would be a poor predictor of the absolute error. Predictions of the absolute error under non-stationary excitation should, by contrast, be treated with caution and, where possible, calibrated.
-
-\begin{figure}[!tbp]
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.55\textwidth]{fig4_index_accuracy.png}
   \caption{A priori index $\rcs$ against the realised NMSE on blind records. Hardanger: 90 test cases with random and burst sampling. HBTA: burst schedules on damaged NM and SM records. The dashed line marks equality between realised error and index}
   \label{fig:index}
 \end{figure}
 
+The level of the index is accurate on Hardanger, where the realised error is 0.85 times the predicted one, slightly better than expected. On the damaged HBTA records, the ranking remains good (Spearman correlation 0.88 for the burst schedules), but the index underestimates the realised error by a factor of about 2.6 for burst schedules and 4.7--7 for random sampling. The reason is visible in the data: a sine sweep concentrates its energy in a frequency band that moves over time, and the damaged structure differs from the healthy one, whereas the model encodes the average spectrum of the healthy records; the part of the error that the model cannot foresee is specific to each test record.
+
+This distinction has a general consequence. A design criterion has only to rank alternatives, so an index that is biased in level but correct in rank suffices for choosing a schedule, even on a structure where it would be a poor predictor of the absolute error. Predictions of the absolute error under non-stationary excitation should, by contrast, be treated with caution and, where possible, calibrated.
+
 \subsection{Schedule Design Under an Energy Budget}\label{sec:res-design}
 
 Because the index ranks schedules reliably, schedules can be compared before they are put into operation, starting with the simplest decision: whether the survivors wake together or at different times. This decision already matters most. On HBTA, a duty cycle in which all survivors wake together leaves the failed channels with an NMSE of 0.6--0.9, because for most of each period no survivor observes the structure; staggering the same bursts over time reduces the error by a factor of 6--47, with a median of about 13 (Figure~\ref{fig:c0}).
 
-\begin{figure}[!tbp]
+\begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{fig5_schedules_c0.png}
   \caption{Schedules at equal energy without wake-up cost ($c=0$): median NMSE relative to the staggered schedule, with the median number of wake-ups per period (wk). Hardanger: 12 cells; HBTA: 8 cells per excitation}
@@ -348,7 +343,7 @@ When wake-ups are free, only the redundancy of information acts, and the designe
 
 Before the wake-up cost is varied, Figure~\ref{fig:example} shows what such a difference in error means for a recorded signal. It compares the vertical acceleration measured at one of the failed sensors during a storm Ole record with its reconstructions from a staggered and a designed schedule of equal energy, at $q=0.25$ and a realistic wake-up cost of $c=2$. Both reconstructions follow the main oscillations, but the errors of the staggered schedule are larger and persist for several seconds at a time, so that peaks are missed or misplaced (Figure~\ref{fig:example}b). Over the whole record, the designed schedule reduces the NMSE from 0.080 to 0.035.
 
-\begin{figure}[!tbp]
+\begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{fig6_reconstruction_example.png}
   \caption{Vertical acceleration at a failed sensor of the Hardanger Bridge during Storm Ole, reconstructed from a staggered and a designed schedule of equal energy. (a) Measured and reconstructed signals over 64~s. (b) Reconstruction error}
@@ -357,7 +352,7 @@ Before the wake-up cost is varied, Figure~\ref{fig:example} shows what such a di
 
 Once wake-ups consume energy, accounting for them in the design pays off increasingly (Table~\ref{tab:gain}a, Figure~\ref{fig:wake}a). The designed schedules outperform staggered ones in every test case, by a median factor of 1.6--1.8 at $c=2$, 2.1--2.9 at $c=8$ and 2.4--17 at $c=32$, and they outperform a design made for $c=0$ by a median factor of 1.7 at $c=8$ and 3.7 at $c=32$. The energy saved on wake-ups is converted into samples: at $c=8$, the design keeps only 3--6 of the 12 survivors awake on Hardanger and 9--21 of 40--49 on HBTA, with bursts close to the full period, and the median number of wake-ups falls to 0.17 of that of the staggered schedule (Figure~\ref{fig:wake}b,c).
 
-\begin{table}[!tbp]
+\begin{table}[H]
   \centering
   \caption{Gain of designed schedules at equal energy $E=\sum(\text{samples}+c\cdot\text{wake-ups})$. Ratios are the NMSE of the rule divided by the NMSE of the design ($>1$ means that the design is better); median (range) over cells. Cells: Hardanger, 2 directions $\times$ 3 failure patterns $\times$ 2 values of $q$; HBTA, 4 failure patterns $\times$ 2 values of $q$.}
   \label{tab:gain}
@@ -406,7 +401,7 @@ Once wake-ups consume energy, accounting for them in the design pays off increas
   \end{tabular}
 \end{table}
 
-\begin{figure}[!tbp]
+\begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{fig7_wakeup_cost.png}
   \caption{Effect of the wake-up cost $c$ on the gain of the designed schedules and on their structure. (a) Error of a rule divided by the error of the $c$-aware design: staggered schedule (solid) and naive concentration of the budget on $k$ random survivors with the best $k$ chosen on the test data (dashed). (b) Fraction of survivors that the design keeps awake: it decreases up to $c=8$ and rises again at $c=32$, where most awake survivors record continuously and pay no wake-up. (c) Median burst length of the design (solid) and the length that maximises the error reduction per unit of energy, $g(L)/(L+c)$, for a single node (dashed): the rule ranks the lengths correctly but underestimates them}
@@ -421,7 +416,7 @@ The behaviour of the designs admits a simple explanation, with one twist at high
 
 The gains reported so far compare errors at equal energy; read the other way, they are savings of energy at equal error. Figure~\ref{fig:energy} shows the error of each schedule family as the budget grows from 8\% to 53\% of continuous recording, at $c=2$. At every budget, the designed schedule is the most accurate and the synchronised one the least. To reach the error of the staggered schedule, the design needs about 30\% less energy on Hardanger and 35--45\% less on HBTA, which translates directly into longer battery life.
 
-\begin{figure}[!tbp]
+\begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{fig8_energy_curve.png}
   \caption{Reconstruction error at the failed sensors against the energy spent, relative to continuous recording, for synchronised, staggered and designed schedules ($c=2$; median over failure patterns)}
@@ -434,7 +429,7 @@ A schedule is designed for a known set of failed sensors, but further sensors ma
 
 In principle, the loss of one more node harms the schedule only if the schedule relied heavily on that node; if the node was asleep or recorded little, almost nothing is lost. The experiments confirm this argument (Table~\ref{tab:robust}). The kept schedule remains better than the staggered one in 109 of 112 cases, and when the additional failure is random, redesigning adds almost nothing. When the node on which the schedule relied most fails, redesign recovers a factor of 1.28--1.47 on Hardanger and 5--28\% on HBTA, where the budget is spread over more nodes. Because a redesign takes seconds to minutes (Appendix~\ref{app:fast}), the operating rule is simple: redesign only when a node that the schedule prioritises fails; this information can be read directly from the schedule.
 
-\begin{table}[!tbp]
+\begin{table}[H]
   \centering
   \caption{Robustness to one additional sensor failure ($P=64$, $q=0.25$). \emph{Kept}: the design for the original failure pattern with the samples of the newly failed node removed and nothing re-allocated. \emph{Redesigned}: a new design for the enlarged failure pattern. \emph{Heaviest}: the node to which the design allocated the most samples; \emph{random}: three random survivors. Ratios of median NMSE, median (range).}
   \label{tab:robust}
@@ -504,7 +499,7 @@ Table~\ref{tab:B1} lists the start-up times of the components of a wireless sens
 
 \setcounter{table}{0}
 \renewcommand{\thetable}{B\arabic{table}}
-\begin{table}[h]
+\begin{table}[H]
   \centering
   \caption{Wake-up times of sensor-node components.}
   \label{tab:B1}
