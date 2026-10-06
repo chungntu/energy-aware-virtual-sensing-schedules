@@ -31,9 +31,9 @@ plt.rcParams.update({"font.size": 8, "axes.titlesize": 8.5, "axes.labelsize": 8,
 DS = [("hardanger", "storm", "Hardanger (wind, 2 Hz)", C1), ("hbta", "NM", "HBTA, broadband noise (100 Hz)", C2), ("hbta", "SM", "HBTA, sine sweep (100 Hz)", C3)]
 
 
-JOURNAL_NAMES = {"fig1_problem": "Fig1", "fig2_schedule_families": "Fig2", "fig_structures": "Fig3",
-                 "fig3_reconstruction_prior": "Fig4", "fig4_index_accuracy": "Fig5", "fig5_schedules_c0": "Fig6",
-                 "fig6_reconstruction_example": "Fig7", "fig7_wakeup_cost": "Fig8", "fig8_energy_curve": "Fig9"}
+JOURNAL_NAMES = {"fig1_problem": "Fig1", "fig2_schedule_families": "Fig2", "fig_hardanger": "Fig3", "fig_hbta": "Fig4",
+                 "fig3_reconstruction_prior": "Fig5", "fig4_index_accuracy": "Fig6", "fig5_schedules_c0": "Fig7",
+                 "fig6_reconstruction_example": "Fig8", "fig7_wakeup_cost": "Fig9", "fig8_energy_curve": "Fig10"}
 
 
 SLEEP = "#c9c8c3"
@@ -428,8 +428,10 @@ def fig_structures():
             ("cluster loss", [p for p in pa if p["family"] == "blob_k18"][0]["lost"]),
             ("loss of one side wall", wall), ("loss of one deck row", row)]
 
-    fig = plt.figure(figsize=(7.2, 7.1))
-    gs = fig.add_gridspec(4, 2, height_ratios=[1.45, 0.62, 1, 1], hspace=0.42, wspace=0.10)
+    leg = [Line2D([], [], marker="o", ls="", color=C1, ms=4, label="sensor / surviving channel"),
+           Line2D([], [], marker="x", ls="", color=C2, ms=5, mew=1.2, label="failed channel")]
+    fig = plt.figure(figsize=(7.2, 3.9))
+    gs = fig.add_gridspec(2, 2, height_ratios=[1.45, 0.62], hspace=0.40, wspace=0.10)
 
     # ---- (a) Hardanger elevation
     ax = fig.add_subplot(gs[0, :])
@@ -478,7 +480,7 @@ def fig_structures():
         ok = np.ones(len(hn), bool); ok[list(lost)] = False
         b.scatter(hxy[ok, 0], hxy[ok, 1], s=11, color=C1, zorder=3, linewidths=0)
         b.scatter(hxy[~ok, 0], hxy[~ok, 1], s=18, marker="x", color=C2, zorder=4, linewidths=1.2)
-        b.set_title(f"({'bc'[k]}) Hardanger: {lab} ({len(lost)} sensors)", loc="left", fontsize=7.5)
+        b.set_title(f"({'bc'[k]}) {lab} ({len(lost)} sensors)", loc="left", fontsize=7.5)
         b.set_xlim(-L - 60, L + 60); b.set_ylim(-12, 12)
         b.set_xticks([]); b.set_yticks([])
         for sp in b.spines.values():
@@ -486,8 +488,12 @@ def fig_structures():
         if k == 0:
             b.text(-L - 75, 6.45, "east", fontsize=6, color=INK2, ha="right", va="center")
             b.text(-L - 75, -6.45, "west", fontsize=6, color=INK2, ha="right", va="center")
+    fig.legend(handles=leg, loc="lower center", ncol=2, frameon=False, bbox_to_anchor=(0.5, -0.02))
+    save(fig, "fig_hardanger")
 
-    # ---- (b-e) HBTA, walls unfolded
+    # ---- HBTA, walls unfolded (separate figure)
+    fig = plt.figure(figsize=(7.2, 3.9))
+    gs = fig.add_gridspec(2, 2, hspace=0.32, wspace=0.10)
     is_wall = np.array([s.startswith("AG") for s in names])
     zmin = xyz[is_wall, 2].min()
     u = xyz[:, 0]
@@ -495,7 +501,7 @@ def fig_structures():
     def wall_v(z, sgn):
         return sgn * (1.6 + 0.45 * (z - zmin))
     for k, (lab, lost) in enumerate(pats):
-        b = fig.add_subplot(gs[2 + k // 2, k % 2])
+        b = fig.add_subplot(gs[k // 2, k % 2])
         for sgn, ztop in ((1, (3.4, 4.1, 4.6, 4.9, 5.0, 4.9, 4.6, 4.1, 3.4)), (-1, (3.4, 4.1, 4.6, 4.9, 5.0, 4.9, 4.6, 4.1, 3.4))):
             xs = np.linspace(-14, 14, 9)
             b.plot(xs, wall_v(np.array(ztop), sgn), color=GRID, lw=1.0, zorder=1)          # top chord
@@ -509,7 +515,7 @@ def fig_structures():
         ok = np.ones(len(names), bool); ok[list(lost)] = False
         b.scatter(u[ok], v[ok], s=11, color=C1, zorder=3, linewidths=0)
         b.scatter(u[~ok], v[~ok], s=18, marker="x", color=C2, zorder=4, linewidths=1.2)
-        b.set_title(f"({'defg'[k]}) HBTA: {lab} ({len(lost)} channels)", loc="left", fontsize=7.5)
+        b.set_title(f"({'abcd'[k]}) {lab} ({len(lost)} channels)", loc="left", fontsize=7.5)
         b.set_xlim(-17.5, 17); b.set_ylim(-4.0, 4.0)
         b.set_xticks([]); b.set_yticks([])
         for sp in b.spines.values():
@@ -517,11 +523,9 @@ def fig_structures():
         if k % 2 == 0:
             for yv, t in ((3.0, "side wall"), (0.0, "deck"), (-3.0, "side wall")):
                 b.text(-15.0, yv, t, fontsize=6, color=INK2, ha="right", va="center")
-    fig.legend(handles=[Line2D([], [], marker="o", ls="", color=C1, ms=4, label="sensor / surviving channel"),
-                        Line2D([], [], marker="x", ls="", color=C2, ms=5, mew=1.2, label="failed channel")],
-               loc="lower center", ncol=2, frameon=False, bbox_to_anchor=(0.5, 0.0))
+    fig.legend(handles=leg, loc="lower center", ncol=2, frameon=False, bbox_to_anchor=(0.5, -0.02))
     print("HBTA channels:", len(names), "patterns:", [(l, len(x)) for l, x in pats])
-    save(fig, "fig_structures")
+    save(fig, "fig_hbta")
 
 
 if __name__ == "__main__":
