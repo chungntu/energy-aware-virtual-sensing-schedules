@@ -231,9 +231,9 @@ def fig5():
         for i, (s, nm, col) in enumerate(order):
             rel = np.median([c[s][key] / c["burst_stag"][key] for c in cells]); wk = np.median([c[s]["wakeups"] for c in cells])
             ax.bar(i, rel, 0.7, color=col)
-            ax.text(i, rel * 1.12, f"{rel:.2f}×\n{wk:.0f} wk", ha="center", va="bottom", fontsize=6.3, color=INK)
+            print(f"fig5 {title}: {nm.replace(chr(10), ' ')} rel={rel:.2f} wakeups={wk:.0f}")
         ax.set_yscale("log"); ax.set_xticks(range(len(order))); ax.set_xticklabels([o[1] for o in order], fontsize=6, rotation=40, ha="right", rotation_mode="anchor")
-        ax.axhline(1, color=INK2, lw=0.8, ls=":"); ax.set_title(title, fontsize=7.5); ax.set_ylim(0.3, 60)
+        ax.axhline(1, color=INK2, lw=0.8, ls=":"); ax.set_title(title, fontsize=7.5); ax.set_ylim(0.3, 25)
     axs[0].set_ylabel("NMSE relative to staggered (median)")
     save(fig, "fig5_schedules_c0")
 
