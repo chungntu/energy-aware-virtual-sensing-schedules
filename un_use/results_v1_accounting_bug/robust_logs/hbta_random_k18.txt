@@ -1,8 +1,0 @@
-[hbta random_k18 c=0 heaviest (node 54, 61 samples)   286s] stag=0.0305 old=0.0254 new=0.0241
-[hbta random_k18 c=0 random0 (node 43, 7 samples)   413s] stag=0.0269 old=0.0207 new=0.0213
-[hbta random_k18 c=0 random1 (node 50, 7 samples)   545s] stag=0.0266 old=0.0194 new=0.0198
-[hbta random_k18 c=0 random2 (node 31, 18 samples)   683s] stag=0.0283 old=0.0202 new=0.0192
-[hbta random_k18 c=8 heaviest (node 26, 64 samples)   871s] stag=0.0287 old=0.0172 new=0.0177
-[hbta random_k18 c=8 random0 (node 44, 0 samples)   972s] stag=0.0266 old=0.0165 new=0.0172
-[hbta random_k18 c=8 random1 (node 51, 0 samples)  1073s] stag=0.0259 old=0.0164 new=0.0159
-[hbta random_k18 c=8 random2 (node 32, 64 samples)  1173s] stag=0.0289 old=0.0182 new=0.0175

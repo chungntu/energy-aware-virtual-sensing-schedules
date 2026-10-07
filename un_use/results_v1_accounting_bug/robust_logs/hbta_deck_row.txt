@@ -1,8 +1,0 @@
-[hbta deck_row c=0 heaviest (node 35, 60 samples)   310s] stag=0.0141 old=0.0097 new=0.0086
-[hbta deck_row c=0 random0 (node 43, 8 samples)   451s] stag=0.0156 old=0.0097 new=0.0096
-[hbta deck_row c=0 random1 (node 53, 3 samples)   602s] stag=0.0127 old=0.0071 new=0.0068
-[hbta deck_row c=0 random2 (node 25, 4 samples)   744s] stag=0.0119 old=0.0068 new=0.0070
-[hbta deck_row c=8 heaviest (node 27, 64 samples)   950s] stag=0.0139 old=0.0074 new=0.0068
-[hbta deck_row c=8 random0 (node 43, 58 samples)  1054s] stag=0.0156 old=0.0101 new=0.0086
-[hbta deck_row c=8 random1 (node 53, 0 samples)  1159s] stag=0.0127 old=0.0064 new=0.0062
-[hbta deck_row c=8 random2 (node 25, 0 samples)  1226s] stag=0.0119 old=0.0060 new=0.0059

@@ -1,8 +1,0 @@
-test: ['MVS_P1_DS1_SM_Y_01', 'MVS_P1_DS1_SM_Z_01', 'MVS_P1_DS2_SM_Y_01', 'MVS_P1_DS2_SM_Z_01', 'MVS_P1_DS3_SM_Y_01']
-covariances ready (198 s)
-[q=0.25   365s] seg 1/15 MVS_P1_DS1_SM_Y_01 @0: random_k18: full=0.669 cs=0.810 gj=1.175 | blob_k18: full=0.907 cs=1.381 gj=1.695 | side_wall: full=0.535 cs=0.704 gj=0.882 | deck_row: full=0.533 cs=0.968 gj=2.029
-[q=0.25   505s] seg 2/15 MVS_P1_DS1_SM_Y_01 @27014: random_k18: full=0.024 cs=0.080 gj=0.072 | blob_k18: full=0.854 cs=1.387 gj=0.572 | side_wall: full=0.121 cs=0.258 gj=0.161 | deck_row: full=0.024 cs=0.081 gj=0.065
-[q=0.25   795s] seg 3/15 MVS_P1_DS1_SM_Y_01 @54029: random_k18: full=0.060 cs=0.086 gj=0.097 | blob_k18: full=0.087 cs=0.201 gj=0.168 | side_wall: full=0.024 cs=0.045 gj=0.038 | deck_row: full=0.041 cs=0.094 gj=0.136
-[q=0.25  1239s] seg 4/15 MVS_P1_DS1_SM_Z_01 @0: random_k18: full=0.872 cs=1.074 gj=1.387 | blob_k18: full=1.085 cs=1.833 gj=2.172 | side_wall: full=0.951 cs=1.206 gj=1.332 | deck_row: full=0.641 cs=1.169 gj=1.984
-[q=0.25  1635s] seg 5/15 MVS_P1_DS1_SM_Z_01 @27096: random_k18: full=0.026 cs=0.068 gj=0.126 | blob_k18: full=1.103 cs=1.728 gj=1.616 | side_wall: full=0.195 cs=0.337 gj=0.340 | deck_row: full=0.012 cs=0.047 gj=0.073
-[q=0.25  2201s] seg 6/15 MVS_P1_DS1_SM_Z_01 @54192: random_k18: full=0.600 cs=0.860 gj=1.093 | blob_k18: full=0.830 cs=1.895 gj=1.814 | side_wall: full=0.539 cs=0.922 gj=1.017 | deck_row: full=0.291 cs=0.702 gj=1.110

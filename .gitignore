@@ -27,3 +27,10 @@ Thumbs.db
 
 # Local data inputs (see README)
 feasibility/data/
+
+# Internal notes and superseded material (kept locally, not published)
+un_use/
+CITATION_CHECK.md
+FEASIBILITY_TEST.md
+LITERATURE_related_work.md
+manuscript/submission_SCHM/README_NOP_BAI.md

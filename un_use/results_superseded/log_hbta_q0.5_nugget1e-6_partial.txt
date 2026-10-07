@@ -1,4 +1,0 @@
-test: ['MVS_P1_DS1_SM_Y_01', 'MVS_P1_DS1_SM_Z_01', 'MVS_P1_DS2_SM_Y_01', 'MVS_P1_DS2_SM_Z_01', 'MVS_P1_DS3_SM_Y_01']
-covariances ready (187 s)
-[q=0.5   581s] seg 1/15 MVS_P1_DS1_SM_Y_01 @0: random_k18: full=0.669 cs=0.677 gj=0.745 | blob_k18: full=0.907 cs=0.915 gj=1.045 | side_wall: full=0.535 cs=0.539 gj=0.504 | deck_row: full=0.533 cs=0.543 gj=0.730
-[q=0.5  1671s] seg 2/15 MVS_P1_DS1_SM_Y_01 @27014: random_k18: full=0.024 cs=0.035 gj=0.049 | blob_k18: full=0.854 cs=0.896 gj=1.003 | side_wall: full=0.121 cs=0.145 gj=0.135 | deck_row: full=0.024 cs=0.034 gj=0.044

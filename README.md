@@ -19,12 +19,9 @@ that counts recorded samples plus a wake-up cost `c ≈ t_wake · f_s` read from
 |---|---|
 | `manuscript/latex/` | Working manuscript `vs4.tex` → `vs4.pdf`; reference data `refs.bib`; `to_jcshm.py --bib-only` regenerates the reference list |
 | `manuscript/figures/` | Figures (PNG, SVG) and `journal/Fig1–Fig10.tif` (600 dpi) |
-| `manuscript/submission_SCHM/` | Submission package (manuscript, figures, title page, cover letter, supplementary code); rebuilt by `make_submission.py`; checklist `README_NOP_BAI.md` |
+| `manuscript/submission_SCHM/` | Submission package (manuscript, figures, title page, cover letter, supplementary code); rebuilt by `make_submission.py` |
 | `feasibility/code/` | All experiments and the figure/table scripts (see below) |
 | `feasibility/results/` | Result JSON/Markdown summaries and run logs (large `.npz` caches are not tracked) |
-| `FEASIBILITY_TEST.md` | Experiment log and decisions (Vietnamese) |
-| `LITERATURE_related_work.md`, `CITATION_CHECK.md` | Literature review and citation audit |
-| `un_use/` | Superseded outlines, drafts, notes, results and figures |
 
 ## Code
 
@@ -54,7 +51,7 @@ Data inputs:
 - HBTA: the path `H5` to `data_100Hz.h5` is set at the top of `run_hbta.py` and `make_figures.py`. The HBTA caches
   (`results/hbta_cov_cache.npz`, `results/hbta_nmsm_segments.npz`) are written by `hbta_joint_test.py` and `nmsm_hbta.py`.
 
-Section numbers in code comments refer to the experiment log `FEASIBILITY_TEST.md`, not to the paper.
+Section numbers in code comments refer to the authors' internal experiment log, not to the paper.
 
 ```
 cd feasibility/code
