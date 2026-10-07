@@ -1,4 +1,4 @@
-"""Figures 1-7 of VS4 (PAPER_TOC.md), drawn from feasibility/results.  Output: manuscript/figures/figN_*.{png,pdf}.
+"""Figures 1-10 of the paper, drawn from feasibility/results.  Output: manuscript/figures/figN_*.{png,pdf}.
 Results after the energy-accounting fix of 03/10/2026 (a whole-period node pays no wake-up).
 Palette: first five slots of the validated reference categorical order (blue, orange, aqua, yellow, magenta)."""
 from __future__ import annotations
@@ -377,11 +377,10 @@ def fig_energy_curve():
 def fig_structures():
     """(a) Hardanger Bridge elevation with the 20 accelerometer nodes (positions from the monitoring data set);
     (b-e) HBTA vertical channels, side walls unfolded above and below the deck plan, with the four failure patterns.
-    The elevation drawing follows the instrumentation figure of the FT1 project (scripts/draw_bridge_instrumentation_figure.py)."""
+    """
     import h5py
     from matplotlib.lines import Line2D
     from matplotlib.patches import Polygon, Rectangle
-    sys.path.insert(0, str(MAIN / "code"))
     from recoverability_core import build_patterns_generic
 
     # ---- Hardanger node positions

@@ -1,4 +1,4 @@
-"""Decisive test for the 'crossover' message of companion paper A on HBTA (100 Hz, sine sweep, vertical, 58 nodes).
+"""Correlation versus sparsity priors on HBTA (100 Hz, sine sweep, vertical, 58 nodes).
 
 The earlier HBTA result (report 15b) compared per-node CS-DCT (window 512) with a per-node *temporal-only*
 Gaussian, because the joint 58 x 512 Gaussian was too large.  The question that decides the paper's message:
@@ -19,8 +19,7 @@ import numpy as np
 from scipy.fft import dct
 from scipy.linalg import cho_factor, cho_solve
 
-MAIN = Path(r"E:\03 RESEARCH PAPERS\02 WRITING\VS3_hardanger_recoverability_limit_compressive_virtual_sensing")
-sys.path.insert(0, str(MAIN / "code"))
+MAIN = Path(__file__).resolve().parents[1] / "data"  # holds cache/hardanger_timeseries_2hz.npz (see README)
 from fir_index import fir_from_cov, lagged, lagged_cov  # noqa: E402
 from recoverability_core import build_patterns_generic  # noqa: E402
 import run_hbta  # noqa: E402

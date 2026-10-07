@@ -1,4 +1,4 @@
-"""Feasibility stress-test for companion paper A (part-time compressive virtual sensing, Hardanger 2 Hz).
+"""Correlation versus sparsity priors for part-time recording on the Hardanger Bridge (2 Hz).
 
 Same setting as code/compressive_virtual_sensing.py (WIN = 64, LFIR = 16, train = healthy non-storm records,
 test = StormOle + StormUrd), but asks the questions a reviewer will ask:
@@ -24,8 +24,7 @@ import numpy as np
 from scipy.fft import dct
 from scipy.linalg import toeplitz
 
-MAIN = Path(r"E:\03 RESEARCH PAPERS\02 WRITING\VS3_hardanger_recoverability_limit_compressive_virtual_sensing")
-sys.path.insert(0, str(MAIN / "code"))
+MAIN = Path(__file__).resolve().parents[1] / "data"  # holds cache/hardanger_timeseries_2hz.npz (see README)
 from fir_index import LAM, fir_from_cov, lagged, lagged_cov  # noqa: E402
 from recoverability_core import build_patterns_generic  # noqa: E402
 

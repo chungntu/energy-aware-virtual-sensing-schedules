@@ -1,5 +1,4 @@
-"""Computed parts of Tables 1, 3 and 4 of VS4 (PAPER_TOC.md), printed as Markdown; manuscript/tables/*.md quote this output.
-Table 3 rows with c >= 8 and the period columns are PROVISIONAL until the energy-accounting fix (FEASIBILITY_TEST.md section 17)."""
+"""Computed parts of Tables 1, 3 and 4 of the paper, printed as Markdown."""
 from __future__ import annotations
 
 import glob
@@ -10,9 +9,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 RES = HERE.parent / "results"
-MAIN = Path(r"E:\03 RESEARCH PAPERS\02 WRITING\VS3_hardanger_recoverability_limit_compressive_virtual_sensing")
-
-
+MAIN = Path(__file__).resolve().parents[1] / "data"  # holds cache/hardanger_timeseries_2hz.npz (see README)
 def rng_str(v):
     v = np.asarray(v, float)
     return f"{np.median(v):.2f}× ({v.min():.2f}–{v.max():.2f})"

@@ -1,4 +1,4 @@
-"""Shared machinery for the a priori recoverability study (any structure, any geometry).
+"""Shared machinery for predicting the reconstruction error of failed sensors (any structure, any geometry).
 
 A dataset is a set of records; each record is an array (n_nodes, n_samples) per axis
 plus a presence mask.  The study needs only: node coordinates, a training set of

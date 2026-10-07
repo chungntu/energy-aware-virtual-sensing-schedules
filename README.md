@@ -46,8 +46,15 @@ Python 3.12 with `numpy`, `scipy`, `h5py`, `matplotlib`. Data:
 - Hardanger Bridge: Fenerci et al. (2021), *Data set from long-term wind and acceleration monitoring of the Hardanger Bridge*, J. Struct. Eng. 147(5):04721003, https://doi.org/10.1061/(ASCE)ST.1943-541X.0002997
 - Hell Bridge Test Arena: Svendsen et al. (2025), *A data set from an extensive experimental benchmark study of the HBTA bridge subject to imposed damage*, J. Struct. Eng. 151(12):04725004, https://doi.org/10.1061/JSENDH.STENG-14818
 
-Local data and cache paths (`MAIN`, `H5`) are set at the top of the scripts and must be edited to point to the downloaded data. The HBTA caches
-(`hbta_cov_cache.npz`, `hbta_nmsm_segments.npz`) are written by `hbta_joint_test.py` and `nmsm_hbta.py`.
+Data inputs:
+
+- `feasibility/data/cache/hardanger_timeseries_2hz.npz` (not tracked, 168 MB): the 30-min LowFreq records of the Hardanger data set at 2 Hz,
+  with keys `Y` (records × 20 nodes × 2 axes (y, z) × 3600 samples, m/s²), `present` (records × nodes), `source`, `filename`, `start`,
+  `V_ref`, `Iu_ref`, `regime` (record metadata), `positions` (node coordinates), `nodes`, `fs`.
+- HBTA: the path `H5` to `data_100Hz.h5` is set at the top of `run_hbta.py` and `make_figures.py`. The HBTA caches
+  (`results/hbta_cov_cache.npz`, `results/hbta_nmsm_segments.npz`) are written by `hbta_joint_test.py` and `nmsm_hbta.py`.
+
+Section numbers in code comments refer to the experiment log `FEASIBILITY_TEST.md`, not to the paper.
 
 ```
 cd feasibility/code

@@ -16,8 +16,7 @@ from scipy.linalg import cho_factor, cho_solve
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from hbta_joint_test import CHUNK, HOP, KMAX, LFIR, WCS, WJ, joint_cov, nmse, omp  # noqa: E402
 
-MAIN = Path(r"E:\03 RESEARCH PAPERS\02 WRITING\VS3_hardanger_recoverability_limit_compressive_virtual_sensing")
-sys.path.insert(0, str(MAIN / "code"))
+MAIN = Path(__file__).resolve().parents[1] / "data"  # holds cache/hardanger_timeseries_2hz.npz (see README)
 from fir_index import fir_from_cov, lagged, lagged_cov  # noqa: E402
 from recoverability_core import build_patterns_generic  # noqa: E402
 import run_hbta  # noqa: E402

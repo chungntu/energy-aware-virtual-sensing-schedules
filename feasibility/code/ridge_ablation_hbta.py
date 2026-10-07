@@ -26,8 +26,7 @@ from scipy.fft import dct
 HERE = Path(__file__).resolve().parent
 RES = HERE.parent / "results"
 sys.path.insert(0, str(HERE))
-MAIN = Path(r"E:\03 RESEARCH PAPERS\02 WRITING\VS3_hardanger_recoverability_limit_compressive_virtual_sensing")
-sys.path.insert(0, str(MAIN / "code"))
+MAIN = Path(__file__).resolve().parents[1] / "data"  # holds cache/hardanger_timeseries_2hz.npz (see README)
 from fir_index import lagged  # noqa: E402
 from hybrid_hbta import ENERGETIC, KMAX, WCS, fir_design, omp, seed  # noqa: E402
 

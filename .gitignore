@@ -24,3 +24,6 @@ venv/
 desktop.ini
 folder_red.ico
 Thumbs.db
+
+# Local data inputs (see README)
+feasibility/data/

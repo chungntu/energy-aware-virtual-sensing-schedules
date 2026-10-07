@@ -1,4 +1,4 @@
-"""Hybrid CS-DCT + joint Gaussian on HBTA (step after the nugget CV, see FEASIBILITY_TEST.md section 8).
+"""Hybrid CS-DCT + joint Gaussian on HBTA (step after the nugget CV, section 8).
 
 Motivation (section 7.2): with an honestly chosen nugget, per-node CS-DCT + FIR is slightly better for scattered losses
 (it completes the surviving nodes well on the narrow-band sweep) while the joint Gaussian is better for clustered losses
@@ -36,8 +36,7 @@ from scipy.linalg import cho_factor, cho_solve
 HERE = Path(__file__).resolve().parent
 RES = HERE.parent / "results"
 sys.path.insert(0, str(HERE))
-MAIN = Path(r"E:\03 RESEARCH PAPERS\02 WRITING\VS3_hardanger_recoverability_limit_compressive_virtual_sensing")
-sys.path.insert(0, str(MAIN / "code"))
+MAIN = Path(__file__).resolve().parents[1] / "data"  # holds cache/hardanger_timeseries_2hz.npz (see README)
 from fir_index import LAM, fir_from_cov, lagged  # noqa: E402
 
 WIN, HOP, WCS, KMAX, CHUNK, N_TEST = 64, 32, 512, 32, 8192, 5
