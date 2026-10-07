@@ -244,65 +244,32 @@ def fig5():
 
 # ---------------------------------------------------------------- Fig 6: wake-up cost and mechanism
 def fig6():
-    rows = json.load(open(RES / "wake_cost_rows.json"))
-    fig, axs = plt.subplots(1, 3, figsize=(7.2, 2.6))
+    """Structure of the designed schedules against the wake-up cost: fraction of survivors awake and burst length.
+    (The gain against conventional rules is reported in Table 3; the former panel with those ratios was dropped.)"""
     cs = [0, 2, 8, 32]
-    for ds, lab, title, col in DS:
-        R = [r for r in rows if r["dataset"] == ds and r["test"] == lab]
-        med = [np.median([r["burst_stag"] / r["burst_greedy_c"] for r in R if r["c"] == c]) for c in cs]
-        axs[0].plot(range(4), med, marker="o", color=col, label=title.split(" (")[0] if ds == "hardanger" else title.replace(" (100 Hz)", ""))
-    # naive consolidation (oracle k) relative to designed
-    nv = {}
-    wk = {(r["dataset"], r["test"], r["key"], r["c"]): r for r in rows}
-    for f in glob.glob(str(RES / "consol_parts" / "*.json")):
-        st = Path(f).stem; d = json.load(open(f))
-        if st.startswith("hardanger"):
-            ax_ = st.replace("hardanger_", "")
-            for key, v in d.items():
-                p, q, c = key.split("|"); c = int(c[1:])
-                r = wk.get(("hardanger", "storm", f"{ax_}|{p}|{q}", c))
-                if r:
-                    nv.setdefault(("hardanger", "storm", c), []).append(min(x["nmse_storm"] for x in v.values()) / r["burst_greedy_c"])
-        else:
-            key = st.replace("hbta_", "")
-            for c, v in d.items():
-                c = int(c[1:])
-                for lab in ("NM", "SM"):
-                    r = wk.get(("hbta", lab, key, c))
-                    if r:
-                        nv.setdefault(("hbta", lab, c), []).append(min(x[f"nmse_{lab}"] for x in v.values()) / r[f"burst_greedy_c"])
-    for ds, lab, title, col in DS:
-        vals = [np.median(nv[(ds, lab, c)]) for c in cs[1:]]
-        axs[0].plot(range(1, 4), vals, marker="s", ls="--", lw=1.5, color=col, alpha=0.9)
-    axs[0].set_yscale("log"); axs[0].set_xticks(range(4)); axs[0].set_xticklabels([str(c) for c in cs])
-    axs[0].set_xlabel("wake-up cost c"); axs[0].set_ylabel("error ratio, rule / design")
-    axs[0].axhline(1, color=INK2, lw=0.8, ls=":")
-    axs[0].set_title("(a)", loc="left", fontsize=7.5)
-    axs[0].set_yticks([1, 1.5, 2, 3, 4, 6, 8, 12, 16]); axs[0].set_yticklabels(["1", "1.5", "2", "3", "4", "6", "8", "12", "16"]); axs[0].minorticks_off()
     law = {}
     for f in glob.glob(str(RES / "law_parts" / "*.json")):
         st = Path(f).stem; ds = "hardanger" if st.startswith("hardanger") else "hbta"
-        for p, d in json.load(open(f)).items():
+        for p_, d in json.load(open(f)).items():
             for key, x in d["designs"].items():
                 c = int(key.split("_c")[1]); law.setdefault((ds, c), []).append(x)
-    for ds, col, nm in (("hardanger", C1, "Hardanger"), ("hbta", C2, "HBTA")):
+    fig, axs = plt.subplots(1, 2, figsize=(7.2, 2.7))
+    for ds, col in (("hardanger", C1), ("hbta", C2)):
         frac = [np.median([x["active"] / len(x["lengths"]) for x in law[(ds, c)]]) for c in cs]
         L = [np.median([x["median_len"] for x in law[(ds, c)]]) for c in cs]
         Lp = [np.median([x["Lstar_pred_active_median"] for x in law[(ds, c)]]) for c in cs]
-        axs[1].plot(range(4), frac, marker="o", color=col, label=nm)
-        axs[2].plot(range(4), L, marker="o", color=col, label=f"{nm}: designed")
-        axs[2].plot(range(4), Lp, marker="o", ls="--", lw=1.5, color=col, mfc=SURF, label=f"{nm}: marginal-value rule")
-    for ax in axs[1:]:
+        axs[0].plot(range(4), frac, marker="o", color=col)
+        axs[1].plot(range(4), L, marker="o", color=col)
+        axs[1].plot(range(4), Lp, marker="o", ls="--", lw=1.5, color=col, mfc=SURF)
+    for ax in axs:
         ax.set_xticks(range(4)); ax.set_xticklabels([str(c) for c in cs]); ax.set_xlabel("wake-up cost c")
-    axs[1].set_ylabel("survivors awake (fraction)"); axs[1].set_ylim(0, 1.05)
+    axs[0].set_ylabel("survivors awake (fraction)"); axs[0].set_ylim(0, 1.05); axs[0].set_title("(a)", loc="left", fontsize=7.5)
+    axs[1].set_ylabel("burst length (samples)"); axs[1].set_ylim(0, 70); axs[1].axhline(64, color=INK2, lw=0.8, ls=":")
     axs[1].set_title("(b)", loc="left", fontsize=7.5)
-    axs[2].set_ylabel("burst length (samples)"); axs[2].set_ylim(0, 70); axs[2].axhline(64, color=INK2, lw=0.8, ls=":")
-    axs[2].set_title("(c)", loc="left", fontsize=7.5)
     from matplotlib.lines import Line2D
-    fig.legend(handles=[Line2D([], [], color=C1, marker="o", label="Hardanger"),
-                        Line2D([], [], color=C2, marker="o", label="HBTA, broadband noise; in (b, c): HBTA"),
-                        Line2D([], [], color=C3, marker="o", label="HBTA, sine sweep")],
-               loc="lower center", ncol=3, frameon=False, fontsize=6.5, bbox_to_anchor=(0.5, -0.02))
+    fig.legend(handles=[Line2D([], [], color=C1, marker="o", label="Hardanger"), Line2D([], [], color=C2, marker="o", label="HBTA"),
+                        Line2D([], [], color=INK2, label="design"), Line2D([], [], color=INK2, ls="--", marker="o", mfc=SURF, label="single-node rule")],
+               loc="lower center", ncol=4, frameon=False, fontsize=6.5, bbox_to_anchor=(0.5, -0.02))
     fig.tight_layout(rect=(0, 0.08, 1, 1))
     save(fig, "fig7_wakeup_cost")
 

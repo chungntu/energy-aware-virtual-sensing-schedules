@@ -344,7 +344,7 @@ When wake-ups are free, only the redundancy of information acts, and the designe
 
 \subsection{Schedules When Waking Costs Energy}\label{sec:res-wake}
 
-Before the gains are quantified, Figure~\ref{fig:example} shows what the differences between the schedule families mean for a recorded signal at a realistic wake-up cost. It compares the vertical acceleration measured at one of the failed sensors during a storm Ole record with its reconstructions from the three main schedule families at equal energy, at $q=0.25$ and a realistic wake-up cost of $c=2$, over the 64~s of the record with the largest response. The grey bands mark the times at which no survivor records. With the synchronised schedule (Figure~\ref{fig:example}a), all survivors record during the same quarter of each period: there the reconstruction is almost exact, but in the long gaps between the bursts most peaks are missed, and the NMSE over the whole record is 0.336. With the staggered schedule (Figure~\ref{fig:example}b), some survivor records at almost every instant, and the reconstruction follows the main oscillations, although some peaks are still missed (NMSE 0.080). The designed schedule (Figure~\ref{fig:example}c) is the one shown in Figure~\ref{fig:problem}(b). One of its survivors, H8 East, records continuously, so that the structure is observed at every instant, and the reconstruction follows the measured signal closely throughout (NMSE 0.035).
+Figure~\ref{fig:example} first shows what the schedule families mean for a recorded signal, at $q=0.25$ and a realistic wake-up cost of $c=2$. It shows the vertical acceleration at one failed sensor during a storm Ole record, over the 64~s with the largest response, together with its reconstructions; the grey bands mark the times at which no survivor records. The synchronised schedule (Figure~\ref{fig:example}a) reconstructs the signal almost exactly while the survivors record, but misses most peaks in the long gaps between their bursts (NMSE 0.336). The staggered schedule (Figure~\ref{fig:example}b) leaves only short gaps and follows the main oscillations (NMSE 0.080). The designed schedule (Figure~\ref{fig:example}c), shown in Figure~\ref{fig:problem}(b), leaves no gap, because one survivor, H8 East, records continuously, and it follows the measured signal closely throughout (NMSE 0.035).
 
 \begin{figure}[H]
   \centering
@@ -353,20 +353,17 @@ Before the gains are quantified, Figure~\ref{fig:example} shows what the differe
   \label{fig:example}
 \end{figure}
 
-Accounting for the cost of waking in the design pays off increasingly as this cost grows. Table~\ref{tab:gain}(a) gives, for each data set and wake-up cost, the number of test cases (cells) and, for each conventional rule, the median and range over these cases of the ratio of its NMSE to that of the design, so that values above 1 favour the design. The column `Design better' counts the cases in which the design is more accurate than the staggered schedule, and the last column gives the number of wake-ups of the design relative to that of the staggered schedule. Figure~\ref{fig:wake} shows how the wake-up cost $c$, on the horizontal axis of each panel, changes the gain and the structure of the design. In Figure~\ref{fig:wake}(a), each solid line is the error of the staggered schedule divided by that of the design, for one data set, so that a value of 2 means that the design halves the error; the dashed lines give the same ratio for a concentration rule discussed below. Figure~\ref{fig:wake}(b) gives the fraction of survivors that the design keeps awake, and Figure~\ref{fig:wake}(c) the median burst length of the design (filled markers) together with the length predicted by a simple rule for a single node (open markers), explained at the end of this section. All solid lines in Figure~\ref{fig:wake}(a) rise with $c$. The designed schedules outperform staggered ones in every test case, by a median factor of 1.6--1.8 at $c=2$, 2.1--2.9 at $c=8$ and 2.4--17 at $c=32$, and they outperform a design made for $c=0$ by a median factor of 1.7 at $c=8$ and 3.7 at $c=32$. The energy saved on wake-ups is converted into samples: at $c=8$, the design keeps only 3--6 of the 12 survivors awake on Hardanger and 9--21 of 40--49 on HBTA, with bursts close to the full period, and the median number of wake-ups falls to 0.17 of that of the staggered schedule (Figure~\ref{fig:wake}b,c).
+Table~\ref{tab:gain} quantifies the gain over all test cases. For each data set and wake-up cost, it gives the median and range of the ratio of the NMSE of a conventional rule to that of the design, so that values above 1 favour the design; the column `Design better' counts the cases in which the design beats the staggered schedule, and the last column gives the number of wake-ups of the design relative to the staggered schedule. The design is better in every case, and its advantage grows with the cost of waking: the median gain over the staggered schedule is 1.6--1.8 at $c=2$, 2.1--2.9 at $c=8$ and 2.4--17 at $c=32$. This growth comes from accounting for the wake-up cost: a design made for $c=0$ is beaten by the $c$-aware design by a median factor of 1.7 at $c=8$ and 3.7 at $c=32$.
 
-Concentrating energy on fewer nodes is an obvious rule, so it was tested directly (dashed lines in Figure~\ref{fig:wake}a): the budget was given to $k$ randomly chosen survivors in equal bursts, with the best $k$ chosen on the test data, which favours the rule. The designed schedules remain better in all 84 cases, by a median factor of 1.4--1.9 at $c=2$ and 8 and 1.1--2.2 at $c=32$. Part of the gain therefore stems from concentration, which a simple rule can capture if its parameter is known, and part from choosing the right nodes, phases and lengths, which requires the index; on HBTA at $c=32$, most of the gain is due to concentration. The design, moreover, requires no tuning of $k$.
+An obvious simpler rule is to concentrate the budget on fewer nodes. It was tested by giving the budget to $k$ randomly chosen survivors in equal bursts, with the best $k$ chosen on the test records, which favours the rule (column `Concentration/design'). The design remains better in all 84 cases, by a median factor of 1.4--1.9 at $c=2$ and 8 and 1.1--2.2 at $c=32$, without any parameter to tune. Concentration thus explains part of the gain, and the choice of nodes, phases and lengths, which requires the predicted error, explains the rest.
 
-The schedule period was also treated as a design variable. Table~\ref{tab:gain}(b) gives, for each period $P$, the NMSE of the staggered schedule with $P=64$ divided by that of the design with period $P$; a larger value is better, and the best period is printed in bold. When wake-ups are free, the shortest period of 64 samples is best on both bridges, since longer periods only lengthen the gaps between bursts. One might expect longer periods to pay off when wake-ups are expensive, because they reduce the number of wake-ups per unit time. They do so for a naive staggered schedule, by up to a factor of 6 on Hardanger at $c=32$, but not for the designed schedule: a period of 64 samples is best, or within 3\% of the best, in every setting except $c=32$ on Hardanger, where periods of 64 and 128 samples tie. The reason, explained below, is that at high $c$ the design with $P=64$ already lets the selected survivors record continuously, so that lengthening the period adds nothing. The period can therefore be fixed to the estimation window.
-
-The behaviour of the designs admits a simple explanation, with one twist at high cost. A burst of length $L$ on one node costs $L+c$ and reduces the expected error by an amount $g(L)$ that grows ever more slowly, because consecutive samples are correlated; the best burst therefore maximises $g(L)/(L+c)$, the error reduction per unit of energy, in the same way as a foraging animal leaves a food patch once its rate of gain drops \cite{Charnov1976}. Computed from single-node gain curves, whose saturation length is 17--31 samples on both bridges, this rule ranks the designed burst lengths correctly (Spearman correlation 0.88) but predicts bursts about 2.8 times shorter than those chosen by the design (Figure~\ref{fig:wake}c). The difference is due to spatial redundancy: when several survivors are awake, a newly woken one adds less, so extending an existing burst becomes more attractive than opening another. The twist is that the number of awake survivors does not fall steadily as $c$ grows (Figure~\ref{fig:wake}b): at $c=32$ it rises again, to 7--9 of 12 on Hardanger and 23--37 of 40--49 on HBTA, because most of these nodes (5--8 and 21--36, respectively) record continuously and pay no wake-up. When waking is sufficiently expensive, duty cycling disappears and the schedule reduces to choosing which survivors stay on, a sensor-selection problem that the same index solves.
+Schedule periods longer than 64 samples (Table~\ref{tab:data}) were also tested, because they reduce the number of wake-ups per unit time. They help a naive staggered schedule but not the design: a period of 64 samples is best, or within 3\% of the best, in every setting except $c=32$ on Hardanger, where 64 and 128 samples tie, because at high $c$ the design already lets the selected survivors record continuously. The period can therefore be fixed to the estimation window.
 
 \begin{table}[H]
   \centering
-  \caption{Gain of designed schedules at equal energy $E=\sum(\text{samples}+c\cdot\text{wake-ups})$. Ratios are the NMSE of the rule divided by the NMSE of the design ($>1$ means that the design is better); median (range) over cells. Cells: Hardanger, 2 directions $\times$ 3 failure patterns $\times$ 2 values of $q$; HBTA, 4 failure patterns $\times$ 2 values of $q$.}
+  \caption{Gain of designed schedules at equal energy, $E=\sum(\text{samples}+c\cdot\text{wake-ups})$, with $P=64$. Ratios are the NMSE of a conventional rule divided by the NMSE of the design ($>1$ means that the design is better); median (range) over cells. Cells: Hardanger, 2 directions $\times$ 3 failure patterns $\times$ 2 values of $q$; HBTA, 4 failure patterns $\times$ 2 values of $q$.}
   \label{tab:gain}
   \footnotesize
-  \textbf{(a) Wake-up cost} ($P=64$)\\[2pt]
   \setlength{\tabcolsep}{3.5pt}
   \begin{tabular}{@{}llcccccc@{}}
     \toprule
@@ -388,32 +385,14 @@ The behaviour of the designs admits a simple explanation, with one twist at high
               & 32 & 8 & 3.66 (1.42--10.71) & 8/8 & 67.45 (20.40--155.56) & 1.19 (1.10--1.60) & 0.02\\
     \bottomrule
   \end{tabular}
-
-  \bigskip
-  \textbf{(b) Schedule period}: NMSE of the staggered schedule with $P=64$ divided by the NMSE of the design with period $P$ (median); best period in bold.\\[2pt]
-  \begin{tabular}{@{}llcccc@{}}
-    \toprule
-    Data & $c$ & $P=64$ & $P=128$ & $P=256$ & $P=512$\\
-    \midrule
-    Hardanger & 0 & \textbf{1.28} & 1.17 & 1.03 & 0.74\\
-              & 8 & \textbf{2.87} & 2.72 & 2.51 & 2.30\\
-              & 32 & 18.34 & \textbf{18.35} & 13.50 & 15.70\\
-    \addlinespace
-    HBTA NM   & 0 & \textbf{1.30} & 1.17 & 1.10 & --\\
-              & 8 & \textbf{2.25} & 1.79 & 1.71 & --\\
-              & 32 & 2.58 & 2.57 & \textbf{2.61} & --\\
-    \addlinespace
-    HBTA SM   & 0 & \textbf{1.40} & 1.19 & 1.00 & --\\
-              & 8 & \textbf{2.56} & 2.19 & 2.01 & --\\
-              & 32 & 3.95 & 3.93 & \textbf{4.01} & --\\
-    \bottomrule
-  \end{tabular}
 \end{table}
+
+Figure~\ref{fig:wake} shows how the design achieves these gains. As the wake-up cost grows, it keeps fewer survivors awake (Figure~\ref{fig:wake}a) and gives them longer bursts (Figure~\ref{fig:wake}b), so that the energy saved on wake-ups is spent on samples; at $c=8$, only 3--6 of the 12 survivors on Hardanger and 9--21 of 40--49 on HBTA are awake, with bursts close to the full period. The burst lengths follow a simple rule. A burst of length $L$ costs $L+c$ and reduces the expected error by an amount $g(L)$ that grows ever more slowly, because consecutive samples are correlated, so that the best burst maximises the error reduction per unit of energy, $g(L)/(L+c)$, in the same way as a foraging animal leaves a food patch once its rate of gain drops~\cite{Charnov1976}. This single-node rule ranks the designed burst lengths correctly but predicts bursts about 2.8 times shorter (dashed lines in Figure~\ref{fig:wake}b): when several survivors are awake, a newly woken one adds less, and extending an existing burst becomes more attractive. At $c=32$, the number of awake survivors rises again (Figure~\ref{fig:wake}a), because most of them now record continuously and pay no wake-up: when waking is expensive enough, duty cycling disappears and the schedule reduces to choosing which survivors stay on, a sensor-selection problem that the same predicted error solves.
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{fig7_wakeup_cost.png}
-  \caption{Effect of the wake-up cost $c$. (a) Error of a rule divided by the error of the design: staggered schedule (solid) and concentration rule with the best $k$ chosen on the test data (dashed). (b) Fraction of survivors kept awake by the design. (c) Median burst length of the design (solid) and of the single-node rule $\max_L g(L)/(L+c)$ (dashed). Colours: Hardanger (blue), HBTA under broadband noise (orange) and under the sine sweep (green); in (b) and (c), the orange lines combine both HBTA excitations. Dotted lines: a ratio of 1 in (a) and the period of 64 samples in (c)}
+  \caption{Structure of the designed schedules as the wake-up cost $c$ grows. (a) Fraction of survivors kept awake. (b) Median burst length of the design (solid) and of the single-node rule $\max_L g(L)/(L+c)$ (dashed). Blue: Hardanger; orange: HBTA, both excitations. Dotted line in (b): the period of 64 samples}
   \label{fig:wake}
 \end{figure}
 
