@@ -376,7 +376,7 @@ def fig_reconstruction_example():
     axs[-1].set_xlabel("time (s)")
     from matplotlib.lines import Line2D
     from matplotlib.patches import Patch
-    fig.legend(handles=[Line2D([], [], color=INK, lw=1.4, label="measured"), Line2D([], [], color=INK2, lw=1.5, ls=(0, (2.2, 1.4)), label="reconstructed (colour of the schedule)"),
+    fig.legend(handles=[Line2D([], [], color=INK, lw=1.4, label="measured"), Line2D([], [], color=INK2, lw=1.5, ls=(0, (2.2, 1.4)), label="reconstructed"),
                         Patch(facecolor=SLEEP, alpha=0.45, label="no survivor recording")],
                loc="lower center", ncol=3, frameon=False, fontsize=7, bbox_to_anchor=(0.5, -0.01))
     fig.subplots_adjust(bottom=0.12)
