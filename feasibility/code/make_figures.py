@@ -352,24 +352,35 @@ def fig_reconstruction_example():
     draws = [burst_mask(n, {a: (int(ph), m) for a, ph in zip(A, np.random.default_rng(100 + d).integers(0, WIN, len(A)))}) for d in range(5)]
     scored = sorted((recon(msk)[1], d) for d, msk in enumerate(draws))
     staggered = draws[scored[2][1]]
+    synchronised = burst_mask(n, {a: (0, m) for a in A})          # all survivors record the same burst
+    scheds = [("synchronised", synchronised, C5), ("staggered", staggered, C4), ("designed", designed, C1)]
     preds, nmse = {}, {}
-    for lab, mask in (("staggered", staggered), ("designed", designed)):
+    for lab, mask, _ in scheds:
         preds[lab], nmse[lab] = recon(mask)
     seg = 2 * WIN                                     # 64 s window with the largest response
     s0 = max(range(0, len(true) - seg, WIN), key=lambda s_: np.sum(true[s_:s_ + seg] ** 2))
     t = np.arange(seg) / 2.0
-    fig, axs = plt.subplots(2, 1, figsize=(7.2, 4.0), sharex=True, gridspec_kw={"hspace": 0.3, "height_ratios": [1.4, 1]})
-    a, b = axs
-    a.plot(t, true[s0:s0 + seg], color=INK, lw=1.6, label="measured")
-    a.plot(t, preds["staggered"][s0:s0 + seg], color=C2, lw=1.2, ls="--", label=f"staggered schedule (NMSE {nmse['staggered']:.3f})")
-    a.plot(t, preds["designed"][s0:s0 + seg], color=C1, lw=1.2, label=f"designed schedule (NMSE {nmse['designed']:.3f})")
-    a.set_ylabel("acceleration (m/s$^2$)"); a.set_title("(a)", loc="left")
-    a.legend(loc="lower center", bbox_to_anchor=(0.5, 1.02), ncol=3, frameon=False, fontsize=7)
-    b.plot(t, preds["staggered"][s0:s0 + seg] - true[s0:s0 + seg], color=C2, lw=1.2, ls="--")
-    b.plot(t, preds["designed"][s0:s0 + seg] - true[s0:s0 + seg], color=C1, lw=1.2)
-    b.axhline(0, color=INK2, lw=0.6)
-    b.set_ylabel("error (m/s$^2$)"); b.set_xlabel("time (s)"); b.set_title("(b)", loc="left")
-    print("reconstruction example:", str(src[rec]), cc["start"][rec] if "start" in cc else "", nmse, "staggered draws:", [round(x, 4) for x, _ in scored])
+    fig, axs = plt.subplots(3, 1, figsize=(7.2, 5.4), sharex=True, sharey=True, gridspec_kw={"hspace": 0.32})
+    for ax, (lab, mask, col), tag in zip(axs, scheds, "abc"):
+        idle = ~mask[A].any(axis=0)                   # samples at which no survivor records
+        idle_seg = np.tile(idle, seg // WIN)
+        for st in np.flatnonzero(idle_seg & ~np.r_[False, idle_seg[:-1]]):
+            en = st
+            while en < seg and idle_seg[en]:
+                en += 1
+            ax.axvspan(t[st] - 0.25, t[en - 1] + 0.25, color=SLEEP, alpha=0.45, lw=0, zorder=0)
+        ax.plot(t, true[s0:s0 + seg], color=INK, lw=1.4, zorder=2)
+        ax.plot(t, preds[lab][s0:s0 + seg], color=col, lw=1.3, zorder=3)
+        ax.set_title(f"({tag}) {lab} schedule, NMSE {nmse[lab]:.3f}", loc="left")
+        ax.set_ylabel("acc. (m/s$^2$)")
+    axs[-1].set_xlabel("time (s)")
+    from matplotlib.lines import Line2D
+    from matplotlib.patches import Patch
+    fig.legend(handles=[Line2D([], [], color=INK, lw=1.4, label="measured"), Line2D([], [], color=INK2, lw=1.3, label="reconstructed (colour of the schedule)"),
+                        Patch(facecolor=SLEEP, alpha=0.45, label="no survivor recording")],
+               loc="lower center", ncol=3, frameon=False, fontsize=7, bbox_to_anchor=(0.5, -0.01))
+    fig.subplots_adjust(bottom=0.12)
+    print("reconstruction example:", str(src[rec]), nmse, "staggered draws:", [round(x, 4) for x, _ in scored])
     save(fig, "fig6_reconstruction_example")
 
 

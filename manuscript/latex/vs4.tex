@@ -342,12 +342,12 @@ When wake-ups are free, only the redundancy of information acts, and the designe
   \label{fig:c0}
 \end{figure}
 
-Before the wake-up cost is varied, Figure~\ref{fig:example} shows what such a difference in error means for a recorded signal. It compares the vertical acceleration measured at one of the failed sensors during a storm Ole record with its reconstructions from a staggered and a designed schedule of equal energy, at $q=0.25$ and a realistic wake-up cost of $c=2$. Figure~\ref{fig:example}(a) shows the measured signal (black) and the two reconstructions (staggered: dashed orange; designed: blue) over the 64~s of the record with the largest response, and Figure~\ref{fig:example}(b) shows their errors. Both reconstructions follow the main oscillations, but the errors of the staggered schedule are larger and persist for several seconds at a time, so that peaks are missed or misplaced. Over the whole record, the designed schedule reduces the NMSE from 0.080 to 0.035.
+Before the wake-up cost is varied, Figure~\ref{fig:example} shows what these differences mean for a recorded signal. It compares the vertical acceleration measured at one of the failed sensors during a storm Ole record with its reconstructions from the three main schedule families at equal energy, at $q=0.25$ and a realistic wake-up cost of $c=2$, over the 64~s of the record with the largest response. The grey bands mark the times at which no survivor records. With the synchronised schedule (Figure~\ref{fig:example}a), all survivors record during the same quarter of each period: there the reconstruction is almost exact, but in the long gaps between the bursts most peaks are missed, and the NMSE over the whole record is 0.336. With the staggered schedule (Figure~\ref{fig:example}b), some survivor records at almost every instant, and the reconstruction follows the main oscillations, although some peaks are still missed (NMSE 0.080). The designed schedule (Figure~\ref{fig:example}c) follows the measured signal closely throughout (NMSE 0.035).
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{fig6_reconstruction_example.png}
-  \caption{Vertical acceleration at a failed sensor of the Hardanger Bridge during Storm Ole, reconstructed from a staggered and a designed schedule of equal energy. (a) Measured and reconstructed signals over 64~s. (b) Reconstruction error}
+  \caption{Vertical acceleration at a failed sensor of the Hardanger Bridge during Storm Ole (black) and its reconstruction from three schedules of equal energy: (a) synchronised, (b) staggered and (c) designed. Grey bands: times at which no survivor records}
   \label{fig:example}
 \end{figure}
 
