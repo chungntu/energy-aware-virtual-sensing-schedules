@@ -275,11 +275,10 @@ def fig6():
         vals = [np.median(nv[(ds, lab, c)]) for c in cs[1:]]
         axs[0].plot(range(1, 4), vals, marker="s", ls="--", lw=1.5, color=col, alpha=0.9)
     axs[0].set_yscale("log"); axs[0].set_xticks(range(4)); axs[0].set_xticklabels([str(c) for c in cs])
-    axs[0].set_xlabel("wake-up cost c (sample-equivalents)"); axs[0].set_ylabel("error of rule / error of design")
+    axs[0].set_xlabel("wake-up cost c"); axs[0].set_ylabel("error ratio, rule / design")
     axs[0].axhline(1, color=INK2, lw=0.8, ls=":")
-    axs[0].set_title("(a) solid: staggered; dashed: naive\nconcentration (oracle k)", loc="left", fontsize=7.5)
+    axs[0].set_title("(a)", loc="left", fontsize=7.5)
     axs[0].set_yticks([1, 1.5, 2, 3, 4, 6, 8, 12, 16]); axs[0].set_yticklabels(["1", "1.5", "2", "3", "4", "6", "8", "12", "16"]); axs[0].minorticks_off()
-    axs[0].legend(frameon=False, fontsize=6, loc="upper left")
     law = {}
     for f in glob.glob(str(RES / "law_parts" / "*.json")):
         st = Path(f).stem; ds = "hardanger" if st.startswith("hardanger") else "hbta"
@@ -295,12 +294,16 @@ def fig6():
         axs[2].plot(range(4), Lp, marker="o", ls="--", lw=1.5, color=col, mfc=SURF, label=f"{nm}: marginal-value rule")
     for ax in axs[1:]:
         ax.set_xticks(range(4)); ax.set_xticklabels([str(c) for c in cs]); ax.set_xlabel("wake-up cost c")
-    axs[1].set_ylabel("fraction of survivors awake"); axs[1].set_ylim(0, 1.05)
-    axs[1].set_title("(b) survivors awake", loc="left", fontsize=7.5); axs[1].legend(frameon=False, fontsize=6.5)
-    axs[2].set_ylabel("median burst length (samples)"); axs[2].set_ylim(0, 70); axs[2].axhline(64, color=INK2, lw=0.8, ls=":")
-    axs[2].text(0.05, 65.5, "period = 64", fontsize=6, color=INK2)
-    axs[2].set_title("(c) burst length", loc="left", fontsize=7.5); axs[2].legend(frameon=False, fontsize=6, loc="upper center", bbox_to_anchor=(0.5, -0.25), ncol=2)
-    fig.tight_layout()
+    axs[1].set_ylabel("survivors awake (fraction)"); axs[1].set_ylim(0, 1.05)
+    axs[1].set_title("(b)", loc="left", fontsize=7.5)
+    axs[2].set_ylabel("burst length (samples)"); axs[2].set_ylim(0, 70); axs[2].axhline(64, color=INK2, lw=0.8, ls=":")
+    axs[2].set_title("(c)", loc="left", fontsize=7.5)
+    from matplotlib.lines import Line2D
+    fig.legend(handles=[Line2D([], [], color=C1, marker="o", label="Hardanger"),
+                        Line2D([], [], color=C2, marker="o", label="HBTA, broadband noise; in (b, c): HBTA"),
+                        Line2D([], [], color=C3, marker="o", label="HBTA, sine sweep")],
+               loc="lower center", ncol=3, frameon=False, fontsize=6.5, bbox_to_anchor=(0.5, -0.02))
+    fig.tight_layout(rect=(0, 0.08, 1, 1))
     save(fig, "fig7_wakeup_cost")
 
 
