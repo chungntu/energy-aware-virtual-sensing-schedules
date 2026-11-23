@@ -1,0 +1,4 @@
+[side_wall q=0.25 c=0   216s] 35 schedules
+[side_wall q=0.25 c=2   458s] 35 schedules
+[side_wall q=0.25 c=8   597s] 35 schedules
+[side_wall q=0.25 c=32   775s] 35 schedules

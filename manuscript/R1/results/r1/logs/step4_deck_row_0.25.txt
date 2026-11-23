@@ -1,0 +1,4 @@
+[deck_row q=0.25 c=0   223s] 35 schedules
+[deck_row q=0.25 c=2   471s] 35 schedules
+[deck_row q=0.25 c=8   611s] 35 schedules
+[deck_row q=0.25 c=32   795s] 35 schedules

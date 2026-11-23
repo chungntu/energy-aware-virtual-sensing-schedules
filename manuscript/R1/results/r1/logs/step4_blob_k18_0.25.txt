@@ -1,0 +1,4 @@
+[blob_k18 q=0.25 c=0   227s] 34 schedules
+[blob_k18 q=0.25 c=2   472s] 34 schedules
+[blob_k18 q=0.25 c=8   612s] 34 schedules
+[blob_k18 q=0.25 c=32   799s] 34 schedules

@@ -1,0 +1,4 @@
+[hbta random_k18 q=0.1 c=0   11s] corr oracle NM 0.0629 SM 0.0784 | design NM 0.0451 SM 0.0509
+[hbta random_k18 q=0.1 c=2   21s] corr oracle NM 0.0611 SM 0.0778 | design NM 0.0364 SM 0.0423
+[hbta random_k18 q=0.1 c=8   33s] corr oracle NM 0.0435 SM 0.0503 | design NM 0.0236 SM 0.0223
+[hbta random_k18 q=0.1 c=32   46s] corr oracle NM 0.0186 SM 0.0125 | design NM 0.0150 SM 0.0070

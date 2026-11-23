@@ -1,0 +1,4 @@
+[hbta side_wall q=0.1 c=0    8s] corr oracle NM 0.1021 SM 0.1563 | design NM 0.0886 SM 0.1184
+[hbta side_wall q=0.1 c=2   15s] corr oracle NM 0.0894 SM 0.1325 | design NM 0.0665 SM 0.0775
+[hbta side_wall q=0.1 c=8   22s] corr oracle NM 0.0689 SM 0.0908 | design NM 0.0491 SM 0.0554
+[hbta side_wall q=0.1 c=32   35s] corr oracle NM 0.0393 SM 0.0439 | design NM 0.0444 SM 0.0270

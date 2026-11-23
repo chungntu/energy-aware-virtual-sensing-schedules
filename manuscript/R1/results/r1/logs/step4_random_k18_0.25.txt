@@ -1,0 +1,4 @@
+[random_k18 q=0.25 c=0   223s] 34 schedules
+[random_k18 q=0.25 c=2   471s] 34 schedules
+[random_k18 q=0.25 c=8   612s] 34 schedules
+[random_k18 q=0.25 c=32   799s] 34 schedules

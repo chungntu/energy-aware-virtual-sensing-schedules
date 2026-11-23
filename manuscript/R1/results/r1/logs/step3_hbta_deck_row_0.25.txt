@@ -1,0 +1,4 @@
+[hbta deck_row q=0.25 c=0   13s] corr oracle NM 0.0128 SM 0.0158 | design NM 0.0074 SM 0.0095
+[hbta deck_row q=0.25 c=2   24s] corr oracle NM 0.0124 SM 0.0149 | design NM 0.0073 SM 0.0086
+[hbta deck_row q=0.25 c=8   36s] corr oracle NM 0.0100 SM 0.0117 | design NM 0.0058 SM 0.0078
+[hbta deck_row q=0.25 c=32   49s] corr oracle NM 0.0039 SM 0.0048 | design NM 0.0034 SM 0.0044

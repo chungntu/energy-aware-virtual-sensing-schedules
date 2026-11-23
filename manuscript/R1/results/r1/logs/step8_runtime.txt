@@ -1,0 +1,24 @@
+E:\03 RESEARCH PAPERS\02 WRITING\VS4_hardanger_part_time_compressive_virtual_sensing_sparsity\manuscript\R1\code\r1_common.py:28: RuntimeWarning: Mean of empty slice
+  Y = np.nan_to_num(Y - np.nanmean(Y, axis=3, keepdims=True))
+random_k18 0 {'greedy_s': 30.085241999999653, 'phase_pass_s': 84.98327990000007, 'weights_s': 0.04999369999995906, 'apply_window_ms': 0.14186049999989336, 'samples': 640}
+random_k18 2 {'greedy_s': 27.566680599999927, 'phase_pass_s': 47.13330339999993, 'weights_s': 0.05999389999988125, 'apply_window_ms': 0.16827749999993102, 'samples': 664}
+random_k18 8 {'greedy_s': 32.49838120000004, 'phase_pass_s': 42.530775699999595, 'weights_s': 0.11555940000016562, 'apply_window_ms': 0.3968463999999585, 'samples': 888}
+random_k18 32 {'greedy_s': 66.74009190000015, 'phase_pass_s': 374.7148219999999, 'weights_s': 0.3177028000000064, 'apply_window_ms': 0.922567699999945, 'samples': 1888}
+blob_k18 0 {'greedy_s': 24.857643499999995, 'phase_pass_s': 63.586974199999986, 'weights_s': 0.045389999999770225, 'apply_window_ms': 0.1313681000001452, 'samples': 640}
+blob_k18 2 {'greedy_s': 27.717032800000197, 'phase_pass_s': 49.62057419999974, 'weights_s': 0.04593479999994088, 'apply_window_ms': 0.13946130000022094, 'samples': 658}
+blob_k18 8 {'greedy_s': 35.01613470000029, 'phase_pass_s': 42.875666999999794, 'weights_s': 0.0856856999998854, 'apply_window_ms': 0.20496000000002823, 'samples': 904}
+blob_k18 32 {'greedy_s': 66.24882639999987, 'phase_pass_s': 336.48662160000003, 'weights_s': 0.3590118000001894, 'apply_window_ms': 0.896677599999748, 'samples': 1888}
+side_wall 0 {'greedy_s': 20.46602200000052, 'phase_pass_s': 69.36757350000062, 'weights_s': 0.037979900000209454, 'apply_window_ms': 0.10316720000082569, 'samples': 784}
+side_wall 2 {'greedy_s': 26.021876600000724, 'phase_pass_s': 52.83985810000013, 'weights_s': 0.04312949999984994, 'apply_window_ms': 0.11422989999937272, 'samples': 816}
+side_wall 8 {'greedy_s': 27.9539965999993, 'phase_pass_s': 52.709695999999894, 'weights_s': 0.06655699999919307, 'apply_window_ms': 0.11502370000016526, 'samples': 1088}
+side_wall 32 {'greedy_s': 49.21045159999994, 'phase_pass_s': 332.70555609999974, 'weights_s': 0.2306189999999333, 'apply_window_ms': 0.24173470000005182, 'samples': 2320}
+deck_row 0 {'greedy_s': 14.831843599999956, 'phase_pass_s': 50.977019400000245, 'weights_s': 0.0350455999996484, 'apply_window_ms': 0.08752970000023197, 'samples': 768}
+deck_row 2 {'greedy_s': 19.993121800000154, 'phase_pass_s': 33.37438509999993, 'weights_s': 0.030703999999786902, 'apply_window_ms': 0.07687729999997828, 'samples': 804}
+deck_row 8 {'greedy_s': 24.24264620000031, 'phase_pass_s': 32.33236289999968, 'weights_s': 0.052622700000029, 'apply_window_ms': 0.10288279999986116, 'samples': 1088}
+deck_row 32 {'greedy_s': 44.90658050000002, 'phase_pass_s': 314.1129374000002, 'weights_s': 0.2506422999995266, 'apply_window_ms': 0.24974259999999052, 'samples': 2272}
+n = 20 {'greedy_s': 1.4198271499999464, 'phase_pass_s': 1.0102372500000456, 'weights_s': 0.006074650000300608, 'apply_window_ms': 0.020818099999814876, 'samples': 304.0}
+n = 30 {'greedy_s': 4.713552999999592, 'phase_pass_s': 4.007772299999942, 'weights_s': 0.01925645000028453, 'apply_window_ms': 0.051217950000136625, 'samples': 460.0}
+n = 40 {'greedy_s': 9.315785299999789, 'phase_pass_s': 9.96701394999991, 'weights_s': 0.034119599999939965, 'apply_window_ms': 0.1030992499995591, 'samples': 616.0}
+n = 58 {'greedy_s': 26.760339850000037, 'phase_pass_s': 32.80798095, 'weights_s': 0.054334599999947386, 'apply_window_ms': 0.15523495000024923, 'samples': 900.0}
+hardanger {'greedy_s': '2.44 (1.71-5.59)', 'phase_pass_s': '2.8 (1.34-12)', 'weights_s': '0.0108 (0.0048-0.0465)', 'apply_window_ms': '0.0636 (0.0344-0.155)'}
+hbta {'greedy_s': '27.8 (14.8-66.7)', 'phase_pass_s': '52.8 (32.3-375)', 'weights_s': '0.0563 (0.0307-0.359)', 'apply_window_ms': '0.141 (0.0769-0.923)'}

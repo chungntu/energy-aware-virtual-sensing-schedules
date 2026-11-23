@@ -1,0 +1,4 @@
+[hbta blob_k18 q=0.1 c=0   11s] corr oracle NM 0.0604 SM 0.0940 | design NM 0.0435 SM 0.0573
+[hbta blob_k18 q=0.1 c=2   21s] corr oracle NM 0.0543 SM 0.0802 | design NM 0.0382 SM 0.0469
+[hbta blob_k18 q=0.1 c=8   33s] corr oracle NM 0.0451 SM 0.0585 | design NM 0.0284 SM 0.0342
+[hbta blob_k18 q=0.1 c=32   46s] corr oracle NM 0.0305 SM 0.0454 | design NM 0.0269 SM 0.0347

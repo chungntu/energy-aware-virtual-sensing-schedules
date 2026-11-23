@@ -1,0 +1,146 @@
+{
+ "DS1|NM": {
+  "pairs_ok": 12519,
+  "pairs": 18488,
+  "top1": 8,
+  "top1_5pct": 11,
+  "cells": 32,
+  "design_vs_stag": 25,
+  "pair_agreement": 0.677141929900476
+ },
+ "DS1|SM": {
+  "pairs_ok": 11965,
+  "pairs": 18488,
+  "top1": 6,
+  "top1_5pct": 7,
+  "cells": 32,
+  "design_vs_stag": 24,
+  "pair_agreement": 0.6471765469493725
+ },
+ "DS2|NM": {
+  "pairs_ok": 11679,
+  "pairs": 18488,
+  "top1": 11,
+  "top1_5pct": 13,
+  "cells": 32,
+  "design_vs_stag": 26,
+  "pair_agreement": 0.6317070532237127
+ },
+ "DS2|SM": {
+  "pairs_ok": 11916,
+  "pairs": 18488,
+  "top1": 12,
+  "top1_5pct": 12,
+  "cells": 32,
+  "design_vs_stag": 22,
+  "pair_agreement": 0.6445261791432281
+ },
+ "DS3|NM": {
+  "pairs_ok": 16912,
+  "pairs": 18488,
+  "top1": 32,
+  "top1_5pct": 32,
+  "cells": 32,
+  "design_vs_stag": 32,
+  "pair_agreement": 0.9147555170921678
+ },
+ "DS3|SM": {
+  "pairs_ok": 16728,
+  "pairs": 18488,
+  "top1": 32,
+  "top1_5pct": 32,
+  "cells": 32,
+  "design_vs_stag": 32,
+  "pair_agreement": 0.9048031155344007
+ },
+ "DS4|NM": {
+  "pairs_ok": 16905,
+  "pairs": 18488,
+  "top1": 30,
+  "top1_5pct": 30,
+  "cells": 32,
+  "design_vs_stag": 32,
+  "pair_agreement": 0.9143768931198615
+ },
+ "DS4|SM": {
+  "pairs_ok": 16589,
+  "pairs": 18488,
+  "top1": 28,
+  "top1_5pct": 29,
+  "cells": 32,
+  "design_vs_stag": 30,
+  "pair_agreement": 0.8972847252271744
+ },
+ "DS5|NM": {
+  "pairs_ok": 16968,
+  "pairs": 18488,
+  "top1": 30,
+  "top1_5pct": 31,
+  "cells": 32,
+  "design_vs_stag": 32,
+  "pair_agreement": 0.9177845088706188
+ },
+ "DS5|SM": {
+  "pairs_ok": 16762,
+  "pairs": 18488,
+  "top1": 29,
+  "top1_5pct": 30,
+  "cells": 32,
+  "design_vs_stag": 32,
+  "pair_agreement": 0.9066421462570315
+ },
+ "DS6|NM": {
+  "pairs_ok": 17010,
+  "pairs": 18488,
+  "top1": 31,
+  "top1_5pct": 32,
+  "cells": 32,
+  "design_vs_stag": 32,
+  "pair_agreement": 0.9200562527044569
+ },
+ "DS6|SM": {
+  "pairs_ok": 16901,
+  "pairs": 18488,
+  "top1": 30,
+  "top1_5pct": 32,
+  "cells": 32,
+  "design_vs_stag": 32,
+  "pair_agreement": 0.9141605365642579
+ },
+ "DS7|NM": {
+  "pairs_ok": 17005,
+  "pairs": 18488,
+  "top1": 30,
+  "top1_5pct": 31,
+  "cells": 32,
+  "design_vs_stag": 32,
+  "pair_agreement": 0.9197858070099524
+ },
+ "DS7|SM": {
+  "pairs_ok": 16699,
+  "pairs": 18488,
+  "top1": 29,
+  "top1_5pct": 30,
+  "cells": 32,
+  "design_vs_stag": 32,
+  "pair_agreement": 0.9032345305062743
+ },
+ "DS8|NM": {
+  "pairs_ok": 12997,
+  "pairs": 18488,
+  "top1": 15,
+  "top1_5pct": 17,
+  "cells": 32,
+  "design_vs_stag": 31,
+  "pair_agreement": 0.7029965382951103
+ },
+ "DS8|SM": {
+  "pairs_ok": 15217,
+  "pairs": 18488,
+  "top1": 18,
+  "top1_5pct": 18,
+  "cells": 32,
+  "design_vs_stag": 31,
+  "pair_agreement": 0.8230744266551276
+ }
+}
