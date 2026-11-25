@@ -6,7 +6,7 @@ make_letter-r1.py), src/title_page.tex, the 600-dpi artwork in ../../figures/jou
 Output folders (not tracked by git; the response to the reviewers stays local):
   01_Manuscript_clean/        vs4-r1.tex (no highlighting, no table of contents, compiles with pdfLaTeX), figures, vs4-r1.pdf
   02_Manuscript_highlighted/  vs4-r1_highlighted.pdf (changes highlighted in yellow)
-  03_Response_to_Reviewers/   response_letter-r1.pdf
+  03_Response_to_Reviewers/   response_letter-r1.pdf; response_letter-r1_with_highlighted_manuscript.pdf (for upload)
   04_Figures/                 Fig1.tif ... Fig11.tif (600 dpi), numbered as in the revised manuscript
   05_Title_Page/              title_page.tex, title_page.pdf
   06_Supplementary/           ESM_1_code.zip (code and results tracked by git, optional upload)
@@ -113,6 +113,11 @@ def main() -> None:
     letter = R1 / "response" / "response_letter-r1.pdf"
     assert letter.stat().st_mtime >= TEX.stat().st_mtime, "response letter is older than the manuscript: rebuild it"
     shutil.copy2(letter, d3 / letter.name)
+    # the portal has one Author Response file and no slot for a marked copy: response followed by the highlighted manuscript
+    import pymupdf
+    both = pymupdf.open(letter)
+    both.insert_pdf(pymupdf.open(d2 / "vs4-r1_highlighted.pdf"))
+    both.save(d3 / "response_letter-r1_with_highlighted_manuscript.pdf", garbage=3, deflate=True)
 
     # 04: artwork, numbered as in the revised manuscript
     d4 = fresh("04_Figures")
