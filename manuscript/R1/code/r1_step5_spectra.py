@@ -97,6 +97,30 @@ def reconstruct(model, M, Y):
     return out, float(r)
 
 
+HEALTHY, DAMAGED = "#0072B2", "#D55E00"                    # blue / vermillion (colour-blind safe)
+
+
+def plot(f0=None, half=2.5):
+    """Figure 7 from the saved curves: one panel per excitation, f0 +- half Hz; healthy blue, damaged vermillion;
+    measured solid, reconstructed with the designed schedule dashed."""
+    z = np.load(OUT / "step5_curves.npz"); f0 = float(z["f0"]) if f0 is None else f0
+    lo, hi = max(0.5, f0 - half), f0 + half
+    fig, axs = plt.subplots(1, 2, figsize=(10, 3.6))
+    for ax, mode, title in zip(axs, ("NM", "SM"), ("(a) Broadband noise", "(b) Sine sweep")):
+        for (lab, kind), sty in {("healthy", "measured"): dict(c=HEALTHY, lw=1.8, ls="-"),
+                                 ("healthy", "design"): dict(c=HEALTHY, lw=1.3, ls="--"),
+                                 ("damaged", "measured"): dict(c=DAMAGED, lw=1.8, ls="-"),
+                                 ("damaged", "design"): dict(c=DAMAGED, lw=1.3, ls="--")}.items():
+            f, p = z["|".join((mode, lab, kind))]; sel = (f >= lo) & (f <= hi)
+            ax.semilogy(f[sel], p[sel], label=f"{lab}, {'measured' if kind == 'measured' else 'reconstructed'}", **sty)
+        ax.axvspan(f0 - 0.5, f0 + 0.5, color="0.9", zorder=0)
+        ax.set_xlim(lo, hi); ax.set_xlabel("Frequency (Hz)"); ax.set_title(title, fontsize=10)
+    axs[0].set_ylabel(r"PSD ((m/s$^2$)$^2$/Hz)")
+    h, l = axs[0].get_legend_handles_labels()
+    fig.legend(h, l, loc="lower center", ncol=4, fontsize=9, frameon=False)
+    fig.tight_layout(rect=(0, 0.08, 1, 1)); fig.savefig(FIG / "fig_spectra-r1.png", dpi=200)
+
+
 def band_level(f, p, f0, hw=0.5):
     sel = (f >= f0 - hw) & (f <= f0 + hw)
     return float(np.mean(np.log10(p[sel])))
@@ -124,21 +148,8 @@ def run(pname, ch, ds, f0):
                 entry[sname] = dict(rcs=rcs, nmse=float(np.sum((xr - truth) ** 2) / np.sum(truth ** 2)), peaks=peaks(fr, pr), band=band_level(fr, pr, f0),
                                     match=match(peaks(f, pm), peaks(fr, pr)))
             res["cases"][f"{lab}|{mode}"] = entry
-    # figure: one panel per excitation; measured (solid) and reconstructed with the designed schedule (dashed),
-    # healthy (grey) and damaged (black / blue)
-    lo, hi = max(0.5, f0 - 6), f0 + 6
-    fig, axs = plt.subplots(1, 2, figsize=(10, 3.6), sharey=False)
-    for ax, mode, title in zip(axs, ("NM", "SM"), ("(a) Broadband noise", "(b) Sine sweep")):
-        for (lab, kind), sty in {("healthy", "measured"): dict(c="0.55", lw=1.6, ls="-"),
-                                 ("healthy", "design"): dict(c="0.55", lw=1.1, ls="--"),
-                                 ("damaged", "measured"): dict(c="k", lw=1.6, ls="-"),
-                                 ("damaged", "design"): dict(c="C0", lw=1.1, ls="--")}.items():
-            f, p = curves[(mode, lab, kind)]; sel = (f >= lo) & (f <= hi)
-            ax.semilogy(f[sel], p[sel], label=f"{lab}, {'measured' if kind == 'measured' else 'reconstructed'}", **sty)
-        ax.axvspan(f0 - 0.5, f0 + 0.5, color="0.92", zorder=0)
-        ax.set_xlim(lo, hi); ax.set_xlabel("Frequency (Hz)"); ax.set_title(title, fontsize=10)
-    axs[0].set_ylabel(r"PSD ((m/s$^2$)$^2$/Hz)"); axs[0].legend(fontsize=8, loc="lower right")
-    fig.tight_layout(); fig.savefig(FIG / "fig_spectra-r1.png", dpi=200)
+    np.savez(OUT / "step5_curves.npz", **{"|".join(k): np.vstack(v) for k, v in curves.items()}, f0=f0)
+    plot(f0)
     # change healthy -> damaged, measured vs reconstructed
     for mode in ("NM", "SM"):
         h = res["cases"][f"healthy|{mode}"]; d = res["cases"][f"damaged|{mode}"]
@@ -160,5 +171,7 @@ def run(pname, ch, ds, f0):
 if __name__ == "__main__":
     if sys.argv[1] == "screen":
         screen()
+    elif sys.argv[1] == "plot":
+        plot(half=float(sys.argv[2]) if len(sys.argv) > 2 else 2.5)
     else:
         run(sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5])
