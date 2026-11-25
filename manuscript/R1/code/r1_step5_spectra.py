@@ -119,6 +119,8 @@ def plot(f0=None, half=2.5):
     h, l = axs[0].get_legend_handles_labels()
     fig.legend(h, l, loc="lower center", ncol=4, fontsize=9, frameon=False)
     fig.tight_layout(rect=(0, 0.08, 1, 1)); fig.savefig(FIG / "fig_spectra-r1.png", dpi=200)
+    (FIG / "journal").mkdir(exist_ok=True)  # artwork file for the journal: Figure 7 of the revised manuscript
+    fig.savefig(FIG / "journal" / "Fig7_spectra-r1.tif", dpi=600, pil_kwargs={"compression": "tiff_lzw"})
 
 
 def band_level(f, p, f0, hw=0.5):

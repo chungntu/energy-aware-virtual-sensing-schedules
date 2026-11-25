@@ -6,3 +6,9 @@ notes/
 # is confidential and kept locally only.
 response/
 submission/src/cover_letter.tex
+submission/src/cover_letter-r1.tex
+
+# Submission package: rebuilt by submission/make_submission.py (it also holds the response to the reviewers)
+submission/0*/
+submission/*.zip
+submission/README_NOP_BAN_SUA.md
