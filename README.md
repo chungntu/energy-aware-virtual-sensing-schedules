@@ -3,7 +3,9 @@
 Manuscript, code and results for the paper by **Chung Truong Thanh** (corresponding author, chungtt@ntu.edu.vn) and **Thanh Bui Tien**
 (University of Transport and Communications, Hanoi; Nha Trang University).
 
-**Status:** manuscript and submission package ready (October 2026); target journal *Structural Control and Health Monitoring* (Wiley).
+**Status:** submitted to *Structural Control and Health Monitoring* (Wiley) in October 2026; revised after the first round of
+review (R1). **The current version of the manuscript, and the code that produces every figure and table of it, are in
+[`manuscript/R1/`](manuscript/R1/README.md).** The folders below hold the submitted version, kept for reference.
 
 ## What the paper does
 
@@ -17,9 +19,10 @@ that counts recorded samples plus a wake-up cost `c ≈ t_wake · f_s` read from
 
 | Path | Content |
 |---|---|
-| `manuscript/latex/` | Working manuscript `vs4.tex` → `vs4.pdf`; reference data `refs.bib`; `to_jcshm.py --bib-only` regenerates the reference list |
+| `manuscript/R1/` | **Revised version (current):** manuscript `latex/vs4-r1.tex`, code, new results and figures; see its `README.md` |
+| `manuscript/latex/` | Submitted manuscript `vs4.tex` → `vs4.pdf`; reference data `refs.bib`; `to_jcshm.py --bib-only` regenerates the reference list |
 | `manuscript/figures/` | Figures (PNG, SVG) and `journal/Fig1–Fig10.tif` (600 dpi) |
-| `manuscript/submission_SCHM/` | Submission package (manuscript, figures, title page, cover letter, supplementary code); rebuilt by `make_submission.py` |
+| `manuscript/submission_SCHM/` | Submission package (manuscript, figures, title page, supplementary code); rebuilt by `make_submission.py` |
 | `feasibility/code/` | All experiments and the figure/table scripts (see below) |
 | `feasibility/results/` | Result JSON/Markdown summaries and run logs (large `.npz` caches are not tracked) |
 
@@ -63,6 +66,10 @@ cd ../../manuscript/latex && pdflatex vs4.tex && pdflatex vs4.tex
 cd ../submission_SCHM && python make_submission.py
 ```
 
+The commands above reproduce the submitted version. For the revised version, see `manuscript/R1/README.md`; its
+`code/` folder contains the same scripts, with paths set in `r1_paths.py`, together with the new scripts of the revision.
+
 ## Code availability
 
-The repository will be made public upon acceptance of the article.
+The repository will be made public upon acceptance of the article. Correspondence with the journal (cover letters,
+responses to the reviewers) is not part of the repository.

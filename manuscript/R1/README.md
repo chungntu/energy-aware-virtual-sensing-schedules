@@ -1,8 +1,8 @@
 # R1 — revision after the first round of review (STC-26-00649, *Structural Control and Health Monitoring*)
 
-This folder holds everything produced for the revised manuscript: code, results, figures, the LaTeX source and the
-response to the reviewers. The data and the results of the submitted version (`feasibility/`) are only read, never
-modified.
+This folder holds everything produced for the revised manuscript: code, results, figures and the LaTeX source. The
+data and the results of the submitted version (`feasibility/`) are only read, never modified. Correspondence with the
+journal (response to the reviewers, cover letter) is kept locally and is not part of the repository.
 
 ## Folder layout
 
@@ -12,8 +12,7 @@ modified.
 | `results/` | New results (`results/r1/`, JSON) and the HBTA caches copied from the original project. |
 | `figures/` | Figures used by `latex/vs4-r1.tex`. |
 | `latex/` | `vs4-r1.tex`: revised manuscript (changes highlighted in yellow); `vs4_submitted.tex/.pdf`: the submitted version, kept for comparison; `refs.bib`. |
-| `response/` | Response to the reviewers, built from `response_letter-r1.src.tex` by `make_letter-r1.py`. |
-| `submission/` | Files for the submission system (title page, cover letter). |
+| `submission/` | Title page for the submission system, built by `make_submission.py`. |
 
 ## New results of the revision and the scripts that produce them
 
@@ -50,7 +49,7 @@ Large derived caches (`*.npz`) are not tracked and are rebuilt from the public d
 The results of the submitted version that the new scripts reuse (for example `feasibility/results/wake_parts/`) are
 tracked.
 
-## Building the manuscript and the response
+## Building the manuscript
 
 The manuscript uses `lua-ul` for the yellow highlighting and must be compiled with **LuaLaTeX**:
 
@@ -58,17 +57,6 @@ The manuscript uses `lua-ul` for the yellow highlighting and must be compiled wi
 cd latex
 lualatex vs4-r1.tex
 lualatex vs4-r1.tex
-```
-
-The response is built after the manuscript, because `make_letter-r1.py` reads `vs4-r1.aux`. Every line
-`%%QUOTE: <start of a highlighted passage>` in `response_letter-r1.src.tex` is replaced by that passage, copied word
-for word from `vs4-r1.tex`, with cross-references and citations turned into numbers:
-
-```
-cd response
-python make_letter-r1.py
-lualatex response_letter-r1.tex
-lualatex response_letter-r1.tex
 ```
 
 A clean version without highlighting is obtained by replacing, in `vs4-r1.tex`, the line

@@ -35,3 +35,7 @@ FEASIBILITY_TEST.md
 LITERATURE_related_work.md
 manuscript/submission_SCHM/README_NOP_BAI.md
 manuscript/submission_SCHM/THONG_TIN_DIEN_FORM.txt
+
+# Correspondence with the journal (cover letters, responses to reviewers) is kept locally only
+manuscript/submission_SCHM/04_Cover_Letter/
+manuscript/submission_SCHM/src/cover_letter.tex

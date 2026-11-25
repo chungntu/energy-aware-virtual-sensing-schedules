@@ -1,3 +1,8 @@
 # Internal notes of the revision (plan, experiment log, reviewer comments) are kept locally, as for the
 # other internal notes of this project.
 notes/
+
+# Correspondence with the journal (response to the reviewers, which quotes their comments, and the cover letter)
+# is confidential and kept locally only.
+response/
+submission/src/cover_letter.tex
