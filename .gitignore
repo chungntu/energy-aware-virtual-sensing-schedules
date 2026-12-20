@@ -20,10 +20,12 @@ venv/
 *.fls
 *.fdb_latexmk
 
-# Windows folder decoration
+# Windows folder decoration & local status notes
 desktop.ini
 folder_red.ico
+folder_green.ico
 Thumbs.db
+_status_*.md
 
 # Local data inputs (see README)
 feasibility/data/
@@ -33,9 +35,18 @@ un_use/
 CITATION_CHECK.md
 FEASIBILITY_TEST.md
 LITERATURE_related_work.md
-manuscript/submission_SCHM/README_NOP_BAI.md
-manuscript/submission_SCHM/THONG_TIN_DIEN_FORM.txt
+feasibility/code/
+manuscript/latex/
+manuscript/figures/
+manuscript/submission_SCHM/
+manuscript/R1/latex/
+manuscript/R1/figures/
+manuscript/R1/submission/
 
-# Correspondence with the journal (cover letters, responses to reviewers) is kept locally only
-manuscript/submission_SCHM/04_Cover_Letter/
-manuscript/submission_SCHM/src/cover_letter.tex
+# Correspondence and portal-only submission packaging for R2 (kept locally only)
+manuscript/R2/reply_to_materials_checking.txt
+manuscript/R2/README_NOP_BAI_R2.md
+manuscript/R2/SCHM_source_files.zip
+manuscript/R2/title_page.pdf
+manuscript/R2/source/title_page.tex
+manuscript/R2/figures_600dpi/
